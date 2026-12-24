@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마케팅 자가 진단하기 · MIX MONG 믹스몽</title>
+<meta name="description" content="약한 곳 하나와 먼저 운영할 채널, 4주 동안 할 일을 찾아 드리는 소상공인 마케팅 자가 진단입니다.">
+<link rel="icon" href="/assets/brand/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&amp;family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#F6F3EE}
+a{color:#2F6F9F}a:hover{color:#245A82}
+button{font:inherit;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
+button:disabled{cursor:not-allowed;opacity:.45}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #2F6F9F;outline-offset:2px}
+.hd button:focus-visible{outline-color:#F3DE9A}
+@media (prefers-reduced-motion: reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>이 진단은 자바스크립트를 켜야 쓸 수 있어요.</noscript>
+<template id="view">
+<div style="min-height: 100vh; background: #F6F3EE; color: #222831; font-family: 'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif; font-size: 16px; line-height: 1.6; overflow-x: clip; word-break: keep-all; overflow-wrap: anywhere">
+
+<header class="hd" style="background: #141B27; color: #ffffff; padding: 18px max(4vw, 16px)">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="/" style="display:block;line-height:0"><img src="/assets/brand/logo-mixmong-white.png" alt="MIX MONG 홈페이지로" style="height: 48px; width: auto; display: block"></a>
+<span style="font-size: 15px; font-weight: 600; color: #C9D3DE; padding-left: 16px; border-left: 1px solid #2E3A4D">마케팅 자가 진단</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<template data-if="isSample"><span style="font-size: 14px; padding: 6px 12px; border-radius: 999px; background: #F3DE9A; color: #222831; font-weight: 600">예시 · 가상의 동네 빵집</span></template>
+<template data-if="notStart"><button data-click="{{restart}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #2E3A4D; background: transparent; color: #ffffff; font-size: 14px; font-weight: 600">처음부터</button></template>
+</div>
+</div>
+</header>
+
+<template data-if="isStart">
+<main style="max-width: 1120px; margin: 0 auto; padding: 56px max(4vw, 16px) 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 64px">
+<section style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.32; font-weight: 700; letter-spacing: -0.02em">AI 비서가 손님 대신 가게를 찾는다면,<br>내 가게는 대답할 수 있을까요?</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #4A5360; max-width: 34em">약한 곳 하나, 먼저 할 채널, 4주 동안 할 일을 찾아 드려요. 5분이면 충분하고 연락처는 묻지 않아요.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button data-click="{{begin}}" style="min-height: 52px; padding: 0 26px; border-radius: 12px; border: 0; background: #2F6F9F; color: #ffffff; font-size: 17px; font-weight: 700">내 가게 진단하기</button>
+<button data-click="{{showSample}}" style="min-height: 52px; padding: 0 20px; border-radius: 12px; border: 1px solid #97A3AF; background: #ffffff; color: #222831; font-size: 16px; font-weight: 600">결과 예시 보기</button>
+</div>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; background: #141B27; color: #ffffff; border-radius: 20px; padding: 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 14px; color: #C9D3DE">손님이 AI 비서에게 이렇게 부탁한다면</p>
+<p style="margin: 0; background: #DCEAF2; color: #222831; border-radius: 18px 18px 4px 18px; padding: 18px 20px; font-size: 18px; line-height: 1.55; font-weight: 600">토요일 낮 12시, 아이랑 셋이 갈 조용한 식당 찾아서 예약해 줘. 주차도 돼야 해.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: 16px">
+<li style="padding: 12px 0; border-top: 1px solid #2E3A4D">아이와 가기 좋은 곳인지 적혀 있나요?</li>
+<li style="padding: 12px 0; border-top: 1px solid #2E3A4D">주차 정보가 채워져 있나요?</li>
+<li style="padding: 12px 0; border-top: 1px solid #2E3A4D">가족과 다녀간 손님의 후기가 있나요?</li>
+<li style="padding: 12px 0 0; border-top: 1px solid #2E3A4D">전화하지 않아도 예약되나요?</li>
+</ul>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 44em">
+<h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 28px; line-height: 1.35; font-weight: 700">작은 가게가 살아남는 네 가지 힘</h2>
+<p style="margin: 0; color: #4A5360">AI의 추천 방식은 계속 바뀌어요. 그래서 방식이 바뀌어도 가게에 남는 힘부터 살펴봐요.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 32px">
+<div style="border-top: 2px solid #222831; padding: 18px 0 20px"><h3 style="margin: 0 0 6px; font-size: 20px">알아보게</h3><p style="margin: 0; color: #4A5360">이름, 가격, 조건을 글자로 정확히 적어요. 손님도 AI도 추측하지 않게요.</p></div>
+<div style="border-top: 2px solid #222831; padding: 18px 0 20px"><h3 style="margin: 0 0 6px; font-size: 20px">믿게</h3><p style="margin: 0; color: #4A5360">직접 겪은 이야기와 손님의 후기를 쌓아요. AI가 대신 겪어 줄 수 없는 일이에요.</p></div>
+<div style="border-top: 2px solid #222831; padding: 18px 0 20px"><h3 style="margin: 0 0 6px; font-size: 20px">바로 되게</h3><p style="margin: 0; color: #4A5360">마음먹은 순간 예약과 주문이 끝나게 해요. 기다리면 다른 곳으로 가요.</p></div>
+<div style="border-top: 2px solid #222831; padding: 18px 0 20px"><h3 style="margin: 0 0 6px; font-size: 20px">다시 찾게</h3><p style="margin: 0; color: #4A5360">추천을 받지 않아도 이름으로 찾아오는 단골을 만들어요. 가장 오래가는 힘이에요.</p></div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5B6470">참고: <a href="https://www.newstree.kr/newsView/ntr202609170004">네이버지도 AI 플레이스 에이전트 출시(2026년 9월)</a>, <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">구글의 생성형 AI 검색 안내</a></p>
+</section>
+</main>
+</template>
+
+<template data-if="isAsk">
+<main style="max-width: 760px; margin: 0 auto; padding: 32px max(4vw, 16px) 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #4A5360"><span style="font-weight: 600">{{partName}}</span><span style="font-variant-numeric: tabular-nums">{{progText}}</span></div>
+<div role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{progNum}}" style="height: 8px; border-radius: 999px; background: #DCEAF2; overflow: hidden"><div style="height: 100%; width: {{progPct}}; background: #2F6F9F; border-radius: 999px"></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 tabindex="-1" data-ref="{{headRef}}" style="margin: 0; outline: none; font-family: 'Noto Serif KR', serif; font-size: clamp(26px, 4vw, 34px); line-height: 1.35; font-weight: 700; letter-spacing: -0.02em">{{askTitle}}</h1>
+<p style="margin: 0; color: #4A5360">{{askSub}}</p>
+</div>
+
+<template data-if="isPick">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px">
+<template data-for="picks" as="o">
+<button aria-pressed="{{o.on}}" data-click="{{o.pick}}" style="text-align: left; min-height: 64px; padding: 14px 18px; border-radius: 12px; border: 1px solid {{o.bd}}; background: {{o.bg}}; color: #222831; display: flex; flex-direction: column; justify-content: center; gap: 2px"><span style="font-size: 17px; font-weight: 600">{{o.label}}</span><template data-if="o.hasSub"><span style="font-size: 14px; color: #4A5360">{{o.sub}}</span></template></button>
+</template>
+</div>
+</template>
+
+<template data-if="isChan">
+<div style="background: #ffffff; border: 1px solid #D5E1EA; border-radius: 20px; padding: 6px 20px">
+<template data-for="chanRows" as="c">
+<div role="group" aria-label="{{c.name}}" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid {{c.line}}">
+<span style="font-size: 16px; font-weight: 600">{{c.name}}</span>
+<div style="display: flex; gap: 6px">
+<template data-for="c.opts" as="f"><button aria-pressed="{{f.on}}" data-click="{{f.pick}}" style="min-height: 44px; min-width: 64px; padding: 0 12px; border-radius: 12px; border: 1px solid {{f.bd}}; background: {{f.bg}}; color: {{f.fg}}; font-size: 14px; font-weight: 600">{{f.label}}</button></template>
+</div>
+</div>
+</template>
+</div>
+</template>
+
+<template data-if="isPair">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<template data-for="pairs" as="q">
+<section style="background: #ffffff; border: 1px solid #D5E1EA; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; font-weight: 700; color: #2F6F9F">{{q.eye}}</span>
+<h2 style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 700">{{q.text}}</h2>
+<p style="margin: 0; font-size: 15px; color: #4A5360">{{q.hint}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px">
+<template data-for="q.opts" as="o"><button aria-pressed="{{o.on}}" data-click="{{o.pick}}" style="min-height: 48px; padding: 0 10px; border-radius: 12px; border: 1px solid {{o.bd}}; background: {{o.bg}}; color: {{o.fg}}; font-size: 15px; font-weight: 600">{{o.label}}</button></template>
+</div>
+</section>
+</template>
+</div>
+</template>
+
+<div style="display: flex; justify-content: space-between; gap: 12px">
+<button data-click="{{back}}" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1px solid #97A3AF; background: transparent; color: #222831; font-size: 16px; font-weight: 600">이전</button>
+<template data-if="showNext"><button data-click="{{next}}" disabled="{{cantNext}}" style="min-height: 48px; padding: 0 28px; border-radius: 12px; border: 0; background: #2F6F9F; color: #ffffff; font-size: 16px; font-weight: 700">{{nextLabel}}</button></template>
+</div>
+</main>
+</template>
+
+<template data-if="isResult">
+<main style="max-width: 1120px; margin: 0 auto; padding: 48px max(4vw, 16px) 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+
+<section style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-end">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 16px; font-weight: 600; color: #A0581E">{{weakLine}}</p>
+<h1 tabindex="-1" data-ref="{{headRef}}" style="margin: 0; outline: none; font-family: 'Noto Serif KR', serif; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.28; font-weight: 700; letter-spacing: -0.02em">{{weakHead}}</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A5360; max-width: 36em">{{weakWhy}}</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; background: #F3DE9A; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 700">이번 주에는 이것 하나만</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; font-weight: 700">{{weakDo}}</p>
+</div>
+</section>
+
+<section style="background: #141B27; color: #ffffff; border-radius: 20px; padding: clamp(20px, 3vw, 36px); display: flex; flex-wrap: wrap; gap: 28px 48px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 22px; line-height: 1.4; font-weight: 700">{{askHead}}</h2>
+<p style="margin: 0; background: #DCEAF2; color: #222831; border-radius: 18px 18px 4px 18px; padding: 18px 20px; font-size: 18px; line-height: 1.55; font-weight: 600">{{aiAsk}}</p>
+<p style="margin: 0; font-size: 14px; color: #C9D3DE">답변을 바탕으로 만든 예시예요. 실제 AI 검색 결과가 아니에요.</p>
+</div>
+<ul style="flex: 1 1 340px; min-width: 0; margin: 0; padding: 0; list-style: none">
+<template data-for="aiChecks" as="k">
+<li style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-bottom: 1px solid #2E3A4D"><span style="font-size: 16px">{{k.label}}</span><span style="flex: none; font-size: 15px; font-weight: 700; color: {{k.c}}">{{k.state}}</span></li>
+</template>
+</ul>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div><h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 28px; line-height: 1.35; font-weight: 700">여섯 지점의 상태</h2><p style="margin: 6px 0 0; color: #4A5360">{{totalLine}}</p></div>
+<div style="background: #ffffff; border: 1px solid #D5E1EA; border-radius: 20px; padding: 4px 24px">
+<template data-for="pointRows" as="p">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid {{p.line}}">
+<div style="flex: 1 1 170px; min-width: 0"><span style="font-size: 18px; font-weight: 700">{{p.name}}</span><span style="display: block; font-size: 14px; color: #4A5360">{{p.desc}}</span></div>
+<div aria-hidden="true" style="flex: 1 1 160px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px"><template data-for="p.bars" as="b"><span style="height: 12px; border-radius: 4px; background: {{b.c}}"></span></template></div>
+<span style="flex: 1 1 210px; font-size: 14px; color: #4A5360">{{p.eyes}}</span>
+<span style="flex: 0 0 110px; font-size: 15px; font-weight: 700; color: {{p.sc}}">{{p.status}}</span>
+</div>
+</template>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div><h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 28px; line-height: 1.35; font-weight: 700">채널은 이렇게 운영하세요</h2><p style="margin: 6px 0 0; color: #4A5360">{{chanLine}}</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start">
+<template data-for="chanCards" as="c">
+<article style="background: #ffffff; border: {{c.bd}}; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700; color: #2F6F9F">{{c.role}}</span><h3 style="margin: 0; font-size: 22px; line-height: 1.4">{{c.name}}</h3><p style="margin: 0; font-size: 15px; color: #4A5360">{{c.why}}</p></div>
+<template data-if="c.hasFix"><p style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #F6F3EE; font-size: 15px"><strong style="color: #A0581E">먼저 고칠 것</strong><br>{{c.fix}}</p></template>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div><dt style="font-weight: 700">매주 할 일</dt><dd style="margin: 0; color: #4A5360">{{c.week}}</dd></div>
+<div><dt style="font-weight: 700">첫 화면에 넣을 것</dt><dd style="margin: 0; color: #4A5360">{{c.first}}</dd></div>
+<div><dt style="font-weight: 700">볼 숫자</dt><dd style="margin: 0; color: #4A5360">{{c.metric}}</dd></div>
+<div><dt style="font-weight: 700">하지 말 것</dt><dd style="margin: 0; color: #4A5360">{{c.dont}}</dd></div>
+</dl>
+</article>
+</template>
+</div>
+<template data-if="hasRest">
+<div style="border-top: 1px solid #C5D0DA; padding-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-size: 18px">나머지 채널</h3>
+<template data-for="rest" as="r"><p style="margin: 0; font-size: 16px; color: #4A5360"><strong style="color: #222831">{{r.name}}</strong> {{r.say}}</p></template>
+</div>
+</template>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div><h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-size: 28px; line-height: 1.35; font-weight: 700">4주 동안 할 일</h2><p style="margin: 6px 0 0; color: #4A5360">{{planLine}}</p></div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<template data-for="plan" as="w">
+<li style="background: #ffffff; border: 1px solid #D5E1EA; border-radius: 12px; padding: 18px"><label for="{{w.id}}" style="display: flex; gap: 12px; align-items: flex-start; cursor: pointer"><input id="{{w.id}}" type="checkbox" checked="{{w.done}}" data-change="{{w.toggle}}" style="flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: #2F6F9F"><span><strong style="display: block; font-size: 15px; color: #2F6F9F">{{w.n}}</strong><span style="font-size: 16px; line-height: 1.55">{{w.t}}</span></span></label></li>
+</template>
+</ol>
+</section>
+
+<section style="background: #ffffff; border: 1px solid #D5E1EA; border-radius: 20px; padding: clamp(20px, 3vw, 32px); display: flex; flex-wrap: wrap; gap: 28px 40px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div><h2 style="margin: 0; font-size: 22px; line-height: 1.4; font-weight: 700">모든 채널에 똑같이 넣을 소개 만들기</h2><p style="margin: 6px 0 0; font-size: 15px; color: #4A5360">여섯 칸을 채워 플레이스, 블로그, 인스타그램, 홈페이지에 붙여 넣으세요.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<template data-for="cardFields" as="f"><div style="display: flex; flex-direction: column; gap: 6px"><label for="{{f.id}}" style="font-size: 14px; font-weight: 600">{{f.label}}</label><input id="{{f.id}}" value="{{f.value}}" data-change="{{f.change}}" placeholder="{{f.ph}}" style="box-sizing: border-box; width: 100%; height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid #97A3AF; font: inherit; font-size: 16px; background: #ffffff; color: #222831"></div></template>
+</div>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; background: #DCEAF2; border-radius: 12px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 16px">
+<p style="margin: 0; white-space: pre-line; font-size: 16px; line-height: 1.75">{{cardText}}</p>
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 12px"><button data-click="{{copyCard}}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 0; background: #2F6F9F; color: #ffffff; font-size: 15px; font-weight: 600">소개 복사</button><span role="status" style="font-size: 14px; color: #4A5360">{{cardMsg}}</span></div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; border-top: 2px solid #222831; padding-top: 28px">
+<div style="flex: 1 1 440px; min-width: 0"><h2 style="margin: 0; font-size: 22px; line-height: 1.45; font-weight: 700">{{offerHead}}</h2><p style="margin: 8px 0 0; color: #4A5360; max-width: 42em">{{offerBody}}</p></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><button data-click="{{copyResult}}" style="min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1px solid #97A3AF; background: #ffffff; color: #222831; font-size: 16px; font-weight: 600">결과 복사</button><template data-if="hasOffer"><a href="/#contact" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 12px; background: #2F6F9F; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none">믹스몽에 상담하기</a></template><span role="status" style="flex-basis: 100%; font-size: 14px; color: #4A5360">{{resMsg}}</span></div>
+</section>
+
+<details style="font-size: 15px; color: #4A5360">
+<summary style="cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: #222831">점수와 추천 기준 보기</summary>
+<ul style="margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px">
+<li>예 2점, 일부 1점, 아니요와 모르겠어요는 0점이에요. 지점마다 4점 만점이에요.</li>
+<li>0~1점은 막힘, 2점은 새는 중, 3~4점은 괜찮음이에요. 해당 없음은 빼고 남은 답을 두 배로 계산해요.</li>
+<li>점수가 같으면 손님 눈 점수가 낮은 곳을, 그래도 같으면 행동, 믿음, 이해, 기억, 멈춤, 비교 순으로 골라요.</li>
+<li>주 채널은 손님이 오는 방식으로, 보조 채널은 약한 지점과 목표로 정해요. 개수는 쓸 수 있는 시간에 맞추고, 새 채널은 한 번에 하나만 권해요.</li>
+<li>주 채널이 약하거나 아직 없으면 새 보조 채널은 권하지 않아요.</li>
+<li>매주 횟수와 시간 기준은 믹스몽의 제안값이에요.</li>
+</ul>
+</details>
+<p style="margin: 0; font-size: 14px; color: #5B6470">직접 답한 내용으로 만든 자가 점검이에요. 검색 순위, AI 추천, 매출을 보장하지 않아요. 답변은 저장하거나 전송하지 않으며 화면을 닫으면 사라져요.</p>
+</main>
+</template>
+</div>
+</template>
+<script>
+
+/* 믹스몽 화면 그리기: {{값}}, 조건(data-if), 반복(data-for)을 채우고 바뀐 곳만 고친다 */
+class DCLogic{constructor(p){this.props=p}setState(o,cb){Object.assign(this.state,o);draw();if(cb)cb()}}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.D = this.data();
+    const sample = props && props.startAt === 'result';
+    this.state = sample ? this.sampleState() : this.blank();
+  }
+  blank() {
+    return { step: 0, sample: false, ind: '', type: '', goal: '', time: -1, chan: {}, ans: {}, chk: {}, done: {}, card: {}, cardMsg: '', resMsg: '' };
+  }
+  sampleState() {
+    return Object.assign(this.blank(), {
+      step: 'result', sample: true, ind: 'food', type: 'visit', goal: 'new', time: 1,
+      chan: { place: 2, insta: 2, blog: 1 },
+      ans: { stop1: 2, stop2: 1, know1: 1, know2: 1, trust1: 2, trust2: 1, pick1: 1, pick2: 0, act1: 1, act2: 0, back1: 0, back2: 2 },
+      chk: { place1: 1, place2: 0, insta1: 2, insta2: 1 }
+    });
+  }
+  data() {
+    return {
+      inds: [
+        { id: 'food', label: '음식·카페', ask: '토요일 낮 12시, 아이랑 셋이 갈 조용한 식당 찾아서 예약해 줘. 주차도 돼야 해.' },
+        { id: 'beauty', label: '뷰티·운동', ask: '퇴근하고 갈 수 있는 1:1 필라테스 찾아 줘. 가격 보고 첫 수업까지 예약해 줘.' },
+        { id: 'edu', label: '교육·레슨', ask: '초등학교 2학년이 처음 다닐 영어 학원 찾아 줘. 후기 보고 상담까지 잡아 줘.' },
+        { id: 'pro', label: '전문 서비스', sub: '세무, 디자인, 컨설팅 등', ask: '처음 사업자를 낸 사람에게 맞는 세무사 찾아 줘. 비용 알려 주고 상담 잡아 줘.' },
+        { id: 'home', label: '생활·출장', sub: '청소, 수리, 인테리어 등', ask: '이번 주말에 되는 입주 청소 찾아 줘. 25평 비용이랑 실제 후기도 보여 줘.' },
+        { id: 'goods', label: '상품·공예', ask: '집들이 선물로 3만 원대 캔들 골라 줘. 금요일까지 받을 수 있는 걸로.' },
+        { id: 'etc', label: '그 밖의 일', ask: '내 상황에 맞는 믿을 만한 곳 찾아 줘. 가격이랑 후기 보고 문의까지 넣어 줘.' }
+      ],
+      types: [
+        { id: 'visit', label: '손님이 매장으로 와요', sub: '식당, 미용실, 운동 시설 등' },
+        { id: 'area', label: '제가 손님에게 가요', sub: '청소, 수리, 시공 등' },
+        { id: 'expert', label: '상담한 뒤 계약해요', sub: '학원, 세무, 디자인 등' },
+        { id: 'online', label: '온라인으로 사고 배송받아요', sub: '스마트스토어, 자사몰 등' }
+      ],
+      goals: [
+        { id: 'new', label: '새 손님에게 알리기' }, { id: 'inq', label: '문의와 예약 늘리기' },
+        { id: 'rep', label: '왔던 손님이 다시 오게 하기' }, { id: 'up', label: '더 가치 있는 상품 팔기' }
+      ],
+      times: [{ id: 0, label: '1시간 이하' }, { id: 1, label: '2~4시간' }, { id: 2, label: '5~8시간' }, { id: 3, label: '9시간 이상' }],
+      points: [
+        { id: 'stop', name: '멈춤', desc: '첫눈에 알아보나요', title: '손님이 첫 화면에서 멈추나요?',
+          q: ['대표 사진이나 첫 화면만 보고 3초 안에 무엇을 하는 곳인지 알 수 있나요?', '업체명, 업종, 지역이나 상품군이 모든 채널에 같은 글자로 적혀 있나요?'],
+          h: ['로고나 풍경만 보이면 ‘아니요’예요.', '한 곳은 한글, 다른 곳은 영문이면 ‘일부’예요.'],
+          head: '손님이 첫 화면을 그냥 지나치고 있어요', why: '무엇을 하는 곳인지 바로 보이지 않으면 좋은 상품도 볼 기회를 잃어요. 이름이 채널마다 다르면 같은 가게인지 알아보기도 어려워요.',
+          todo: '대표 사진 한 장을 실제 상품이나 작업이 보이는 사진으로 바꾸세요.', plan: ['대표 사진을 바꾸고 업체명 표기를 통일해요', '프로필 첫 줄에 하는 일과 지역을 적어요', '작업 과정이나 전후를 담은 짧은 영상 2개를 만들어요', '저장과 클릭이 많았던 장면을 대표 사진에 반영해요'] },
+        { id: 'know', name: '이해', desc: '조건을 확인할 수 있나요', title: '손님이 찾는 조건이 적혀 있나요?',
+          q: ['누구에게 좋은 곳인지와 가격대가 첫 화면에 보이나요?', '손님이 자주 확인하는 정보가 글자로 다 적혀 있나요?'],
+          h: ['둘 중 하나만 보이면 ‘일부’예요.', ''],
+          head: '관심은 있는데, 내게 맞는 곳인지 알 수 없어요', why: '손님은 상황과 조건을 붙여 물어요. 이미지 속에만 있거나 비어 있는 정보는 손님도 AI도 확인하기 어려워요.',
+          todo: '비어 있는 정보 중 손님이 가장 자주 묻는 것 하나를 글자로 채우세요.', plan: ['손님이 자주 묻는 조건을 모두 적고 빈칸을 찾아요', '가격과 이용 조건을 글자로 채워요', '이런 분께 맞아요, 한 문단을 완성해요', '같은 소개를 모든 채널에 넣어요'] },
+        { id: 'trust', name: '믿음', desc: '겪은 사람의 말이 있나요', title: '믿을 근거가 보이나요?',
+          q: ['최근 3개월 안의 실제 후기나 사례가 첫 화면에서 보이나요?', '언제, 누가, 무엇이 좋았는지 담긴 손님 후기가 3개 이상 있나요?'],
+          h: ['문을 연 지 3개월이 안 됐다면 ‘해당 없음’을 고르세요.', '내가 쓴 글과 “좋아요”만 있는 후기는 빼고 세어 주세요.'],
+          head: '마음은 갔는데, 믿을 근거가 부족해요', why: '비슷한 소개글은 AI로도 금방 만들 수 있어요. 그래서 실제로 겪은 손님의 구체적인 한 줄이 더 큰 차이를 만들어요.',
+          todo: '손님에게 “어떤 날 오셨는지 한 줄 남겨 주세요”라고 부탁하세요. 단어나 별점은 정해 주지 마세요.', plan: ['열린 질문으로 후기를 부탁하는 안내를 만들어요', '동의를 받은 사례 1건을 고민, 한 일, 결과로 써요', '받은 후기에 모두 답글을 달아요', '구체적인 후기 3개를 첫 화면 가까이 옮겨요'] },
+        { id: 'pick', name: '비교', desc: '고를 이유가 있나요', title: '다른 곳 대신 고를 이유가 있나요?',
+          q: ['비슷한 곳 대신 여기를 고를 이유가 한 문장으로 보이나요?', '직접 겪은 일이나 나만의 기준을 담은 글이 1개 이상 있나요?'],
+          h: ['“친절해요”, “최고예요”처럼 누구나 쓰는 말은 ‘일부’예요.', '손님의 고민, 내가 한 일, 결과가 있으면 ‘예’예요.'],
+          head: '좋아 보이는데, 꼭 여기여야 할 이유가 안 보여요', why: 'AI가 몇 곳을 추려 줘도 마지막 선택은 손님이 해요. 다른 곳이 그대로 따라 쓸 수 없는 경험과 기준이 필요해요.',
+          todo: '단골에게 “왜 우리 가게에 오세요?”라고 묻고, 들은 말을 한 문장으로 적으세요.', plan: ['단골 3명에게 고른 이유를 물어요', '가장 많이 나온 이유를 첫 화면 한 문장으로 써요', '나만의 기준이 드러나는 사례 글 1편을 써요', '이런 분께는 맞지 않아요, 까지 솔직하게 적어요'] },
+        { id: 'act', name: '행동', desc: '바로 끝낼 수 있나요', title: '마음먹은 손님이 바로 움직일 수 있나요?',
+          q: ['예약, 문의, 구매 버튼이 첫 화면에서 한 번에 보이나요?', '전화하지 않아도 예약이나 주문이 끝나고, 자주 묻는 질문의 답도 있나요?'],
+          h: ['버튼이 여러 개라 헷갈리면 ‘일부’예요.', '둘 다 되면 ‘예’, 하나만 되면 ‘일부’예요.'],
+          head: '마음먹은 손님이 문 앞에서 돌아가고 있어요', why: '이미 고른 손님을 놓치는 곳이라 먼저 고칠 가치가 커요. 영업이 끝난 시간에도 예약과 주문을 받을 수 있어야 해요.',
+          todo: '', plan: ['예약, 주문, 문의 중 하나를 바로 되게 켜요', '자주 묻는 질문 10개의 답을 글자로 적어요', '가장 중요한 버튼 하나를 첫 화면에 둬요', '직접 예약해 보고 막히는 단계를 줄여요'] },
+        { id: 'back', name: '기억', desc: '이름으로 다시 찾나요', title: '손님이 내 가게 이름을 기억하나요?',
+          q: ['다녀간 손님에게 직접 소식을 전하고, 다시 올 이유도 알려 주나요?', '가게 이름을 검색하면 정확한 정보가 바로 나오나요?'],
+          h: ['둘 다 하면 ‘예’, 하나만 하면 ‘일부’예요.', '네이버와 구글에서 직접 검색해 보세요. 옛 정보가 섞이면 ‘일부’예요.'],
+          head: '한 번 온 손님과의 인연이 거기서 끊겨요', why: '새 손님을 추천에만 기대면 추천 방식이 바뀔 때마다 흔들려요. 이름으로 다시 찾아오는 손님은 가게가 직접 지킬 수 있는 힘이에요.',
+          todo: '오늘 온 손님에게 소식을 받아 볼 수 있는 곳 한 군데를 안내하세요.', plan: ['소식 받을 곳을 하나로 정하고 동의한 손님을 초대해요', '다시 오면 좋은 때와 이유를 한 문장으로 알려요', '가게 이름을 검색해 틀린 정보를 고쳐요', '다시 온 손님 수를 세고 반응 좋은 소식을 이어 가요'] }
+      ],
+      info: {
+        visit: '영업시간, 휴무, 가격, 주차, 편의시설이에요. 빈칸이 없으면 ‘예’, 1~2개면 ‘일부’예요.',
+        area: '가는 지역, 출장비, 가능한 날, 작업 시간, 가격이에요. 빈칸이 없으면 ‘예’, 1~2개면 ‘일부’예요.',
+        expert: '비용 범위, 기간, 맡는 분야, 상담 방법, 준비물이에요. 빈칸이 없으면 ‘예’, 1~2개면 ‘일부’예요.',
+        online: '가격, 배송일, 교환 방법, 크기와 재료, 추천 대상이에요. 빈칸이 없으면 ‘예’, 1~2개면 ‘일부’예요.'
+      },
+      actTodo: {
+        visit: '네이버 예약을 켜고 이번 주에 비어 있는 시간을 열어 두세요.',
+        area: '가능한 날짜와 지역을 고르는 문의 양식 하나를 만들어 첫 화면에 두세요.',
+        expert: '상담 가능한 시간을 적고, 신청 버튼 하나를 첫 화면에 두세요.',
+        online: '휴대폰으로 직접 주문해 보고, 결제까지 막히는 곳 하나를 고치세요.'
+      },
+      chans: [
+        { id: 'place', name: '네이버 플레이스', job: '찾는 손님을 맞는 간판이에요.', q: ['영업시간, 휴무, 가격, 주차, 편의시설, 소개를 모두 채웠나요?', '네이버 예약이나 주문을 켜 두었나요?'], week: '새 소식 1개, 후기 답글, 바뀐 정보 확인', first: '하는 일이 보이는 대표 사진, 가격, 예약 버튼', metric: '예약, 길찾기, 전화 수', dont: '후기 단어나 별점을 정해 주기, 대가를 숨긴 후기' },
+        { id: 'blog', name: '네이버 블로그', job: '실력과 경험을 보여 주는 곳이에요.', q: ['프로필에 하는 일, 지역, 연락 방법이 있나요?', '글 끝에 예약이나 상담으로 가는 링크가 있나요?'], week: '실제로 받은 질문에 답하는 글 1편', first: '한 줄 소개, 대표 사례, 가격 안내 글', metric: '글을 보고 온 문의, 검색 유입', dont: '비슷한 글을 자동으로 대량 발행하기' },
+        { id: 'insta', name: '인스타그램·릴스', job: '모르던 손님을 멈추게 하는 곳이에요.', q: ['프로필 첫 줄에 하는 일과 지역이나 가격대가 있나요?', '프로필 링크가 예약이나 구매로 바로 이어지나요?'], week: '한 가지 주제로 릴스 1~2개', first: '주제 한 줄, 가격과 후기 하이라이트, 예약 링크', metric: '저장, 공유, 프로필 링크 클릭', dont: '주제 없이 매일 올리기, 팔로워 구매' },
+        { id: 'threads', name: '스레드', job: '사장님의 생각과 말투를 전하는 곳이에요.', q: ['프로필에 하는 일이 한 줄로 있나요?', '프로필이나 고정 글에서 문의로 갈 수 있나요?'], week: '가게에서 실제로 있었던 일 3개', first: '하는 일 한 줄, 문의할 곳을 적은 고정 글', metric: '답글 대화, 프로필 방문', dont: '홍보 글을 자동으로 반복하기' },
+        { id: 'clip', name: '네이버 클립·쇼츠', job: '이미 만든 영상을 한 번 더 쓰는 곳이에요.', q: ['제목과 설명에 손님이 실제로 물을 문장이 있나요?', '영상에서 가게나 상품으로 갈 수 있나요?'], week: '찍어 둔 영상 1개 다시 올리기', first: '질문이 담긴 제목, 가게나 상품 연결', metric: '연결을 눌러 온 수', dont: '이곳만을 위해 새로 촬영하느라 지치기' },
+        { id: 'daangn', name: '당근 비즈프로필', job: '동네 손님과 인연을 잇는 곳이에요.', q: ['가격, 지역, 소개를 채웠나요?', '채팅이나 예약 문의를 받을 수 있나요?'], week: '동네 소식 1개, 문의 답하기', first: '활동 지역, 가격, 실제 사진', metric: '채팅 문의, 단골 수', dont: '같은 광고를 반복해서 올리기' },
+        { id: 'home', name: '홈페이지', job: '모든 정보의 기준이 되는 곳이에요.', q: ['가격, 기간, 자주 묻는 질문이 이미지가 아닌 글자로 있나요?', '예약이나 구매 버튼이 휴대폰에서도 잘 눌리나요?'], week: '바뀐 가격과 답변 확인, 한 달에 사례 1개', first: '하는 일, 가격 범위, 사례, 신청 버튼', metric: '신청과 문의 수', dont: '중요한 정보를 이미지 안에만 넣기' },
+        { id: 'store', name: '스마트스토어·자사몰', job: '상품을 고르고 결제까지 마치는 곳이에요.', q: ['상세페이지 첫 화면에 누가 언제 쓰는지와 가격이 있나요?', '옵션을 고른 뒤 결제까지 막힘이 없나요?'], week: '상품 1개의 첫 화면과 질문 답변 고치기', first: '사용 장면, 추천 대상, 가격, 도착일', metric: '구매 비율, 자주 묻는 문의', dont: '배송과 교환 조건을 이미지로만 적기' },
+        { id: 'kakao', name: '카카오톡 채널', job: '문의를 받고 다시 부르는 곳이에요.', q: ['프로필에 소개와 운영시간이 있나요?', '자동 응답이나 예약 메뉴가 있나요?'], week: '밀린 문의 답하기, 도움 되는 소식은 한 달 1~2번', first: '한 줄 소개, 답장 시간, 예약 메뉴', metric: '문의가 예약으로 이어진 수, 다시 온 손님', dont: '동의하지 않은 손님에게 광고 보내기' }
+      ],
+      fields: [
+        { id: 'name', label: '이름과 지역', ph: '예: 온기빵집, 용인 수지구' }, { id: 'what', label: '하는 일', ph: '예: 매일 굽는 식사빵' },
+        { id: 'who', label: '이런 분께 맞아요', ph: '예: 아이 아침을 챙기는 분' }, { id: 'price', label: '가격', ph: '예: 3,500원부터' },
+        { id: 'why', label: '고를 이유', ph: '예: 전날 반죽해 아침에 구워요' }, { id: 'how', label: '예약·문의', ph: '예: 네이버 예약, 전날 저녁까지' }
+      ]
+    };
+  }
+
+  checkIds(s) {
+    const main = this.mainOf(s.type);
+    return this.D.chans.filter((c) => s.chan[c.id] > 0).sort((a, b) => (b.id === main) - (a.id === main) || s.chan[b.id] - s.chan[a.id]).slice(0, 2).map((c) => c.id);
+  }
+  steps(s) {
+    return ['start', 'ind', 'type', 'goal', 'chan', 'time'].concat(this.D.points.map((p) => 'p:' + p.id), this.checkIds(s).map((c) => 'c:' + c), ['result']);
+  }
+  mainOf(type) { return { visit: 'place', area: 'place', expert: 'blog', online: 'store' }[type]; }
+
+  diagnose(s) {
+    const num = (v) => (typeof v === 'number' && v > 0 ? v : 0);
+    const order = ['act', 'trust', 'know', 'back', 'stop', 'pick'];
+    const pts = this.D.points.map((p) => {
+      const a = s.ans[p.id + '1'], b = s.ans[p.id + '2'];
+      const score = a === 'na' ? num(b) * 2 : num(a) + num(b);
+      return { id: p.id, score: score, eye: a === 'na' ? 2 : num(a), a: a, b: b };
+    });
+    const sorted = pts.slice().sort((x, y) => x.score - y.score || x.eye - y.eye || order.indexOf(x.id) - order.indexOf(y.id));
+    const weak = sorted[0];
+    const main = this.mainOf(s.type);
+    const local = s.type === 'visit' || s.type === 'area';
+    const byPoint = {
+      stop: s.type === 'expert' ? ['clip', 'insta'] : ['insta', 'clip'], know: ['home', 'blog'], trust: ['blog', 'threads'],
+      pick: ['blog', 'home'], act: ['kakao', 'home'], back: ['kakao', local ? 'daangn' : 'blog']
+    };
+    const byGoal = { new: { visit: 'insta', area: 'daangn', expert: 'threads', online: 'insta' }[s.type], inq: 'kakao', rep: 'kakao', up: 'blog' };
+    const ran = (id) => num(s.chan[id]) > 0;
+    const checked = this.checkIds(s);
+    const cs = (id) => (checked.indexOf(id) < 0 ? null : num(s.chan[id]) + num(s.chk[id + '1']) + num(s.chk[id + '2']));
+    const mainWeak = !ran(main) || cs(main) <= 2;
+    const cap = s.time;
+    const picked = [], held = [];
+    let fresh = 0;
+    const taken = (id) => id === main || picked.some((x) => x.id === id) || held.indexOf(id) >= 0;
+    const fromPoint = (p) => byPoint[p.id].filter((id) => !taken(id))[0];
+    const add = (id, why) => {
+      if (!id) return;
+      if (!ran(id)) {
+        if (mainWeak || fresh >= 1) { held.push(id); return; }
+        fresh++;
+      }
+      picked.push({ id: id, why: why });
+    };
+    if (cap >= 1) add(fromPoint(weak), { p: weak.id });
+    if (cap >= 2) { const g = byGoal[s.goal]; if (!taken(g)) add(g, { g: true }); else add(fromPoint(sorted[1]), { p: sorted[1].id }); }
+    if (cap >= 3) add(fromPoint(sorted[1]) || fromPoint(sorted[2]), { p: sorted[1].id });
+    const blocked = pts.filter((p) => p.score <= 1).length;
+    const instaIn = picked.some((x) => x.id === 'insta');
+    let offer = 'self';
+    if (blocked >= 3) offer = 'partner';
+    else if (weak.score <= 1) offer = s.time <= 1 ? 'fix' : 'review';
+    else if (weak.score === 2 && weak.id === 'stop' && instaIn) offer = 'template';
+    else if (weak.score === 2 && s.time === 0) offer = 'review';
+    return { pts: pts, sorted: sorted, weak: weak, main: main, mainWeak: mainWeak, mainRan: ran(main), picked: picked, held: held, cs: cs, ran: ran, offer: offer };
+  }
+
+  go(patch) {
+    this.setState(patch, () => {
+      if (this.head) {
+        try { this.head.focus({ preventScroll: true }); this.head.scrollIntoView({ block: 'center' }); } catch (e) {}
+      } else { try { window.scrollTo(0, 0); } catch (e) {} }
+    });
+  }
+  copyText(txt, key) {
+    const say = (m) => { const o = {}; o[key] = m; this.setState(o); };
+    const fail = () => say('복사가 막혀 있어요. 글을 길게 눌러 선택해 주세요.');
+    try { navigator.clipboard.writeText(txt).then(() => say('복사했어요'), fail); } catch (e) { fail(); }
+  }
+
+  renderVals() {
+    const s = this.state, D = this.D;
+    const list = this.steps(s);
+    const idx = s.step === 'result' ? list.length - 1 : s.step;
+    const cur = list[idx];
+    const move = (n) => this.go({ step: n >= list.length - 1 ? 'result' : n });
+    const isPoint = cur.indexOf('p:') === 0, isCheck = cur.indexOf('c:') === 0;
+    const base = {
+      headRef: (el) => { this.head = el; },
+      isStart: cur === 'start', isResult: cur === 'result', isAsk: cur !== 'start' && cur !== 'result', notStart: cur !== 'start', isSample: s.sample,
+      begin: () => this.go(Object.assign(this.blank(), { step: 1 })),
+      showSample: () => this.go(this.sampleState()),
+      restart: () => this.go(this.blank())
+    };
+    if (cur === 'start') return base;
+    if (cur !== 'result') return Object.assign(base, this.askVals(s, D, cur, idx, list, move, isPoint, isCheck));
+    return Object.assign(base, this.resultVals(s, D));
+  }
+
+  askVals(s, D, cur, idx, list, move, isPoint, isCheck) {
+    const on = { bd: '#2F6F9F', bg: '#DCEAF2' }, off = { bd: '#C5D0DA', bg: '#ffffff' };
+    const single = {
+      ind: { t: '어떤 일을 하시나요?', b: '가장 가까운 것 하나를 골라 주세요.', o: D.inds },
+      type: { t: '손님은 주로 어떻게 만나나요?', b: '먼저 운영할 채널을 정하는 데 써요.', o: D.types },
+      goal: { t: '앞으로 3개월, 가장 바라는 것은 무엇인가요?', b: '하나만 고르면 할 일이 또렷해져요.', o: D.goals },
+      time: { t: '마케팅에 일주일에 얼마나 쓸 수 있나요?', b: '시간에 맞춰 채널 수를 줄여 드려요.', o: D.times }
+    }[cur];
+    const point = isPoint ? D.points.filter((p) => p.id === cur.slice(2))[0] : null;
+    const chan = isCheck ? D.chans.filter((c) => c.id === cur.slice(2))[0] : null;
+    const answers = isCheck ? s.chk : s.ans;
+    const src = point || chan;
+    const pairs = src ? [0, 1].map((i) => {
+      const key = src.id + (i + 1);
+      const opts = [{ v: 2, label: '예' }, { v: 1, label: '일부' }, { v: 0, label: '아니요' }, { v: 'x', label: '모르겠어요' }];
+      if (key === 'trust1') opts.push({ v: 'na', label: '해당 없음' });
+      return {
+        eye: point ? (i === 0 ? '손님 눈으로 보면' : 'AI 비서 눈으로 보면') : (i === 0 ? '첫 화면' : '다음 행동'),
+        text: src.q[i],
+        hint: point ? (key === 'know2' ? D.info[s.type] : src.h[i]) : (i === 0 ? '하나라도 비어 있으면 ‘일부’예요.' : '되긴 하지만 찾기 어렵다면 ‘일부’예요.'),
+        opts: opts.map((o) => {
+          const sel = answers[key] === o.v;
+          return { label: o.label, on: sel, bg: sel ? '#2F6F9F' : '#ffffff', fg: sel ? '#ffffff' : '#222831', bd: sel ? '#2F6F9F' : '#97A3AF',
+            pick: () => { const n = Object.assign({}, answers); n[key] = o.v; this.setState(isCheck ? { chk: n } : { ans: n }); } };
+        })
+      };
+    }) : [];
+    const last = list.length - 2;
+    const names = ['안 함', '가끔', '매주'];
+    return {
+      partName: isPoint ? '여섯 지점 살펴보기' : (isCheck ? '운영 중인 채널 살펴보기' : '내 가게 알려 주기'),
+      progText: idx + ' / ' + last, progNum: Math.round(idx / last * 100), progPct: Math.round(idx / last * 100) + '%',
+      askTitle: single ? single.t : (cur === 'chan' ? '지금 운영하는 채널은 무엇인가요?' : (point ? point.title : chan.name + ', 잘 이어지고 있나요?')),
+      askSub: single ? single.b : (cur === 'chan' ? '쓰는 채널만 바꿔 주세요. 없으면 그대로 넘어가도 돼요.' : (point ? '손님이 가장 많이 보는 채널의 첫 화면을 열어 두고 답해 주세요.' : '운영 중인 채널 중 최대 두 곳만 살펴봐요.')),
+      isPick: !!single, isChan: cur === 'chan', isPair: !!src, pairs: pairs,
+      picks: single ? single.o.map((o) => {
+        const sel = s[cur] === o.id, c = sel ? on : off;
+        return { label: o.label, sub: o.sub || '', hasSub: !!o.sub, on: sel, bd: c.bd, bg: c.bg, pick: () => { const n = { step: idx + 1 }; n[cur] = o.id; this.go(n); } };
+      }) : [],
+      chanRows: D.chans.map((c, i) => ({ name: c.name, line: i === D.chans.length - 1 ? 'transparent' : '#D5E1EA', opts: names.map((n, v) => {
+        const sel = (s.chan[c.id] || 0) === v;
+        return { label: n, on: sel, bg: sel ? (v ? '#2F6F9F' : '#DCEAF2') : '#ffffff', fg: sel && v ? '#ffffff' : '#222831', bd: sel && v ? '#2F6F9F' : '#C5D0DA', pick: () => { const m = Object.assign({}, s.chan); m[c.id] = v; this.setState({ chan: m }); } };
+      }) })),
+      back: () => move(idx - 1), next: () => move(idx + 1),
+      showNext: !single || (cur === 'time' ? s.time >= 0 : !!s[cur]),
+      cantNext: !!src && [1, 2].some((i) => answers[src.id + i] === undefined),
+      nextLabel: idx === last ? '결과 보기' : '다음'
+    };
+  }
+
+  resultVals(s, D) {
+    const R = this.diagnose(s);
+    const P = (id) => D.points.filter((p) => p.id === id)[0];
+    const C = (id) => D.chans.filter((c) => c.id === id)[0];
+    const weak = P(R.weak.id), allGood = R.weak.score >= 3;
+    const word = (v) => ({ 2: '예', 1: '일부', 0: '아니요', x: '모르겠어요', na: '해당 없음' }[v]);
+    const st = (n) => (n <= 1 ? { t: '막힘', c: '#A0581E', b: '#A0581E' } : (n === 2 ? { t: '새는 중', c: '#8A6A1F', b: '#D9B45A' } : { t: '괜찮음', c: '#4E7A3C', b: '#4E7A3C' }));
+    const todo = weak.id === 'act' ? D.actTodo[s.type] : weak.todo;
+    const can = (v) => (v === 2 ? { state: '답할 수 있어요', c: '#A9D18F' } : (v === 1 ? { state: '일부만 답해요', c: '#F3DE9A' } : (v === 'x' ? { state: '확인이 필요해요', c: '#F2B48A' } : { state: '답이 비어 있어요', c: '#F2B48A' })));
+    const aiChecks = [['정확한 이름과 하는 일', 'stop2'], ['조건에 맞는지 확인할 정보', 'know2'], ['다녀간 손님의 후기', 'trust2'], ['여기를 고를 이유', 'pick2'], ['바로 예약하거나 주문하기', 'act2']].map((x) => Object.assign({ label: x[0], v: s.ans[x[1]] }, can(s.ans[x[1]])));
+    const okN = aiChecks.filter((k) => k.v === 2).length;
+    const total = R.pts.reduce((a, p) => a + p.score, 0);
+
+    const fixOf = (id) => {
+      if (!R.ran(id)) return id === R.main ? '아직 운영하지 않는 채널이에요. 첫 화면부터 만들고 시작하세요.' : '';
+      if (R.cs(id) === null) return '';
+      const c = C(id), lost = [1, 2].filter((i) => s.chk[id + i] !== 2).sort((a, b) => (s.chk[id + a] === 1 ? 1 : 0) - (s.chk[id + b] === 1 ? 1 : 0));
+      if (!lost.length) return '';
+      return lost[0] === 1 ? '비어 있는 첫 화면 정보를 채우세요. 확인할 질문: ' + c.q[0] : '다음 행동으로 이어지게 하세요. 확인할 질문: ' + c.q[1];
+    };
+    const card = (id, role, why) => { const c = C(id), f = fixOf(id); return { name: c.name, role: role, why: why, fix: f, hasFix: !!f, week: c.week, first: c.first, metric: c.metric, dont: c.dont, bd: role === '주 채널' ? '2px solid #2F6F9F' : '1px solid #D5E1EA' }; };
+    const goal = D.goals.filter((g) => g.id === s.goal)[0].label;
+    const cards = [card(R.main, '주 채널', C(R.main).job)].concat(R.picked.map((x) => card(x.id, R.ran(x.id) ? '보조 채널' : '새로 시작할 보조 채널', C(x.id).job + (x.why.g ? ' 목표인 ‘' + goal + '’에 맞춰 골랐어요.' : ' 약한 ‘' + P(x.why.p).name + '’ 지점을 도와줘요.'))));
+    const used = [R.main].concat(R.picked.map((x) => x.id));
+    const rest = D.chans.filter((c) => R.ran(c.id) && used.indexOf(c.id) < 0).map((c) => {
+      const v = R.cs(c.id), rec = v === null ? s.chan[c.id] === 2 : v >= 3;
+      return { name: c.name, say: rec ? '새로 만들지 말고, 다른 채널에 만든 것을 다시 올리는 정도면 충분해요.' : '지금은 쉬어도 괜찮아요. 가격과 연락처만 맞게 두세요.' };
+    }).concat(R.held.map((id) => ({ name: C(id).name, say: R.mainWeak ? '주 채널을 먼저 고친 뒤 시작하세요.' : '새 채널은 한 번에 하나면 충분해요. 4주 뒤에 다시 살펴봐요.' })));
+
+    const offers = {
+      partner: ['여러 곳이 함께 막혀 있어서, 순서를 같이 정하면 좋아요', '브랜드 동행은 로고, 상세페이지, 웹, 숏폼을 묶어 함께 고치는 맞춤 작업이에요. 견적은 상담 후 알려 드려요.'],
+      fix: ['시간이 부족하다면, ‘' + weak.name + '’ 한 곳만 맡겨 보세요', '‘한 곳 고치기’는 약한 곳 하나의 디자인과 글을 완성해 드리는 작업이에요. 시범가 390,000원으로 준비 중이고, 확정 전이에요.'],
+      review: ['무엇부터 고칠지, 사람이 직접 봐 드릴 수도 있어요', '계정 진단은 믹스몽이 실제 화면을 보고 고칠 순서와 기획안을 정리해 드리는 작업이에요. 예정 가격은 129,000원이에요.'],
+      template: ['첫 장면이 고민이라면, 릴스 기획 템플릿이 맞아요', '참고 영상을 내 기획으로 옮기는 양식과 커버 디자인이에요. 19,000원과 39,000원으로 1월 출시 예정이에요.'],
+      self: ['지금은 직접 해도 충분해요', '4주 계획을 하나씩 해 보고, 한 달 뒤 다시 진단해 달라진 곳을 확인하세요.']
+    }[R.offer];
+
+    const f = (k) => (s.card[k] || '').trim();
+    const cardText = [f('name') || '[이름과 지역]', '하는 일: ' + (f('what') || '[하는 일]'), '이런 분께: ' + (f('who') || '[맞는 손님]'), '가격: ' + (f('price') || '[가격]'), '고를 이유: ' + (f('why') || '[고를 이유]'), '예약·문의: ' + (f('how') || '[예약 방법]')].join('\n');
+    const head = allGood ? '기본이 단단해요. 이제 단골을 늘릴 때예요' : weak.head;
+    const weakLine = allGood ? '여섯 지점이 모두 괜찮아요' : '가장 먼저 고칠 곳: ' + weak.name;
+    const text = ['MIX MONG 마케팅 자가 진단', weakLine, '이번 주 할 일: ' + todo, '', '[여섯 지점]'].concat(R.pts.map((p) => P(p.id).name + ' ' + p.score + '/4 ' + st(p.score).t), ['', '[채널]'], cards.map((c) => c.role + ': ' + c.name + '\n매주 할 일: ' + c.week), ['', '[4주 계획]'], weak.plan.map((t, i) => (i + 1) + '주: ' + t), ['', '자가 점검 결과이며 검색 순위, AI 추천, 매출을 보장하지 않아요.']).join('\n');
+    return {
+      weakLine: weakLine, weakHead: head, weakWhy: allGood ? '지금 모습을 지키면서 상대적으로 점수가 낮은 ‘' + weak.name + '’ 지점을 조금씩 다듬어 보세요.' : weak.why, weakDo: todo,
+      aiAsk: D.inds.filter((x) => x.id === s.ind)[0].ask, aiChecks: aiChecks,
+      askHead: okN === 5 ? 'AI 비서의 부탁에 다섯 가지 모두 답할 수 있어요' : okN === 0 ? 'AI 비서의 부탁에 온전히 답할 수 있는 것이 아직 없어요' : 'AI 비서의 부탁에 다섯 가지 중 ' + okN + '가지만 온전히 답할 수 있어요',
+      totalLine: '24점 만점에 ' + total + '점이에요. 총점보다 가장 낮은 한 곳이 중요해요.',
+      pointRows: R.pts.map((p, i) => { const x = P(p.id), t = st(p.score); return { name: x.name, desc: x.desc, status: t.t + ' ' + p.score + '/4', sc: t.c, eyes: '손님 눈 ' + word(p.a) + ' · AI 눈 ' + word(p.b), bars: [0, 1, 2, 3].map((n) => ({ c: n < p.score ? t.b : '#DCE3E9' })), line: i === 5 ? 'transparent' : '#D5E1EA' }; }),
+      chanLine: '일주일에 ' + D.times[s.time].label + ' 쓸 수 있으니 ' + (cards.length === 1 ? '한 곳에 집중하세요.' : cards.length + '곳이면 충분해요.'),
+      chanCards: cards, rest: rest, hasRest: rest.length > 0,
+      planLine: '‘' + weak.name + '’ 지점을 고치는 순서예요. 한 주에 하나씩만 하세요.',
+      plan: weak.plan.map((t, i) => ({ id: 'wk-' + i, n: (i + 1) + '주', t: t, done: !!s.done[i], toggle: () => { const d = Object.assign({}, s.done); d[i] = !d[i]; this.setState({ done: d }); } })),
+      cardFields: D.fields.map((x) => ({ id: 'cf-' + x.id, label: x.label, ph: x.ph, value: s.card[x.id] || '', change: (e) => { const c = Object.assign({}, this.state.card); c[x.id] = e.target.value; this.setState({ card: c, cardMsg: '' }); } })),
+      cardText: cardText, cardMsg: s.cardMsg, copyCard: () => this.copyText(cardText, 'cardMsg'),
+      offerHead: offers[0], offerBody: offers[1], hasOffer: R.offer !== 'self', resMsg: s.resMsg, copyResult: () => this.copyText(text, 'resMsg')
+    };
+  }
+}
+
+const app=new Component({}),root=document.getElementById('app'),tpl=document.getElementById('view');
+const get=(k,sc)=>k.trim().split('.').reduce((o,p)=>o==null?o:o[p],sc);
+const fill=(s,sc)=>s.replace(/\{\{([^}]*)\}\}/g,(_,k)=>{const v=get(k,sc);return v==null?'':v});
+function make(src,sc,out){
+  for(const n of src.childNodes){
+    if(n.nodeType===3){out.append(fill(n.data,sc));continue}
+    if(n.nodeType!==1)continue;
+    if(n.localName==='template'){
+      if(n.dataset.if!=null){if(get(n.dataset.if,sc))make(n.content,sc,out)}
+      else for(const it of get(n.dataset.for,sc)||[])make(n.content,Object.assign(Object.create(sc),{[n.getAttribute('as')]:it}),out);
+      continue}
+    const e=n.cloneNode(false);e._on={};
+    for(const a of [...e.attributes]){
+      const whole=/^\{\{([^}]*)\}\}$/.exec(a.value),v=whole?get(whole[1],sc):fill(a.value,sc);
+      if(a.name==='data-click'||a.name==='data-change'||a.name==='data-ref'){e._on[a.name.slice(5)]=v;e.removeAttribute(a.name)}
+      else if(a.name==='disabled'||a.name==='checked'){v?e.setAttribute(a.name,''):e.removeAttribute(a.name)}
+      else e.setAttribute(a.name,v==null?'':String(v))}
+    make(n,sc,e);out.append(e)}
+}
+function morph(a,b){
+  const A=[...a.childNodes],B=[...b.childNodes];
+  B.forEach((y,i)=>{const x=A[i];
+    if(!x){a.append(y);return}
+    if(x.nodeType!==y.nodeType||x.nodeName!==y.nodeName){x.replaceWith(y);return}
+    if(x.nodeType===3){if(x.data!==y.data)x.data=y.data;return}
+    for(const t of [...x.attributes])if(!y.hasAttribute(t.name)&&t.name!=='open')x.removeAttribute(t.name);
+    for(const t of y.attributes)if(x.getAttribute(t.name)!==t.value)x.setAttribute(t.name,t.value);
+    x._on=y._on;
+    if(x.localName==='input'){if(x.type==='checkbox')x.checked=y.hasAttribute('checked');else if(x.value!==(y.getAttribute('value')||''))x.value=y.getAttribute('value')||''}
+    morph(x,y)});
+  A.slice(B.length).forEach(x=>x.remove());
+}
+function draw(){const f=document.createElement('div');app.head=null;make(tpl.content,app.renderVals(),f);morph(root,f);for(const e of root.querySelectorAll('h1'))if(e._on&&e._on.ref)e._on.ref(e)}
+root.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&root.contains(b)&&!b.disabled&&b._on&&b._on.click)b._on.click(e)});
+root.addEventListener('input',e=>{const t=e.target;if(t._on&&t._on.change)t._on.change(e)});
+draw();
+</script>
+</body>
+</html>

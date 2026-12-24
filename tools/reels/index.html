@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>릴스 성공 가이드</title>
+<meta name="description" content="12문항으로 내 릴스의 약한 곳을 찾고, 다음 릴스 한 편의 첫 문장과 구성, 캡션을 알려 드립니다.">
+<link rel="icon" href="/assets/brand/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10151e);--ink:light-dark(#222831,#EEF2F6);--mut:light-dark(#5B6470,#a2adbb);--soft:light-dark(#F6F3EE,#1a212c);--line:light-dark(#D5E1EA,#2c3646);--pink:#2F6F9F;--pinkt:light-dark(#2F6F9F,#8cc0e6);--yel:#F3DE9A;--gold:#D9B45A;--leaf:#7FA36B;--deep:#141B27;--paper:light-dark(#F6F3EE,#161d29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}h2{font-size:clamp(26px,4.4vw,38px);font-weight:800}h3{font-size:19px;font-weight:750}
+a{color:var(--pinkt)}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 16px;background:var(--soft);font-weight:650}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+input,select,textarea{font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 12px;width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}.mut{color:var(--mut)}.small{font-size:13.5px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.logo .lg{height:44px;width:auto;align-self:center;flex:none}.lg-w{display:none}:root[data-theme=dark] .lg-w{display:block}:root[data-theme=dark] .lg-i{display:none}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-w{display:block}:root:not([data-theme=light]) .lg-i{display:none}}
+.bulbh{display:flex;align-items:flex-end;gap:14px}.bulb{height:76px;width:auto;flex:none;transform-origin:50% 92%;animation:tilt 7s ease-in-out infinite}@keyframes tilt{0%,84%,100%{transform:rotate(0)}88%{transform:rotate(-8deg)}92%{transform:rotate(6deg)}96%{transform:rotate(-3deg)}}.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.logo b{font:400 21px/1 Anton,Impact,"Arial Narrow",sans-serif;letter-spacing:.02em;color:var(--pinkt)}.logo span{font-weight:700;font-size:14px;color:var(--mut)}
+@media(max-width:520px){.logo span{display:none}}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--mut);font-weight:650;font-size:15px;padding:10px 12px;border-radius:10px}nav a.on{color:var(--ink);background:var(--soft)}
+.view{display:none}.view.on{display:block}
+</style>
+<header class="top"><div class="wrap"><a class="logo" href="#home" aria-label="MIX MONG 릴스 성공 가이드 처음으로"><img class="lg lg-i" src="/reels/logo-ink.png" alt="MIX MONG" width="74" height="40"><img class="lg lg-w" src="/reels/logo-white.png" alt="MIX MONG" width="74" height="40"><span>릴스 성공 가이드</span></a>
+<nav id="nav" aria-label="메뉴"><a href="#home" data-v="home">홈</a><a href="#diag" data-v="diag">내 릴스 진단</a><a href="#fields" data-v="fields">분야별 공식</a><a href="#hooks" data-v="hooks">후킹 문장</a><a href="#check" data-v="check">올리기 전 점검</a><a href="#bench" data-v="bench">참고 계정</a><a href="#daily" data-v="daily">오늘의 발굴</a></nav></div></header>
+
+<style>
+.hero{background:var(--paper);color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-block:clamp(32px,6vw,64px)}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:800;line-height:1.08;letter-spacing:-.04em}.hero h1 span{display:block}.hero h1 .l1{font-weight:300}
+.kick{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:16px}.kick b{white-space:nowrap;font:400 15px/1 Anton,Impact,sans-serif;letter-spacing:.06em;color:var(--pinkt)}.kick i{font:italic 19px/1 "Instrument Serif",serif;color:var(--mut)}
+.serif{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:600}
+.dban{display:flex;align-items:center;gap:10px;margin-top:12px;background:#fff;color:#141B27;text-decoration:none;font-weight:750;border-radius:14px;padding:12px 14px;font-size:15px}.dban[hidden]{display:none}.dban b{background:var(--pink);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px}
+.hero p{font-size:17px;max-width:34em;margin:18px 0 26px}
+.hbtn{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}.go1{background:#2F6F9F;color:#fff}.go2{border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.figs div{background:var(--deep);color:#fff;border-radius:16px;padding:14px}.figs b{display:block;font-size:clamp(24px,3.4vw,34px);font-weight:850;line-height:1.1;color:var(--yel)}.figs span{font-size:13.5px;opacity:.85;line-height:1.35;display:block;margin-top:4px}
+.phone{width:min(290px,100%);margin:0 auto;aspect-ratio:9/18.5;background:#141B27;border-radius:40px;padding:12px;box-shadow:0 0 0 2px #141B27}.dban{border:1.5px solid var(--line)}
+.scr{position:relative;height:100%;border-radius:30px;overflow:hidden;background:#1f2a3a;color:#fff}
+.scr svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:12px;right:12px;top:30px;background:#fff;color:#16121a;font-weight:800;font-size:15px;line-height:1.3;border-radius:10px;padding:9px 11px;text-align:center}
+.rail{position:absolute;right:10px;bottom:92px;display:grid;gap:14px}.rail svg{position:static;width:26px;height:26px}
+.who{position:absolute;left:14px;bottom:62px;font-size:13px;font-weight:700}
+.tl{position:absolute;left:12px;right:12px;bottom:16px;display:flex;gap:3px}.tl div{font-size:11px;line-height:1.2;text-align:center}.tl i{display:block;height:5px;border-radius:3px;margin-bottom:5px}
+.stage{position:relative;padding-left:min(90px,14vw)}
+.mong{position:absolute;left:0;bottom:8%;margin:0;z-index:2;width:min(180px,34vw)}
+.mong img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(20,27,39,.25))}
+.mong figcaption{position:absolute;left:58%;top:-46px;background:#fff;color:#222831;border:1.5px solid var(--line);border-radius:16px;padding:8px 12px;font-size:14px;font-weight:700;line-height:1.3;white-space:nowrap;box-shadow:0 4px 12px rgba(20,27,39,.08)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{padding-bottom:96px}.mong{bottom:-6px;width:112px}.mong figcaption{top:auto;bottom:22px;left:108%;font-size:13px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{width:min(250px,80%)}}
+</style>
+<main>
+<section class="view" id="v-home">
+<div class="hero"><div class="wrap">
+<div>
+<div class="kick"><b>MIX MONG · REELS GUIDE</b><i>Think Design Create.</i></div>
+<h1><span class="l1">생각 한 줄이,</span><span>릴스가 되기까지</span></h1>
+<p class="serif" style="font-size:clamp(18px,2.4vw,22px);margin:18px 0 0;line-height:1.5">조회수가 아쉬울 때, 어디부터 고칠지 알려 드려요.</p>
+<p style="margin-top:12px">12문항으로 약한 곳을 찾고, 오늘 만들 릴스 한 편의 첫 문장과 구성, 캡션까지 가져가세요.</p>
+<div class="hbtn"><a class="pill go1" href="#diag">내 릴스 진단하기</a><a class="pill go2" href="#fields">분야별 공식 보기</a></div>
+<div class="figs" id="figs"></div>
+<a id="dBan" class="dban" href="#daily" hidden></a>
+</div>
+<div class="stage"><figure class="mong"><img src="/reels/mascot.webp" alt="안경 쓴 원숭이 마스코트 믹스몽이 턱을 괴고 생각하는 모습" width="220" height="220"><figcaption>이 첫 줄,<br>3초 안에 멈출까?</figcaption></figure>
+<div class="phone" aria-label="릴스 구조 예시 화면"><div class="scr">
+<svg viewBox="0 0 260 520" aria-hidden="true"><rect width="260" height="520" fill="#1f2a3a"/><circle cx="130" cy="250" r="96" fill="#5797C5" opacity=".9"/><rect x="62" y="210" width="40" height="92" rx="10" fill="#F3DE9A"/><rect x="66" y="196" width="32" height="18" rx="5" fill="#fff"/><rect x="110" y="190" width="40" height="112" rx="10" fill="#fff"/><rect x="114" y="176" width="32" height="18" rx="5" fill="#F3DE9A"/><rect x="158" y="222" width="40" height="80" rx="10" fill="#DCEAF2"/><rect x="162" y="208" width="32" height="18" rx="5" fill="#fff"/><text x="82" y="266" font-size="26" font-weight="800" text-anchor="middle" fill="#141B27">3</text><text x="130" y="258" font-size="26" font-weight="800" text-anchor="middle" fill="#141B27">2</text><text x="178" y="272" font-size="26" font-weight="800" text-anchor="middle" fill="#141B27">1</text><rect x="40" y="302" width="180" height="10" rx="5" fill="#141B27" opacity=".35"/></svg>
+<div class="cap">영양제 고를 때<br>약사가 먼저 보는 3가지</div>
+<div class="rail"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24" fill="#F3DE9A" stroke="#F3DE9A" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 3 3 10l7 3 3 7z"/></svg></div>
+<div class="who">@18년차_약사 · 저장해두세요</div>
+<div class="tl"><div style="flex:3"><i style="background:#F3DE9A"></i>후킹<br>0–3초</div><div style="flex:9"><i style="background:#fff"></i>스토리 3–20초</div><div style="flex:4"><i style="background:#DCEAF2"></i>증거</div><div style="flex:3"><i style="background:#5797C5"></i>CTA</div></div>
+</div></div></div>
+</div></div>
+
+<style>
+.band{padding-block:clamp(40px,6vw,72px)}.band.alt{background:var(--soft)}.band.dark{background:var(--deep);color:#EEF2F6}.band.dark .mut{color:#a9b6c6}
+.lead{max-width:44em;margin:10px 0 28px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:s}
+.step{background:#1f2a3a;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.step em{font-style:normal;font:400 13px/1 Anton,Impact,sans-serif;letter-spacing:.08em;color:#7FA36B}.step h3{font-size:17px;display:flex;gap:8px;align-items:center}.step h3::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:14px}
+.step p{margin:0;font-size:14.5px;line-height:1.5;color:#d6dee8}.step ul{margin:0;padding-left:18px;font-size:13.5px;color:#a9b6c6}
+.ev{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}.ev span{font-size:12.5px;background:#2a3a52;border-radius:8px;padding:3px 8px;color:#F3DE9A}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.role{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:26px}.role div{border-top:2px solid var(--ink);padding:16px 0 20px}.role h3{margin-bottom:6px}.role p{margin:0;color:var(--mut)}
+@media(max-width:760px){.role{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band"><div class="wrap">
+<h2>AI 비서 시대, 릴스는 이렇게 써요</h2>
+<p class="lead mut" style="margin-bottom:0">AI가 가게와 상품을 추려 주는 때일수록 릴스에는 AI가 대신할 수 없는 장면이 필요해요.</p>
+<div class="role"><div><h3>멈추게 하기</h3><p>오늘 가게에서 실제로 있었던 일, 내 손으로 만든 과정을 보여 주세요.</p></div><div><h3>글자로도 남기기</h3><p>누구에게 좋은지, 가격과 위치를 캡션에도 적으세요. 화면 속 말만으로는 다시 찾기 어려워요.</p></div><div><h3>다음 자리로 잇기</h3><p>릴스에서 생긴 관심을 예약, 상품, 상담 중 한 곳으로 이어 주세요.</p></div></div>
+</div></div>
+<div class="band dark"><div class="wrap">
+<h2>릴스가 자라는 6단계</h2>
+<p class="lead mut"><span class="serif" style="color:#F3DE9A">뿌리가 단단해야 줄기가 서고, 가지를 뻗어야 꽃이 핍니다.</span><br>참고 계정에서 자주 보이는 요소를 순서대로 정리했어요. 단계마다 노란 칩은 그 방식을 쓴 계정 수입니다.</p>
+<div class="steps" id="steps"></div>
+</div></div>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;padding:6px 0;font-size:14.5px}
+.bar i{height:14px;background:var(--line);border-radius:7px;overflow:hidden;display:block}.bar i b{display:block;height:100%;background:var(--pink);border-radius:7px}
+.bar.y i b{background:var(--yel)}.bar.k i b{background:var(--ink)}
+.bar em{font-style:normal;font-weight:750;text-align:right;font-size:14px}.bar em small{display:block;font-weight:500;color:var(--mut);font-size:12.5px;line-height:1}
+.blk h3{margin-bottom:8px}.blk+.blk{margin-top:28px}
+</style>
+<div class="band"><div class="wrap">
+<h2>참고 계정 233개가 쓰는 방식</h2>
+<p class="lead mut">계정마다 적어 둔 메모를 읽어 태그를 붙였어요. 자주 쓰는 방식일 뿐, 많이 쓴다고 성과가 좋다는 뜻은 아니에요. 한 계정이 여러 태그를 가질 수 있고, 참고 계정에 새로 추가한 항목도 여기에 바로 더해집니다.</p>
+<div class="grid2">
+<div><div class="blk"><h3>후킹 무기</h3><div id="bHook"></div></div></div>
+<div><div class="blk"><h3>수익화 방식</h3><div id="bMon"></div></div><div class="blk"><h3>하이라이트 세팅</h3><div id="bHl"></div></div><div class="blk"><h3>프로필 링크</h3><div id="bLink"></div></div></div>
+</div>
+</div></div>
+
+<style>
+.fmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.fmap button{border-radius:20px;text-align:left;background:var(--bg);border:1.5px solid var(--line);padding:14px;height:auto;display:flex;flex-direction:column;gap:4px}
+.fmap button:hover{border-color:var(--pink)}.fmap b{font-size:16px}.fmap span{font-size:13.5px;color:var(--mut);font-weight:500;line-height:1.4}.fmap em{font-style:normal;color:var(--pinkt);font-weight:800;font-size:22px}
+</style>
+<div class="band alt"><div class="wrap">
+<div class="bulbh"><img class="bulb" src="/reels/bulb.webp" alt="" width="51" height="76"><h2>분야별 공식 보기</h2></div>
+<p class="lead mut">분야를 누르면 후킹 공식, 스토리 구조, CTA, 하이라이트·링크 세팅, 수익화 루트와 레퍼런스 계정이 나옵니다.</p>
+<div class="fmap" id="fmap"></div>
+<p class="small mut" style="margin-top:22px">분석 기준: 시트에 적힌 계정 단위 메모(차별 포인트·하이라이트·링크·키워드·수익화). 릴스 한 편 단위의 조회수·후킹 문장은 시트에 없어서, 참고 계정에 릴스를 추가하면 그 데이터로 랭킹이 쌓입니다.</p>
+</div></div>
+</section>
+
+<style>
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.chips button{flex:none;border:1.5px solid var(--line);background:var(--bg);font-size:14.5px;min-height:40px;border-radius:999px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fhead{background:var(--pink);color:#fff}.fhead .wrap{padding-block:clamp(28px,5vw,48px)}
+.fhead h2{font-size:clamp(28px,5vw,46px)}.fhead p{font-size:18px;font-weight:600;max-width:36em;margin:12px 0 0}
+.fcols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,44px);margin-top:28px}
+@media(max-width:860px){.fcols{grid-template-columns:minmax(0,1fr)}}
+.hk{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.hk small{font-weight:750;color:var(--pinkt);font-size:13px}.hk q{display:block;font-size:20px;font-weight:800;line-height:1.3;margin:4px 0 6px;quotes:"“" "”"}.hk p{margin:0;font-size:14px;color:var(--mut)}
+.tline{display:flex;gap:4px;margin:10px 0 4px}.tline div{flex:1;background:var(--soft);border-radius:10px;padding:10px 8px;font-size:13.5px;line-height:1.35}.tline div:first-child{background:var(--yel);color:#141B27}.tline div:last-child{background:var(--pink);color:#fff}.tline b{display:block;font-size:12.5px}
+@media(max-width:600px){.tline{flex-direction:column}}
+.kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 14px;font-size:15px;margin:0}.kv dt{font-weight:750;color:var(--mut)}.kv dd{margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flow span{background:var(--soft);border-radius:999px;padding:5px 12px;font-weight:650;font-size:14px}.flow i{font-style:normal;color:var(--pinkt);font-weight:800}
+.warn{background:light-dark(#FBF3DC,#2a2516);border-radius:14px;padding:12px 14px;font-size:14.5px;margin-top:14px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.mini .bar{grid-template-columns:minmax(0,1fr) 2.4em;font-size:13.5px;padding:3px 0}.mini .bar i{grid-column:1/-1;order:3;height:8px}
+.sec{margin-top:30px}.sec>h3{margin-bottom:12px}
+</style>
+<section class="view" id="v-fields">
+<div class="wrap" style="padding-top:18px"><div class="chips" id="fchips"></div></div>
+<div class="fhead"><div class="wrap"><div class="small" id="fcount" style="font-weight:700"></div><h2 id="fname"></h2><p id="fone"></p></div></div>
+<div class="wrap" style="padding-bottom:60px">
+<div class="fcols">
+<div>
+<div class="sec" style="margin-top:0"><h3>후킹 공식 3가지</h3><div id="fhooks"></div><button id="toGen" style="margin-top:6px">이 분야로 후킹 문장 만들기</button></div>
+<div class="sec"><h3 id="fstoryT">스토리 구조</h3><div class="tline" id="fstory"></div><p class="small mut" id="fstoryD"></p></div>
+<div class="sec"><h3>프로필 퍼널</h3><dl class="kv" id="ffun"></dl><div class="sec" style="margin-top:16px"><div class="flow" id="fmoney"></div></div><div class="warn" id="favoid"></div></div>
+</div>
+<div>
+<h3 style="margin-bottom:10px">이 분야 데이터</h3>
+<div class="mini" id="fdata"></div>
+</div>
+</div>
+<div class="sec"><h3>레퍼런스 계정</h3><div class="cards" id="frefs"></div></div>
+<div class="sec"><h3 id="fallT">이 분야 전체 계정</h3><div class="cards" id="fall"></div></div>
+</div>
+</section>
+
+<style>
+.gen{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,3vw,36px);background:var(--deep);color:#EEF2F6;border-radius:24px;padding:clamp(18px,3vw,32px);margin-top:20px}
+@media(max-width:860px){.gen{grid-template-columns:minmax(0,1fr)}}
+.gen label{display:block;font-size:13.5px;font-weight:700;color:#a9b6c6;margin:10px 0 4px}.gen input,.gen select{background:#1f2a3a;border-color:#33415a;color:#fff}
+.outs{display:grid;gap:8px;align-content:start}
+.out{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#1f2a3a;border-radius:14px;padding:10px 12px}
+.out q{quotes:none;font-weight:750;font-size:16.5px;line-height:1.35}.out small{display:block;color:var(--yel);font-size:12.5px;font-weight:700}.out button{background:#33415a;color:#fff;min-height:40px;font-size:14px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:18px}
+.lc{border:1.5px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.lc h3{display:flex;justify-content:space-between;gap:8px}.lc h3 em{font-style:normal;color:var(--pinkt);font-size:15px;white-space:nowrap}
+.lc .f{background:var(--soft);border-radius:10px;padding:8px 10px;font-weight:700;font-size:14.5px}.lc p{margin:0;font-size:14.5px}.lc ul{margin:0;padding-left:18px;font-size:14.5px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px}.tags span{font-size:12.5px;border-radius:8px;padding:3px 8px;background:var(--soft);font-weight:600}.tags .p{background:light-dark(#DCEAF2,#1d3247);color:var(--pinkt)}.tags .y{background:light-dark(#FBF3DC,#2a2516)}
+</style>
+<section class="view" id="v-hooks"><div class="wrap band" style="padding-top:28px">
+<div class="bulbh"><img class="bulb" src="/reels/bulb.webp" alt="" width="51" height="76"><h2>후킹 문장</h2></div>
+<p class="lead mut" style="margin-bottom:0">16가지 후킹 무기와 공식, 시트에서 쓰인 횟수, 잘 맞는 분야입니다. 먼저 내 주제로 후킹 문장을 뽑아보세요.</p>
+<div class="gen">
+<form id="genF" autocomplete="off">
+<label for="gField">분야</label><select id="gField"></select>
+<label for="gK">주제·키워드</label><input id="gK" value="소금빵">
+<label for="gT">타겟</label><input id="gT" value="출근길 직장인">
+<label for="gA">직함·경력</label><input id="gA" value="동네 빵집 12년차">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label for="gN">숫자</label><input id="gN" value="3" inputmode="numeric"></div><div><label for="gL">지역</label><input id="gL" value="용인"></div></div>
+<p class="small" style="color:#a9b6c6;margin:12px 0 0">예시 값이 들어 있습니다. 바꾸면 바로 다시 만들어집니다. 경력과 숫자는 사실만 적어 주세요.</p>
+</form>
+<div class="outs" id="gOut" aria-live="polite"></div>
+</div>
+<div class="lib" id="lib"></div>
+</div></section>
+
+<style>
+.tool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 10px}.tool input{flex:2 1 220px}.tool select{flex:1 1 150px;width:auto}
+.pri{background:var(--pink);color:#fff}.ghost{background:transparent;border:1.5px solid var(--line)}
+.stat{font-size:13.5px;color:var(--mut);display:flex;gap:8px;align-items:center}.stat i{width:9px;height:9px;border-radius:50%;background:var(--mut);display:inline-block}.stat.ok i{background:#2bb673}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:14px 0 20px}
+.ins>div{background:var(--soft);border-radius:18px;padding:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.cd{border:1.5px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:7px;font-size:14.5px}
+.cd.new{border-color:var(--pink)}
+.cd header{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.cd header a,.cd header b{font-weight:800;font-size:16px;overflow-wrap:anywhere}.cd header span{font-size:12.5px;color:var(--mut);white-space:nowrap}
+.cd .d{font-weight:600}.cd .m{color:var(--mut);font-size:13.5px;line-height:1.45}.cd .m b{color:var(--ink);font-weight:650}
+.met{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px}.met b{color:var(--pinkt)}
+.cd .act{display:flex;gap:6px}.cd .act button{min-height:36px;font-size:13.5px;padding:0 12px}
+.more{display:block;margin:18px auto 0}
+.ro .edit{display:none!important}.ro-only{display:none}.ro .ro-only{display:inline}
+</style>
+<section class="view" id="v-bench"><div class="wrap band" style="padding-top:28px">
+<h2>참고 계정</h2>
+<p class="lead mut" style="margin-bottom:0">시트의 233개 계정에 새 계정·릴스를 계속 더하는 공간입니다. 추가하면 후킹·수익화 태그가 자동으로 붙고, 홈과 분야별 분석이 다시 계산됩니다.<span class="ro-only"> 지금은 보기 전용 화면이에요. 매일 아침 새로 발굴한 계정이 자동으로 더해집니다.</span></p>
+<div class="tool">
+<button class="pri edit" id="addB">+ 새 벤치마킹</button><button class="ghost edit" id="impB">엑셀·CSV 불러오기</button><button class="ghost" id="expB">CSV 복사</button>
+<span class="stat" id="stat"><i></i>저장소 연결 중</span>
+</div>
+<input type="file" id="impF" accept=".xlsx,.xls,.csv" hidden>
+<div id="impBox"></div>
+<div class="ins" id="ins"></div>
+<div class="tool"><input id="q" type="search" placeholder="계정, 키워드, 차별 포인트 검색" aria-label="검색"><select id="qf" aria-label="분야"></select><select id="qh" aria-label="후킹"></select><select id="qm" aria-label="수익화"></select><select id="qs" aria-label="정렬"><option value="">시트 순서</option><option value="new">최근 추가 먼저</option><option value="views">조회수 높은 순</option><option value="er">반응률 높은 순</option><option value="auto">자동 발굴만</option></select></div>
+<p class="small mut" id="qc"></p>
+<div class="cards" id="list"></div>
+<button class="more ghost" id="moreB" hidden>더 보기</button>
+</div></section>
+
+<style>
+.chk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(18px,4vw,44px);margin-top:20px;align-items:start}
+@media(max-width:860px){.chk{grid-template-columns:minmax(0,1fr)}}
+.ci{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.ci input{width:24px;height:24px;min-height:0;accent-color:var(--pink)}.ci small{display:block;color:var(--pinkt);font-weight:750;font-size:12.5px}.ci em{font-style:normal;color:var(--mut);font-size:13.5px}
+.score{position:sticky;top:76px;background:var(--pink);color:#fff;border-radius:22px;padding:22px}
+.score b{font-size:64px;font-weight:900;line-height:1;display:block}.score p{margin:8px 0 0;font-weight:650}
+.diag{margin-top:14px;background:#141B27;color:#fff;border-radius:16px;padding:14px}.diag input{background:#1f2a3a;border-color:#33415a;color:#fff}.diag ul{margin:10px 0 0;padding-left:18px;font-size:14.5px}
+</style>
+<style>
+.dhead{background:var(--deep);color:#EEF2F6}.dhead .wrap{padding-block:clamp(28px,5vw,48px)}
+.dhead p{color:#c4cfdc;max-width:40em;margin:10px 0 0}
+.days{display:flex;gap:6px;overflow-x:auto;padding:14px 0 4px}.days button{flex:none;background:#1f2a3a;color:#EEF2F6;border-radius:12px;min-height:44px;font-size:14px}.days button.on{background:var(--pink);color:#fff}
+.dgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,4vw,40px);margin-top:26px}
+@media(max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.trend{list-style:none;margin:0;padding:0;display:grid;gap:8px}.trend li{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600}
+.srcs{font-size:13.5px;margin-top:14px}.srcs a{display:block;padding:3px 0;overflow-wrap:anywhere}
+.badge{display:inline-block;background:var(--pink);color:#fff;font-size:12px;font-weight:800;border-radius:7px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.why{background:light-dark(#FBF3DC,#2a2516);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600}
+</style>
+<section class="view" id="v-daily">
+<div class="dhead"><div class="wrap"><div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><img src="/reels/mascot.webp" alt="" width="56" height="56"><div class="small" style="font-weight:700;color:#F3DE9A">매일 아침 믹스몽이 찾아온 계정</div></div><h2 id="dT">오늘의 발굴</h2><p id="dS">매일 웹에서 최근 릴스 성장 사례를 조사해 참고할 계정을 참고 계정에 추가합니다.</p><div class="days" id="dDays"></div></div></div>
+<div class="wrap" style="padding-bottom:60px">
+<div class="dgrid"><div><h3 style="margin-bottom:10px">오늘 읽힌 흐름</h3><ul class="trend" id="dTr"></ul><div class="srcs" id="dSrc"></div><p class="small mut" id="dTot" style="margin-top:16px"></p></div>
+<div><h3 style="margin-bottom:10px" id="dPT">새로 추가된 계정</h3><div class="cards" id="dPicks"></div></div></div>
+</div></section>
+
+<style>
+.dg{max-width:820px}.dtop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}.dtop label,.dq legend{font-weight:700}.dtop select{margin-top:6px}
+@media(max-width:600px){.dtop{grid-template-columns:minmax(0,1fr)}}
+.dq{border:0;border-top:1px solid var(--line);margin:0;padding:18px 0}.dq legend{float:left;width:100%;font-size:19px;margin-bottom:10px}.dq legend small{color:var(--mut);font-weight:500;font-size:15px;margin-left:8px}
+.dr{clear:both;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:8px 0}.dr p{margin:0}.seg{display:flex;gap:6px}.seg button{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;min-width:66px;padding:0 10px;font-size:15px}.seg button[aria-pressed=true]{background:#2F6F9F;border-color:#2F6F9F;color:#fff}
+@media(max-width:640px){.dr{grid-template-columns:minmax(0,1fr)}.seg button{flex:1}}
+.dgo{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0;display:flex;align-items:center;gap:14px}.dgo button:disabled{opacity:.45;cursor:not-allowed}
+#rres{margin-top:36px;scroll-margin-top:76px}.rh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 40px;align-items:start}.rh ol{margin:0;padding:20px 20px 20px 42px;background:var(--yel);color:#141B27;border-radius:16px;font-weight:650}.rh li+li{margin-top:8px}
+.r6{margin:28px 0}.r6 .bar{grid-template-columns:5em minmax(0,1fr) 7.5em}.r6 .bar em{white-space:nowrap}
+.plan{background:var(--deep);color:#EEF2F6;border-radius:20px;padding:clamp(18px,3vw,32px)}.plan h3{font-size:24px}.plan q{display:block;quotes:"“" "”";font-size:clamp(21px,3vw,28px);font-weight:800;line-height:1.35;margin:14px 0 4px}.plan .mut{color:#c4cfdc}.plan .tline div{color:#141B27;background:#DCEAF2}.plan .tline div:first-child{background:var(--yel)}.plan .tline div:last-child{background:#2F6F9F;color:#fff}
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin-top:22px}.pc pre{white-space:pre-wrap;font:inherit;margin:6px 0 0;background:#1f2a3a;border-radius:12px;padding:14px;overflow-wrap:anywhere}.pc p{margin:6px 0 0;color:#d6dee8}
+@media(max-width:760px){.rh,.pc{grid-template-columns:minmax(0,1fr)}}.pb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}.pb button{background:#F3DE9A;color:#141B27;min-height:48px}.pb a{color:#cfe4f5}
+</style>
+<section class="view" id="v-diag"><div class="wrap band" style="padding-top:28px">
+<div class="dg"><h2>내 릴스 진단</h2><p class="lead mut" style="margin-bottom:0">최근 올린 릴스 하나를 열어 두고 답해 주세요. 그 영상의 약한 곳과 다음에 만들 한 편을 알려 드려요. 답은 이 브라우저에만 남아요.</p>
+<div class="dtop"><label for="rdF">내 분야<select id="rdF"></select></label><label for="rdG">릴스로 얻고 싶은 것<select id="rdG"></select></label></div>
+<div id="rdQ"></div>
+<div class="dgo"><button class="pri" id="rdGo" style="min-height:48px;padding:0 24px">결과 보기</button><span class="small mut" id="rdN" role="status"></span></div></div>
+<div id="rres" tabindex="-1" style="outline:none"></div>
+</div></section>
+<section class="view" id="v-check"><div class="wrap band" style="padding-top:28px">
+<div class="bulbh"><img class="bulb" src="/reels/bulb.webp" alt="" width="51" height="76"><h2>올리기 전 점검</h2></div>
+<p class="lead mut" style="margin-bottom:0">올리기 직전에 확인하는 목록이에요. 점수보다 비어 있는 칸을 채우는 데 써 주세요.</p>
+<div class="chk"><div id="clist"></div>
+<div><div class="score"><span class="small" style="font-weight:700">내 릴스 점수</span><b id="sc">0</b><p id="scT"></p><button id="scR" style="margin-top:12px;background:#141B27;color:#fff">초기화</button></div>
+<div class="diag"><label for="dg" style="font-weight:700;font-size:14px">후킹 문장 진단</label><input id="dg" value="출근길에 먹기 좋은 소금빵 고르는 법 3가지" style="margin-top:6px"><ul id="dgo"></ul></div></div>
+</div></div></section>
+<style>
+.foot{background:var(--deep);color:#EEF2F6;padding-block:clamp(40px,6vw,64px)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:end}
+@media(max-width:760px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+.foot .wm{font:400 clamp(40px,7vw,72px)/.95 Anton,Impact,sans-serif;letter-spacing:.01em;color:#fff}.foot .tg{font:italic 22px/1.2 "Instrument Serif",serif;color:#F3DE9A;margin-top:6px}
+.foot p{color:#c4cfdc;margin:14px 0 0;max-width:34em}.foot .cta{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none}.pill.a{background:#F3DE9A;color:#141B27}.pill.b{border:1.5px solid #33415a;color:#EEF2F6}
+</style>
+<footer class="foot"><div class="wrap">
+<div><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><img src="/reels/logo-white.png" alt="MIX MONG · Think Design Create" width="240" height="130" style="width:clamp(180px,26vw,260px);height:auto"><img src="/reels/mascot.webp" alt="" width="96" height="96" style="width:clamp(64px,9vw,92px);height:auto"></div><p><span class="serif" style="color:#fff">생각하고, 디자인하고, 창조하다.</span><br>누구에게 어떤 말로 알릴지부터 정하고, 콘텐츠와 릴스·숏폼 영상으로 옮깁니다. 릴스 기획이 막힐 때 믹스몽과 함께 정리해보세요.</p></div>
+<div class="cta"><a class="pill a" href="https://mix-mong.vercel.app/#contact" target="_blank" rel="noopener">상담 신청하기</a><a class="pill b" href="https://mix-mong.vercel.app/" target="_blank" rel="noopener">MIX MONG 홈페이지</a></div>
+</div></footer>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(20,27,39,.55);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px}
+.modal.on{display:flex}.sheet{background:var(--bg);border-radius:22px;max-width:760px;width:100%;padding:clamp(16px,3vw,28px);margin:auto}
+.sheet h3{font-size:22px}.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.fg .w{grid-column:1/-1}
+@media(max-width:600px){.fg{grid-template-columns:minmax(0,1fr)}}
+.fg label{font-size:13.5px;font-weight:700;color:var(--mut);display:block;margin-bottom:3px}
+.sheet fieldset{border:0;padding:0;margin:18px 0 0}.sheet legend{font-weight:800;margin-bottom:8px}
+.sheet textarea{min-height:70px}.row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+</style>
+<div class="modal" id="mod" role="dialog" aria-modal="true" aria-labelledby="modT"><form class="sheet" id="frm" autocomplete="off">
+<h3 id="modT">새 벤치마킹 추가</h3>
+<p class="small mut" style="margin:6px 0 0">계정만 적어도 되고, 릴스 한 편을 분석해도 됩니다. 비워둔 칸은 건너뜁니다.</p>
+<fieldset><legend>계정</legend><div class="fg">
+<div><label for="f_h">인스타 계정 또는 프로필 링크</label><input id="f_h" name="h" placeholder="@account" required></div>
+<div><label for="f_c">카테고리 (자유롭게)</label><input id="f_c" name="c" placeholder="예: 베이커리"></div>
+<div><label for="f_field">분야</label><select id="f_field" name="field"></select></div>
+<div><label for="f_f">팔로워</label><input id="f_f" name="f" placeholder="예: 12만"></div>
+</div></fieldset>
+<fieldset><legend>릴스 한 편 (선택)</legend><div class="fg">
+<div class="w"><label for="f_url">릴스 링크</label><input id="f_url" name="url" placeholder="https://www.instagram.com/reel/..."></div>
+<div class="w"><label for="f_hook">후킹 문장 (첫 자막·첫 말)</label><input id="f_hook" name="hook"></div>
+<div><label for="f_first">첫 3초 화면</label><input id="f_first" name="first" placeholder="예: 완성된 케이크 단면"></div>
+<div><label for="f_story">스토리 구조</label><select id="f_story" name="story"></select></div>
+<div class="w"><label for="f_cta">CTA</label><input id="f_cta" name="cta" placeholder="예: 댓글 '레시피' → DM"></div>
+<div><label for="f_views">조회수</label><input id="f_views" name="views" inputmode="numeric" placeholder="예: 85만"></div>
+<div><label for="f_likes">좋아요</label><input id="f_likes" name="likes" inputmode="numeric"></div>
+<div><label for="f_comments">댓글</label><input id="f_comments" name="comments" inputmode="numeric"></div>
+<div><label for="f_saves">저장</label><input id="f_saves" name="saves" inputmode="numeric"></div>
+<div><label for="f_shares">공유</label><input id="f_shares" name="shares" inputmode="numeric"></div>
+</div></fieldset>
+<fieldset><legend>계정 분석</legend><div class="fg">
+<div class="w"><label for="f_d">계정의 차별 포인트</label><textarea id="f_d" name="d"></textarea></div>
+<div><label for="f_hl">하이라이트 세팅</label><input id="f_hl" name="hl"></div>
+<div><label for="f_l">링크 종류</label><input id="f_l" name="l"></div>
+<div><label for="f_k">대표 키워드</label><input id="f_k" name="k"></div>
+<div><label for="f_m">수익화 방법</label><input id="f_m" name="m"></div>
+<div class="w"><label for="f_memo">메모</label><input id="f_memo" name="memo"></div>
+</div></fieldset>
+<p class="small" style="margin:16px 0 4px;font-weight:700">자동 분석</p><div class="tags" id="prev"><span>입력하면 태그가 붙습니다</span></div>
+<div class="row"><button type="button" class="ghost" id="cancel">취소</button><button class="pri" type="submit" id="saveB">저장</button></div>
+</form></div>
+
+<script type="application/json" id="seed">[{"c":"음식 리뷰","h":"gimbapzip","d":"김밥만 소개","hl":"팝업 안내, 책 소개, 협업 홍보","l":"책 판매, 굿즈 판매, 행사 신청","k":"김밥 큐레이터굿즈 및 책 판매, 팝업 및 행사 진행","m":"","f":"","v":""},{"c":"맛집 소개","h":"biggn_o","d":"영상 상단에 한 문장으로 요약, 직접 더빙","hl":"","l":"협업 문의","k":"맛케어","m":"협찬 및 협업","f":"","v":""},{"c":"애완용품 판매","h":"hamdal_official","d":"직접 크레를 기르며, 본인의 도마뱀을 위한 제품을 만들고 판매","hl":"제품 후기, 이벤트 안내","l":"제품 사이트","k":"크레스티드 게코","m":"제품 판매","f":"","v":""},{"c":"미용","h":"arteam_jo","d":"솔루션(어울리는 머리, 단점 보완)을 제시하며 비포&에프터 담기","hl":"예약 안내, 시술 예시","l":"매장 링크(네이버)","k":"헤어컨설팅 전문 디자이너","m":"방문 유도로 매출 상승","f":"","v":""},{"c":"요리, 레시피","h":"jini_39242","d":"요리 과정을 담은 영상에 자막으로 레시피 꼼꼼히 안내","hl":"조회수가 높은 레시피 영상","l":"공구 제품","k":"집밥 기록","m":"공동 구매","f":"","v":""},{"c":"패션 리뷰","h":"bigtallria","d":"체형 커버용(66,77) 코디 추천","hl":"본인 제품 소개, 후기 모음","l":"제품 및 굿즈 구매 사이트","k":"패션 리뷰어","m":"제품 판매","f":"","v":""},{"c":"카페(비즈니스 계정)","h":"sogulsok","d":"좋은 크림을 사용한 디저트 판매","hl":"클래스 안내,예약 방법","l":"카페 예약, 창업반 클래스 신청","k":"카페","m":"제품 홍보로 매출 상승","f":"","v":""},{"c":"살림 공유","h":"hoo_mom__","d":"시어머니와 며느리가 함께 등장","hl":"공구 제품 소개, 이벤트 안내","l":"공구 제품 판매 사이트","k":"살림 노하우","m":"공동 구매","f":"","v":""},{"c":"교육","h":"_voicemood_","d":"디테일한 상황 제시 후 그걸 해결하며 지식을 전달","hl":"컨설팅 후기, 책 소개","l":"컨설팅 신청, 책 판매","k":"스피치 컨설팅","m":"책 판매, 컨설팅 진행","f":"","v":""},{"c":"운동","h":"pila_nyong","d":"쌍둥이 자매가 누구나 할 수 있는 운동을 음악에 맞춰 소개","hl":"유튜브 홍보, 클래스 후기","l":"공구 제품 판매 사이트","k":"홈트레이닝","m":"수업 참여 유도, 공동 구매","f":"","v":""},{"c":"전문직","h":"lyhscr7","d":"재활 교육하는 한의사 / '누적 수강생 2만명 이상'을 강조 / '간단속근육운동' 등 책 집필","hl":"해부학공부법 소책자 후기 / MAS후기","l":"진료예약 / 무료 세미나 톡방 / 소책자 무료받기 / 유튜브 / 본인프로필(막힘)","k":"재활 교육하는 한의사 / 건강을 교육하는 한의사","m":"책 저작권료 / 재활 교육 / 유튜브 / 한의원 운영","f":"","v":""},{"c":"한의사","h":"kkeut_official_","d":"원장 1:1 상담,다이어트 전문 한의원","hl":"이달의 이벤트, 예약 안내, 위치 ,시술전문","l":"시술노트,끗한의원 유튜브","k":"피부 다이어트 전문","m":"유튜브","f":"","v":""},{"c":"한의사","h":"gungang_doctor","d":"비대면 진료 상담신청, 1:1 다이어트 상담","hl":"진료 과목, 진료시간","l":"건강한의사 김형배 유튜브","k":"다이어트 전문","m":"유튜브","f":"","v":""},{"c":"뷰티원장","h":"","d":"속눈썹펌 재료문의, 제품소개","hl":"팔레트 후기,펌제 후기,젤리세럼 후기","l":"제품 구매 사이트","k":"속눈썹펌 전문 재료","m":"제품홍보","f":"","v":""},{"c":"뷰티원장","h":"","d":"눈썹/아이라인/입술 시술 전문","hl":"","l":"네이버 블로 / 시술 전문 사이트","k":"뷰티 반영구 시술 등등","m":"시술홍보","f":"","v":""},{"c":"뷰티원장","h":"","d":"멜라닌 관리&속눈썹펌 시술","hl":"진료 가격,이벤트,리뷰","l":"네이버 예약,카카오채널 문의","k":"멜라닌 관리 속눈썹펌 시술","m":"시술홍보","f":"","v":""},{"c":"캠핑","h":"","d":"캠핑에 대한 정보 & 캠핑 제품","hl":"제품소개 ,캠핑할떄 잘맞는 음식소개","l":"캠핑유튜브","k":"여행정보 공유","m":"제품소개,유튜브","f":"","v":""},{"c":"캠핑","h":"","d":"여행 정보,숙소 정보","hl":"","l":"숙소 가격&정보  공유","k":"숙소 정보 가격 공유","m":"숙소 공구&제품공구","f":"","v":""},{"c":"캠핑","h":"","d":"캠핑 맛집여행 정보","hl":"백패킹 ,여행지역 소개","l":"그래가 캠핑  추천코드","k":"여행정보 공유","m":"그래가 캠핑 공구","f":"","v":""},{"c":"캠핑","h":"","d":"여행&캠핑&맛집 공유","hl":"계절마다 가는 여행지 소개","l":"유튜브 소개 블로그 소개","k":"여행지 공유","m":"유튜브&블로그","f":"","v":""},{"c":"요리","h":"food_radio_","d":"요리 레시피, 얼굴공개/직접 만든 음식 평가, 식사/디저트/음료까지 확장","hl":"이벤트 당첨자발표, 레시피 후기모음","l":"인포크링크_SNS계정, 레시피북, 쿠팡파트너스 링크","k":"꿀팁, 다이어트, 유행","m":"공구, 협찬, 책출간, 쿠팡파트너스","f":"","v":""},{"c":"요리","h":"yuziman__","d":"건강한 요리 레시피, 한그릇 요리 위주, 고단백 식단 많은편 (얼굴미공개)","hl":"공구, 자취무물, My노멀, 오늘의요거트, 사용설명서, 책리뷰, 펀딩 등","l":"인포크링크_SNS계정, 공구 공지, 레시피북, 쿠팡파트너스 링크","k":"건강레시피, 다이어트","m":"공구, 협찬, 책출간, 쿠팡파트너스","f":"","v":""},{"c":"요리","h":"yumyumhae","d":"요리 레시피+재밌는 말투 나레이션, 가독성좋은 썸네일, 최근엔 가전/주방용품 협찬 및 공구 위주","hl":"공구제품(바쎌사용방법, 이벤트발표, 천연세정제 …)","l":"인포크링크_공구템 고객센터, 공구일정, 레시피, SNS채널","k":"초간단레시피, 살림템","m":"공구, 협찬","f":"","v":""},{"c":"요리","h":"__cookduck","d":"똑똑한 냉동소분/밀프랩/이유식 팁, 컨셉과 일치하는 재밌는 말투","hl":"공구제품(망고, 윙플라, 이벤트발표, 집탑실리콘팩), 요리후기모음, 레시피북, 유튜브 등","l":"인포크링크_카카오채널, 공구일정/알림, 레시피북","k":"냉동, 밀프랩, 밀키트, 이유식","m":"공구, 협찬, 책출간","f":"","v":""},{"c":"베이커리","h":"dong_lee2","d":"카페 오픈 준비 영상, 아기자기한 감성","hl":"운동, 라떼아트연습, 강아지 (개인 기록용으로 사용하는 듯)","l":"유튜브 채널_베이커리카페 오픈vlog","k":"1인자영업자, 9평카페","m":"모객","f":"","v":""},{"c":"베이커리","h":"cafe_brin","d":"카페일상, 베이커리&음료 제조 릴스","hl":"메리크리스마스, 교토호차라떼, 교토말차라떼","l":"","k":"작은카페, 1인카페","m":"모객","f":"","v":""},{"c":"베이커리","h":"mealwoo","d":"케이크 비주얼, 케이크 자르는 영상","hl":"책후기, 베이킹클래스후기, 제품후기, 제품공지","l":"인포크링크_케이크예약, 문의채널, 유튜브, 온라인스토어, 클래스 공지","k":"케이크, 9평카페","m":"모객, 클래스모집, 책출간","f":"","v":""},{"c":"약사","h":"iam_yaksa","d":"본인에 맞는 약상담, 타겟/증상 공략, 명확한 숫자로 표현(ex.Best/7가지)","hl":"이벤트발표, 5월 일정, 춘천맛집, 30kg감량비법, 무물","l":"인포크링크_영양제정보, DM링크, 협찬제품링크, 영양제 정보정리 링크","k":"약국템, 점수표, 중요도, 약삼당","m":"공구, 협찬","f":"","v":""},{"c":"약사","h":"yuni__yaksa","d":"엄마약사로서 여자/엄마로서 신뢰성 부여, 관련 제품 추천, 명확한 숫자 표현","hl":"비타민C아연, 만성염증 해킹, 추천제품 후기, 방송 등","l":"인포크링크_제품광고, 유용한 정보 정리본, 인스타 비밀방, 공구일정 캘린더","k":"엄마약사, 우리아이, 여자, 임신","m":"공구, 협찬","f":"","v":""},{"c":"약사","h":"supermom_yaksa","d":"슈퍼맘약사, 아이 관련 제품/성분 추천 많음, 특정증상 공략","hl":"작은마라톤, 유산균, 건강동지이야기, 오메가3, 월간약방가이드 등","l":"인포크링크_공구제품 구매/문의 링크, 공구 일정 캘린더, 영양제 관련 정보정리본","k":"아이들, 우리아이","m":"공구, 협찬","f":"","v":""},{"c":"미용실","h":"","d":"앞머리 교정 전문","hl":"아데르,방문안내,주차안내,모류교정","l":"미용실 예약,위치","k":"모류교정펌 원조","m":"미용 시술","f":"","v":""},{"c":"쥬얼리","h":"loveenb","d":"아버지 30년 공장에서 직접 제작하는 쥬얼리","hl":"브랜드,OOTD,NEW","l":"주얼리 신상,세일 판매","k":"직장인 주얼리","m":"쥬얼리 판매","f":"","v":"inpock"},{"c":"블루베리","h":"seonhyangwon_blueberry","d":"16년차 친환경 블루베리, 무농약 인증","hl":"잎차 개발, 공식판매처, 농장 전경","l":"잎차, 블루베리","k":"무농약 인증 블루베리","m":"블루베리, 블루베리 잎차 판매 수익","f":"","v":"inpock"},{"c":"세금 절세 정보","h":"ryun_tax","d":"13년차 세무사","hl":"업무하는 일상, 세무사 홍보 영상","l":"세무사 상담","k":"13년차 세무사","m":"세금 절세 상담 수익","f":"","v":"littly"},{"c":"블로그","h":"rster","d":"블로그 마케팅 컨설턴트","hl":"자영업자 무료특강, 블로그 수익화, Q&A","l":"블로그 교육 문의, 마케팅 대행 문의","k":"블로그 마케팅 컨설턴트","m":"블로그 교육, 마케팅 대행 수익","f":"","v":"littly"},{"c":"농업","h":"otomate","d":"40년 아버지 철학, 유기농 토마토 인증 농장, 직장인에서 퇴사 후 농업","hl":"","l":"토마토,방울토마토 판매","k":"오토마테팜","m":"토마토 수익, 농업 강의","f":"","v":"littly"},{"c":"선물","h":"mabeeeeeen","d":"선물 추천하는 여자","hl":"선물논란종결, 이벤트, 선물포장꿀팁, 선물이란","l":"플라워티북, 선물 포장 용품","k":"메이빈,선물추천하는 여자","m":"플라워티북 판매, 선물 용품 판매","f":"","v":"littly"},{"c":"다이어트 식단 공유","h":"__kunii","d":"10분 다이어트 식단","hl":"함께해요, 단백질 소시지, 소형 2단 찜기, 저당 아이스크림, 이벤트","l":"블로그 레시피, 식단 강의, 유튜브 구경","k":"내가 먹고 싶은 다이어트 식단 공유, 어려운 요리 선호x","m":"식단 강의, 식단 음식 판매, 식단 레시피 구독 수익료","f":"","v":"inpock"},{"c":"재테크","h":"newlywed_tech","d":"3년만에 2억모은 직장인의 재테크 노하우","hl":"주식 공부방, 인스타 소통방, 돈관리무물","l":"경제공부방,인스타수익화소통방,투자전략,광고 판매처","k":"신혼테크, 자기계발, 절약, 주식","m":"투자 전략, 인스타 수익화 강의, 광고 수익,협업 출강 수익","f":"","v":"littly"},{"c":"인플루언서","h":"fairy_alina_asmr","d":"릴스 asmr","hl":"","l":"유튜브, 틱톡, 테무코드","k":"Arms creator","m":"링크유도?","f":"","v":""},{"c":"브랜드","h":"mahina.kr","d":"수출 취소된 샤롱으로 만드는 튜브탑","hl":"팝업, 팝업공지, 튜브탑, 훌라걸, 요기니, 앰버서더","l":"공식 홈페이지, 면세점샵, 해외배송 안내, 카톡채널상담, 팝업 주소 안내","k":"튜브탑","m":"제품 판매","f":"","v":""},{"c":"브랜드","h":"bigteamcom","d":"바퀴외 벌레퇴치 정보 공유","hl":"","l":"스마트스토어","k":"성공 100% 해충퇴치, 솔루션","m":"제품 판매, 퇴치예약","f":"","v":""},{"c":"인플루언서","h":"white.otter9291","d":"사람이 아닌 수달의 의인화 브이로그","hl":"배경화면 보러가기, 낭만백수달 굿즈","l":"유튭, 틱톡, 스레드, 배경화면, 굿즈상품","k":"억울한 게 많은 하얀 수달 이야기","m":"광고, 협찬, 굿즈 판매","f":"","v":""},{"c":"브랜드","h":"sanon_stay","d":"힐링 숙박","hl":"산온in미디어, 주차및출차팁, 친환경, 공간안내","l":"예약페이지, 퍼퓸판매페이지","k":"우리만의 안온한 하루","m":"숙박 예약","f":"","v":""},{"c":"인플루언서","h":"hea_lthyfriends","d":"Ai로 만든 사물, 음식의 의인화 정보공유","hl":"엠버서더(기업광고)","l":"","k":"몸에 좋은 거 알려줄게","m":"광고, 협찬","f":"","v":""},{"c":"퍼스널브랜딩","h":"secret.archive.here","d":"꿀팁, 디자인소스 공유","hl":"리뷰, 비밀할인쿠폰, 수강생작업물, 무물보, 무료소스","l":"강의, 책판매, 협업 제안링크","k":"브랜딩 정보 창고","m":"강의, 협업","f":"","v":""},{"c":"브랜드","h":"dalccomi","d":"100% 동물성 생크림케이크","hl":"후기, 일본어안내, 오시는 길","l":"카톡플친링크","k":"강남케이크, 레터링케이크, 생화케이크","m":"제품 판매","f":"","v":""},{"c":"브랜드","h":"kkum.sok","d":"꿈속같은 스튜디오 촬영","hl":"예약안내, 제휴샵, 꿈속포즈백서, Q&A, 리뷰, 오시는길","l":"컨셉 리스트, 예약링크","k":"누적촬영 2000+, 시즌별 컨셉","m":"촬영 예약","f":"","v":""},{"c":"전문직","h":"tyyang_lawyer","d":"9년차 변호사 / 변호사 드라마숏츠 직접 연기하는 변호사","hl":"유튜브, 승소,일상, 촬영, 방송 / 사칭주의","l":"소송참여 링크 / '로톡' 상담예약 / 저녁식사모임 운영 / 유튜브","k":"크리에이터 변호사","m":"유튜브, 인스타그램 운영 / 광고수입 / 변호사 수임비","f":"","v":""},{"c":"브랜드","h":"ninibelle._","d":"1:1 맞춤 속눈썹 전문샵","hl":"시술미리보기, 리뷰, 쿠폰, 휴무, 확장이전, 회원권, 컬러래쉬, 주차건물찾기,","l":"네이버예약, 카카오문의, 주차찾아오는길안내","k":"1:1 맞춤, 수원속눈썹","m":"시술 예약","f":"","v":""},{"c":"인플루언서","h":"nayeon07211","d":"하늘색 계정색, 릴스 제품 리뷰","hl":"코덕, DIY, 사칭주의, 산리오, 어바웃미, 카메라모음, 눈사람, 덕질컬렉션모음, 소식, 제페토 등등..","l":"오늘의 집과 쿠팡 파트너스 활동 링크","k":"코덕, 산리오, 리뷰","m":"광고, 협찬","f":"","v":""},{"c":"퍼스널브랜딩","h":"gagarin.works","d":"디자인","hl":"퍼스널워크, 모임, 2024, 5주년, 문의, 2022, 콜로소","l":"텀블벅, 포트폴리오사이트, behance, 콜로소","k":"그래픽 디자인 스튜디오","m":"강의, 디자인 의뢰","f":"","v":""},{"c":"인플루언서","h":"yamyamitv","d":"가리지않는 먹방","hl":"","l":"추천 식품링크, 쿠팡 파트너스 활동 링크","k":"🐸🐚🐙🐌🐛","m":"광고, 제휴","f":"","v":""},{"c":"제품리뷰, 제품홍보","h":"5bok_house","d":"스토리텔링, 직수입","hl":"직접 써본 제품 브랜드들 소개","l":"블로그, 제품구매링크","k":"직접 써본 제품만 소개","m":"공구, 직접제작한 물품판매","f":"","v":""},{"c":"살림제품리뷰, 생활꿀팁공유","h":"bomzipsa","d":"살림하는 주부, 자취생","hl":"직접 써본 제품 브랜드들 소개","l":"제품구매링크","k":"살림팁, 살림템","m":"광고수익, 협찬, 공구","f":"","v":""},{"c":"핸드메이드 제품판매업체","h":"diary_cover__","d":"학용품쓰는 학생, 라이브방송으로 신상소개","hl":"시그니처제품소개, 고객후기","l":"판매 스마트스토어","k":"핸드메이드제품, 주문제작","m":"매출증가","f":"","v":""},{"c":"가성비여행할인팁공유, 호텔및 숙소 공유","h":"lulu__mignon","d":"정보공유 스토리(상황별), 국내가성비숙소","hl":"각 지역 호텔 리뷰","l":"직접 다녀온 후기블로그, 특가호텔판매","k":"가성비, 감성, 세련된 여행","m":"광고 및 협찬","f":"","v":""},{"c":"데일리룩","h":"yes_line_","d":"66사이즈 타겟, 키작고 애매한 몸매","hl":"Q&A, 다이어트방법, 데일리룩 소개","l":"쿠팡파트너스","k":"애매뚱, 66사이즈","m":"협찬, 개인쇼핑몰 DM을 통해 홍보, 쿠팡파트너스","f":"","v":""},{"c":"뷰티","h":"5d_jr","d":"얼굴형과 골격을 고려한 헤어컨설팅","hl":"직원 구인, 강의 이력, 리뷰, 네이버 리뷰 기반한 우수 디자이너 선정 내용","l":"미용실 예약","k":"퍼스널 컨설팅, 얼굴형에 따른 다양한 레이어드 스타일","m":"강의, 미용실 예약","f":"","v":""},{"c":"주얼리 포장판매업체","h":"abbjewelry06","d":"asmr 주얼리 포장영상","hl":"언박싱모습, 고객리뷰","l":"제품구매링크","k":"주얼리포장, asmr포장","m":"매출증가","f":"","v":""},{"c":"피부과, 성형외과, 시술","h":"dr.alum","d":"동안시술에 대한 설명 및 예뻐진 연예인분석","hl":"일상공유","l":"유튜브","k":"동안시술","m":"시술자증가, 유튜브구독자증가","f":"","v":""},{"c":"제품리뷰, 제품홍보","h":"black_minn_","d":"요리의 날것을 보여주는 캠핑족","hl":"종류별,행사별 캠핑 공유","l":"유튜브","k":"먹방캠핑","m":"광고, 협찬, 유튜브구독자증가","f":"","v":""},{"c":"건강","h":"suniet_fit","d":"혈당관리, 유지어터","hl":"","l":"추천제품","k":"건강","m":"공구, 쿠팡파트너스","f":"","v":""},{"c":"패션","h":"yeonjigamsung","d":"3040 컬러감 있고 편하면서 예쁜 옷 스타일링","hl":"출근룩 모음","l":"유튜브","k":"패션","m":"유튜브 광고, 제휴링크, 쇼핑몰 공동구매","f":"","v":""},{"c":"아이식단","h":"dareun_mamma","d":"건강한 육아식단","hl":"공구일정, 식재료정보, 레시피","l":"책구매, 공구","k":"아이식단","m":"책, 공구","f":"","v":""},{"c":"재테크","h":"hosijul","d":"재테크 정보공유","hl":"무물모음","l":"협업,광고","k":"재테크","m":"협업, 광고, 지식사업","f":"","v":""},{"c":"건강","h":"jejeloun_healthy","d":"건강한 식단 공유","hl":"목초육정보, 도라지제품정보","l":"유튜브채널, 공구CS","k":"건강","m":"식품 공구","f":"","v":""},{"c":"여행","h":"_chaem_trip","d":"경남토박이가 알려주는 여행, 맛집","hl":"지역별 축제정보, 행사정보","l":"카카오채널","k":"여행","m":"광고","f":"","v":""},{"c":"육아","h":"can.dy_mom","d":"직접 검증한 솔직 리뷰, 육아템 소개","hl":"공구일정, 꿀팁정보, 엄마의 하루","l":"공구링크, 쿠팡파트너스","k":"육아","m":"공구, 쿠팡파트너스","f":"","v":""},{"c":"건강","h":"elplanc_health","d":"암 경험 딛고 건강 회복한 40대의 건강식품추천","hl":"영양제, 다이어트 정보","l":"공구링크, 쿠팡파트너스","k":"건강, 다이어트","m":"공구, 쿠팡파트너스","f":"","v":""},{"c":"패션","h":"hermann_dahee","d":"미용사의 감각 있는 패션정보","hl":"일상, 헤어샵예약, 리뷰, 데일리룩","l":"공구, 광고","k":"패션","m":"공구, 협찬광고","f":"","v":""},{"c":"브랜드","h":"nuldam_official_kr","d":"죄책감없는 비건,고단백, 저당, 고식이섬유","hl":"신상품, 캐릭터활용, 성장모먼트,  / 리뷰, 브랜드정체성","l":"널담공식몰, 널담크루모집구글폼 / 카카오톡,널담노션리플렛,블로그,틱톡 / 널담은공간,고객센터","k":"지구보호, 비건디저트","m":"온라인마켓, 오프라인마켓, / 먹방인플루언서광고, 웰니스인플루언서광고 / 라이브커머스","f":"","v":""},{"c":"브랜드","h":"mude_official","d":"감성적인 무드의 피드, 팔로워애칭있음","hl":"전품목 상품군 하나씩 세팅, 리뷰","l":"공식몰, 네이버스마트스토어","k":"MOOD / 컬러무드 / 나만의무드","m":"인플루언서광고, / 스마트스토어, 올리브영 등 온라인마켓 / 오프라인마켓","f":"","v":""},{"c":"브랜드","h":"noirnine_london","d":"런던을 베이스로 한 감성적인 패션피드","hl":"멤버쉽, 무물,신상품,재입고","l":"국가별 공식스토어","k":"좋은 조합 / 좋은 아이템 / 데일리 아이템","m":"공식몰판매","f":"","v":""},{"c":"브랜드","h":"3o3_official","d":"군더더기없이 깔끔하고 정확한 내용의 피드","hl":"서비스 안내, 후기 / 보안가이드,숨은 돈 소식","l":"어플 다운로드 링크","k":"숨은돈찾기","m":"어플에서 환급금 대행서비스 제공 수수료","f":"","v":""},{"c":"전문직","h":"dr99_core","d":"압구정역 피부과 운영 / 유튜브채널 운영 / 15년 경력","hl":"이벤트, 신상기계런칭","l":"카카오톡채널, 공식홈페이지 / 유튜브채널, 피부과 공식 인스타그램","k":"피부과전문의","m":"유튜브, 틱톡, 인스타그램 / 병원운영","f":"","v":""},{"c":"전문직","h":"byak_yaksa","d":"여성건강전문 / 약사 대상 강사 / 여성을 타깃으로 한 릴스/캐러셀 피드","hl":"공구일정, 정리본, 약사스터디","l":"제품구매링크, 정리본 링크 / 카카오톡 여성건강 정보공유방 / 카카오톡 개인상담 / 약사 스터디 모집 / 스터디 안내사항","k":"삐약약삭 / 여성건강 1타 약사","m":"공구 / 스터디 강의 / 약국 운영","f":"","v":""},{"c":"인플루언서","h":"nice_bini","d":"날것의 피드 / 아줌마들 공감대 형성 인스타 운영 / 코믹한 릴스","hl":"룸투어, 브랜드 제품 마켓","l":"쓰레드","k":"애줌마, 공동구매, 패션링크공유","m":"마켓콜라보, 공동구매, 광고, 라이브커머스","f":"","v":""},{"c":"인플루언서","h":"by_ladymimi","d":"다이어터들을 위한 눈바디, / 시술정보 등 가감없이 공유","hl":"공구일정, 브랜드 제품 후기 / 자녀들","l":"공동구매, CS링크","k":"아름답게 늙기 / 솔직리뷰 / 공동구매","m":"마켓콜라보, 공동구매, 광고, 라이브커머스","f":"","v":""},{"c":"인플루언서","h":"haeriporter","d":"코믹한 릴스, 기혼자들 공감대 형성 / 호기심을 자극하는 피드 / ᄁᆞᆯ끔한 구성의 피드","hl":"아들, 소개팅프로그램 / 포르투여행, 무물","l":"인스타그램 해리포터 스몰토크 방","k":"유머감각 뛰어난 사진작가 / 가정적인 남편이자 아빠 / 성겨좋은 친구","m":"본업 촬영과 스튜디오 운영 / 광고 / 유튜브 출연","f":"","v":""},{"c":"인플루언서","h":"forever____25","d":"유머러스하고 호기심을 자극하는 피드 / 부캐활용","hl":"여행지와 본인에피소드","l":"협업 브랜드 판매 채널","k":"전일이 / 前댄서 출신 크리에이터","m":"마켓콜라보, 광고, 유튜브출연","f":"","v":""},{"c":"영어교육 / (인플루언서)","h":"hyorin_papa2","d":"* EBS강사&전직교사 전문성 강조 / * 자녀 영어교육 뿐만 아니라 초중고 교육정보 공유 / * 게시물이 캐러셀, 릴스 구분 명확","hl":"강연 후기 / 영어코칭 후기 / 실제 본인 자녀 일상(영어나 교육과 상관 없음)","l":"강연 신청 / 코칭 신청 / 책 구매 / 정보공유(유튜브 채널, 방송출연)","k":"EBS강사, 전직 교사, 영어교육 크리에이터","m":"강연, 코칭, 책 판매","f":"","v":""},{"c":"영어교육 / (인플루언서)","h":"playallday_365","d":"*엄마표 영어 교육 방법(초등 위주, 책 추천, 학습 자료 추천) / *실제 자녀가 영어하는 모습 노출","hl":"학습자료 광고 / 위 자료에 대한 후기 / 년도별 스토리 QnA 모음","l":"자료 구매 / 정보공유(카페 등) / 책 구매","k":"하루 5분 영어 놀이 & 영어책 추천","m":"학습 자료 판매, 책 판매","f":"","v":""},{"c":"영어교육 / (인플루언서)","h":"seanyul_mom","d":"*해외 거주 경험 강조 / *엄마표 영어 교육 방법(유아 위주) / *실제 자녀가 영어하는 모습 노출(상황별 영어 표현 알려주는데 엄마와 대화하는 방식의 영상으로)","hl":"공구 상품들 광고 및 리뷰","l":"공구 / 영어 자료 공유","k":"엄마표영어, 이중영어, 유아영어","m":"공구(책,장난감,교구,의류 등 육아의 다양한 분야)","f":"","v":""},{"c":"다이어트(인플루언서)","h":"on1y.sol","d":"*다이어트 기록으로 시작>다이어트 정보 공유>운동복 쇼핑몰 사업 창업(팔로워들이 히스토리를 알고 있음)","hl":"공구 광고 / 스토리 Qna / 다이어트 기록","l":"본인 운영 쇼핑몰","k":"건강한 다이어트","m":"의류 판매, 공구(다이어트 보조 제품들)","f":"","v":""},{"c":"아이폰스냅(브랜드)","h":"olivit_snap","d":"*웨딩 계정, 돌 계정 따로 만들어 타겟 명확함 / *서울, 경기 라는 구체적 지역 명시","hl":"작가 포트폴리오 / 상품 구성 / 후기 및 Qna","l":"포트폴리오 및 후기(웨딩 포함) / 청첩장 제작 의뢰","k":"돌스냅, 돌잔치스냅, 서울·경기 아이폰스냅","m":"촬영, 청첩장 제작","f":"","v":""},{"c":"아이폰스냅(브랜드)","h":"lonjaysnap","d":"*웨딩업계 경력, 여성 작가 강조(신부의 니즈 잘 파악할 수 있다는 메시지 전달)","hl":"공지, 후기, 제휴업체","l":"예약문의 / 상품 구성 및 가격 / 웨딩홀별, 작가별 포트폴리오","k":"웨딩 7년 경력(호텔,드레스샵 출신), 5인 여성 작가, 홀 별 포트폴리오, 서울 경기","m":"촬영","f":"","v":""},{"c":"베이커리(브랜드)","h":"gwajabang_seoul","d":"*파티시에가 직접 만드는 영상 보여주면서 시즌별 메뉴 업데이트 되곤 함 / *신메뉴가 만들어지게 된 히스토리를 보여줌","hl":"메뉴 라인업, 예약, 채용, 세미나&매거진 인터뷰, 저서 홍보 등","l":"유튜브 채널 / 택배 / 제품 예약 / 굿즈(키링) 구매 등","k":"유럽 디저트, 동양적 재료와 현대적 테크닉","m":"매장 매출, 팝업스토어 매출, 강연, 책 판매","f":"","v":""},{"c":"약사(전문가)","h":"yakstory119","d":"*정보제공 릴스 많음(순위, 베스트&워스트, 추천 비추천 등의 형식) / *공구 등의 광고는 일반 게시물로 구분","hl":"본인이 직접 먹는 영양제","l":"영양제 공동구매 / 상담 채널(영양제 문의 및 공구상담)","k":"유튜브 약들약 채널 190만 유튜버","m":"공구 및 상담","f":"","v":""},{"c":"헤어(CEO)","h":"my.o_","d":"*시술 전후 사진으로 유명세, 단발머리 특화 / *헤어샵 분점 이후 어덴비 라는 헤어제품 브랜드 론칭","hl":"본인 사생활(인플루언서 느낌) / 브랜드 제품 홍보 / 저서 홍보","l":"브랜드 제품 구매 / 책 구매 / 헤어샵 예약문의","k":"단발머리 대통령","m":"매장 매출, 브랜드 제품 매출, 책 판매","f":"","v":""},{"c":"약사,치과의사(전문가)","h":"yakmom_dentdad","d":"*부부가 운영하는데 약사 엄마, 치과의사 아빠 / *부모의 마음으로, 전문가 시선으로 건강 정보 공유 가능","hl":"본인자녀 성장기록 / 스토리 Qna","l":"치과 위치 / 살림템 공유 / SNS 채널","k":"영유아 건강 정보","m":"병원(약국)매출, 공구, 쿠팡파트너스","f":"","v":""},{"c":"생활 용품","h":"bbanggootem","d":"뷰티부터 인테리어 생활용품까지 각각의 꿀탬들을 소개","hl":"","l":"각각 꿀탬들 판매","k":"생활 속 꿀탬","m":"제품 소개 및 판매","f":"","v":""},{"c":"자녀교육","h":"twoyumom_with","d":"자기주도 공부하는 두아들 엄마로써 직접 만든 학습 루틴 및 교과연계 체험 및 배움스팟 공유","hl":"","l":"쿠팡 파트너스 링크(책, 교구 구매)","k":"유초등교육, 초등수학","m":"광고, 협찬, 자기주도학습 도서 및 교구 구매유도","f":"","v":""},{"c":"약사","h":"wikiyaksa","d":"약사가 직접 먹어보고 추천하는 영양제 및 건강정보","hl":"제품소개, 기부나눔, 공구일정, 본인소개 및 일상","l":"밴드가입, 본인소개, 공구일정 및 제품 링크","k":"아빠약사","m":"공구, 광고, 협업, 영상에 소개한 제품 구매 유도","f":"","v":""},{"c":"약사","h":"ceci_yaksa","d":"18년차 약사","hl":"마켓일정, 세시드 여정, 세포루틴","l":"이벤트, 공구","k":"피부장벽 멘토","m":"공구, 광고","f":"","v":""},{"c":"퍼스널브랜딩","h":"6a.tip","d":"각종 육아꿀팁 소개","hl":"","l":"라이브방송 및 육아물품 구매링크","k":"육아꿀팁","m":"링크셀러","f":"","v":""},{"c":"여행","h":"yeomi.travel","d":"대한민국 no.1 여행채널","hl":"여행꿀팁, FAQ, 우정실험","l":"제휴소개서","k":"여행","m":"제휴 및 광고","f":"","v":""},{"c":"여행","h":"japan_realtrip","d":"실시간 일본여행자 커뮤","hl":"일본 필수템 특가, 제보방법, 패스추천 봇","l":"쿠파스","k":"일본여행","m":"쿠파스 및 광고 홍보","f":"","v":""},{"c":"생활","h":"one_home_life","d":"자취생으로 살아남음","hl":"","l":"스마트스토어","k":"자취생","m":"스마트스토어 및 광고","f":"","v":""},{"c":"패션","h":"minimalmood._","d":"161cm, 스트레이트체형 타켓","hl":"리뷰, 옷 후기","l":"쇼핑몰 주소","k":"미니멀무드, 쇼핑몰","m":"제품 판매","f":"","v":""},{"c":"여행","h":"lovyeun","d":"올라운드 여행","hl":"각 종 여행지별 스토리","l":"여행 특가 알림방, 스마트스토어, 네이버 블로그","k":"채니꾸,여행크리에이터","m":"특가 상품 공구, 제품 판매, 협찬","f":"","v":""},{"c":"재테크","h":"ve.rris","d":"부동산 투자","hl":"공지방, 네이버카페, 청약정보","l":"책 구매 링크, youtube 링크, 청약 및 분양권 상담 링크","k":"30대 파이어족, 부동산 투자자","m":"책 판매, 상담","f":"","v":""},{"c":"다이어트, 요리","h":"1min.diet","d":"초간단 다이어트 레시피","hl":"레시피 후기, 판매 제품","l":"각 종 다이어트 아이템들의 구매 링크(쿠팡으로 연결)","k":"1분 다이어터","m":"쿠팡 연결 통한 제품판매","f":"","v":""},{"c":"운동","h":"weightlab_duck","d":"초보도 쉽게 할 수 있는 운동 루틴","hl":"유산소&근력 운동 루틴","l":"youtube 연결(단백질 보충제 티어 총정리 영상)","k":"웨이트 연구소, 덕코치","m":"pt & 광고 문의, 제품 판매","f":"","v":""},{"c":"운동","h":"hosoojoo","d":"여자들이 원하는 힙을 만들 수 있는 운동","hl":"날짜별 본인의 body shape","l":"카카오톡 오픈 채팅방, 원데이클래스 신청 링크","k":"주호수, 부티킹","m":"pt & 원데이 클래스","f":"","v":""},{"c":"캠핑, 여행","h":"cho_menss","d":"캠핑 사이트 정보, 저렴한 가격대 여행 숙소 정보","hl":"","l":"특가&협업 문의 링크, 네고 알림방","k":"조멘스, 캠리크","m":"공구 & 협업","f":"","v":""},{"c":"운세","h":"dohwadore_life_reader","d":"사주 보는 법을 알려줌, 사주풀이","hl":"멤버십 후기, 방송 콜라보 기록","l":"월간운세 신청 링크, youtube링크, 사주리딩 클래스","k":"도화도르, 사주 풀어주는 남자","m":"클래스 & 사주리딩","f":"","v":""},{"c":"재테크","h":"epic_investment","d":"여의도 18년 경력 펀드매니저, 주식 투자","hl":"커리어, 뉴스, notice, 회사정보","l":"온라인강의 링크, youtube링크,vod링크","k":"김기훈, 에픽투자일임 CEO","m":"강의 & vod, 주식 운용 문의","f":"","v":""},{"c":"음악","h":"dongmi_cycleclub","d":"달리는 자전거 음악단","hl":"코리아 타임즈 뉴스","l":"홈페이지,youtube링크","k":"동미자전거음악단","m":"행사&공연문의","f":"","v":""},{"c":"다이어트 식단","h":"sugarcut.diet","d":"혈당관리, 유지어터, 11kg감량","hl":"혈당관리 팁, 감량전후, 식단표","l":"추천제품","k":"다이어트식단","m":"다이어트 책, 협찬, 광고수익","f":"","v":""},{"c":"신점","h":"you_hope_in","d":"젋은무속인, 신점콘텐츠,애동제자","hl":"기도, 굿/일상, 상담후기","l":"신점 상담예약","k":"원주점집","m":"전화/비대면상담예약, 링크예약페이지","f":"","v":""},{"c":"패션","h":"__jumini","d":"현실코디, 친구같은 스타일링","hl":"youtube, 10만 Q&A, 계절별쇼핑몰","l":"유튜브 채널","k":"패션유튜버","m":"유튜브 광고 수익, 제휴링크수익, 쇼핑목 공동구매","f":"","v":""},{"c":"육아상품","h":"kang_bangtani","d":"엄마운영, 캐릭터굿즈, 육아템공구","hl":"탄생, 육아, 쇼핑","l":"동화전집구매","k":"육아템","m":"공도구매, 굿즈판매, 육아브랜드협찬","f":"","v":""},{"c":"네일샵","h":"mim___nail","d":"1인샵, 예약제운영","hl":"예약안내, 이달의 아트, 가격표, 위치안내","l":"카카오채널","k":"광주네일","m":"채널예약링크,네일제품협찬,광고","f":"","v":""},{"c":"다이어트","h":"soneungeee","d":"10년차 필라테스 강사, -8kg 감량유지, 건강식요리","hl":"사전산후 운동, 식단, 운동루틴,제품추천","l":"제품","k":"홈트","m":"공동구매, 개인레슨","f":"","v":""},{"c":"풍선","h":"inon_balloon","d":"전문강사, 창업반운영","hl":"후기, 페인팅벌룬, 벌룬플라워팟,휴무","l":"스마트스토어, 클래스신청","k":"인온벌룬","m":"풍선주문제작, 창업반 클래스모집,키트판매","f":"","v":""},{"c":"먹방","h":"bakkongg","d":"음식 집중 콘텐츠, 높은조회수","hl":"맛집, 먹방템, 여행먹방","l":"식품, 제품 공구","k":"먹방","m":"음식브랜드광고, 여행지 맛집 콘텐츠 협업","f":"","v":""},{"c":"메이크업","h":"hearts_hyunseungah","d":"청담경력20년,살롱운영","hl":"대표작업물, 비포애프터","l":"카카오톡채널","k":"한남동메이크업","m":"메이크업레슨수강, 1:1메이크업 컨설팅,화장품 협찬광고","f":"","v":""},{"c":"헤어샵","h":"wjdgoal_","d":"1:1 퍼스널 헤어컨설팅, 얼굴형 분석","hl":"헤어꿀팁, 웨딩헤어, 감사리뷰","l":"네이버예약","k":"한남동미용실","m":"미용제품 협찬광고, 예약링크","f":"","v":""},{"c":"크리에이터","h":"_doenda","d":"만화로 보여주는 뷰티 또는 패션 후기, 일상 만화","hl":"연도별 맛집, 꿀템, 주전부리, 까페","l":"공구","k":"미용 만화, 퍼스널 브랜드","m":"공구, 추천템에 대한 광고 및 방송 진행","f":"","v":""},{"c":"개인 브랜드","h":"moon_grow_","d":"본인 인터뷰로 진행되는 정보 전달","hl":"갓생, 꿀팁","l":"AI툴 할인 및 무료 혜택, 영어교육 할인","k":"자기계발, 마인드셋,청년 혜택/정부지원금, 재테크","m":"자기계발 관련 혜택 제공 광고, 협업","f":"","v":""},{"c":"정보형 / 매거진","h":"tour.toctoc","d":"시즌, 상황에 따른 여행 추천 및 여행 정보 전달","hl":"해외여행, 국내여행, 축제, 3월 꿀정보, 여행꿀팁","l":"항공권 최저가, 초보 여행자 꿀팁 정보 홈페이지","k":"여행 매거진, 여행 계획","m":"여행 프로모션 광고, 항공권 최저가 진행, 여행책 또는 플래너 판매","f":"","v":""},{"c":"커뮤니티 / 매거진","h":"","d":"직장인의 웃픈 현실 모아 소비하게 하는 공감형 밈 계정","hl":"","l":"각 SNS 채널(블로그, 틱톡, 유튜브 등)","k":"직장인, 직장공감, 회사생활 현실, 밈","m":"광고, 트래픽 기반 외부 유입(뉴스레터, 커뮤니티), 굿즈","f":"","v":""},{"c":"인플루언서","h":"bobpro__","d":"자신의 라이프스타일 및 살빼는 방법 정보를 일상 속에서 공유","hl":"아침 메뉴, 다이어트 보조제 테스트, 제품 홍보","l":"다이어트 제품 판매","k":"다이어트, 삶의 습관, 건강한 아름다움","m":"다이어트 보조제 및 영양제 공구","f":"","v":""},{"c":"크리에이터","h":"huahua_diary","d":"귀여운 AI 캐릭터들의 연애 및 일상 공감 스토리","hl":"광고, 강의, 광고제품, NG컷","l":"광고 제품","k":"연애, 일상, 시바견, 공감","m":"AI 캐릭터 제작 강의, 광고 제품(뷰티 제품 多)","f":"","v":""},{"c":"인플루언서","h":"rawrawhoney","d":"런던 일상생활, 빵순이 일상, OOTD","hl":"런던, 헤어롤, 쇼핑몰 의류, 리치몬드 풍경","l":"네이버 블로그, 쇼핑몰","k":"영국 런던, 옷, 일상","m":"자체 쇼핑몰 의류 홍보 및 판매, 광고 제품(주로 뷰티)","f":"","v":""},{"c":"크리에이터","h":"soosemi_diary","d":"일상 에피소드 공유, 생각 및 가치관 공유를 만화로 제공","hl":"고양이, 무물보, 책 출간 후기","l":"광고 제품(삼쩜삼)","k":"드라마, 작가, 일상, 기록","m":"일상에 써볼만한 제품 광고(뷰티, 영양제, 디바이스, 교육 등)","f":"","v":""},{"c":"크리에이터","h":"gooooseok","d":"아마추어 주식, 일상 및 커플 에피소드, 취미(영화 리뷰, 러닝, 마라톤, 하루키 등)를 만화로 제공","hl":"각 연도별 출판 및 판매 굿즈(달력, 부적, 스티커 등)","l":"자체 브랜드 문방구","k":"콘텐츠, 마케팅, 굿즈","m":"자체 제작 굿즈 판매, 영화 리뷰 광고, 출판 책 판매","f":"","v":""},{"c":"크리에이터","h":"jujuclub.toon","d":"돈버는 주식 정보를 만화로 제공","hl":"오늘 경제 한눈에, 주식 기초, 경제 뉴스 요약, 사칭 계정 조심","l":"유튜브 채널","k":"주식툰, 재테크,","m":"월 5,500원 시장 및 기업 분석 구독 서비스, 유튜브 채널 회원 구독료","f":"","v":""},{"c":"정보형 / 매거진","h":"_foodedition","d":"먹거리 관련 정보 제공(과자, 프랜차이즈 등 신제품 출시), 새로운 유행템 안내를 잡지형식 일부 차용","hl":"","l":"","k":"미식, F&B magazine, 푸드 에디션","m":"브랜드 광고 협업? 잘 모르겠음","f":"","v":""},{"c":"개인 브랜드","h":"mostic_posturelab","d":"바른자세, 통증에 좋은 운동 안내","hl":"강의 및 책 홍보, 운동 후기 모음, 유튜브 계정 연결","l":"유튜브 채널, 책 교보문고, 온라인 클래스","k":"바른 자세, 자세 운동, 자세 교정, 자세 연구","m":"유튜브 채널 수익, 책과 온라인 클래스 판매","f":"","v":""},{"c":"살림템","h":"jini._.homedit","d":"집안꿀템 추천, 10년차 프로쇼핑큐레이터","hl":"","l":"물건구입사이트","k":"지니홈에딧 | 살림 • 집꾸미기","m":"물건판매, 공구, 광고","f":"","v":""},{"c":"삼시세끼관련","h":"ms_samsisekki","d":"MZ 집순이 집밥 브이로그 , 삼시세끼","hl":"추천템, 집밥, Run","l":"물건구입사이트(키친템)","k":"미쓰삼시세끼","m":"물건판매, 광고","f":"","v":""},{"c":"강아지","h":"sun_sim_","d":"3마리 강아지가 쓰는 찐템","hl":"아이삼순, 아기덕선","l":"공구, 물건구입사이트","k":"순심, 덕선, 삼순 [순덕삼]","m":"공구, 물건판매, 유투브","f":"","v":""},{"c":"요리","h":"ya__queen","d":"쉽게 따라하는 집밥레시피","hl":"삿뽀로, 외부강의, 호찌민, 여나솥","l":"책판매, 스토어팜, 강의","k":"여나테이블","m":"책판매수익, 물건판매, 강의","f":"","v":""},{"c":"릴스대행","h":"reelta.gangsa","d":"AI 로 릴스만들기","hl":"개인책출간, 후기, 성과, 오프모임","l":"책판매, 유투브, 수강생후기","k":"긍정필터 | AI•콘텐츠 마케팅 전략가","m":"책판매수익, 강의","f":"","v":""},{"c":"인테리어","h":"placetobe_design","d":"프리미엄 주거 인테리어, 순수미술학산업디자인전공","hl":"잠실파크리오,대치삼성","l":"홈페이지, 블로그, 상담문, 유툽","k":"플레이스투비디자인•강남인테리어•판교인테리어","m":"인테리어 문의","f":"","v":""},{"c":"세무사","h":"tax.yang","d":"절세꿀팁제공, 가이드제공-> 인터뷰형식","hl":"기장문의, 강의, 프로필","l":"에듀윌 강의,유튜브","k":"세무사 양소이 | 12년차 세무사","m":"기장, 세무상담","f":"","v":""},{"c":"다이어트","h":"soomeme.kim","d":"다이어트 꿀팁을 재미있게 제공","hl":"건강잔소리, 간증후기, 영양제","l":"정보제공, 영양제, 물건구입","k":"숨킴 | 김수연 다이어트 대통령","m":"물건판매, 영양제조합판매","f":"","v":""},{"c":"빵집","h":"acn_bakery","d":"ASMR 소리+신나는음악조합으로 빵소개","hl":"판매종료, 품절공지, 웨이팅공지, 예약","l":"","k":"앙시앙 베이커리 : acien bakery [부산 광안리 베이커리] [빵천동 빵집]","m":"빵판매","f":"","v":""},{"c":"베이킹","h":"ssovely_baking","d":"파티셰, 베이킹강사가 직접 알려주는 베이킹 레시피 정보 공유","hl":"베이킹 후기","l":"인스타그램, 유튜브, 영상 사용한 제품 및 도구 구매 링크","k":"Baking, Brunch","m":"광고, 협찬, 영상에 사용한 제품 구매유도","f":"","v":""},{"c":"투자","h":"shawn__time","d":"대표가 직접 소개하는 투자 정보 및 경제 정보 제공","hl":"션타임 소통방 소개, 사칭계정 주의","l":"텔레그램 소통방","k":"투자포럼","m":"유튜브 채널 운영, 단타 교육, 종목소개","f":"","v":""},{"c":"살림","h":"woorung2_life","d":"직접 사용해본 살림 제품, 식재료 소개 및 공구","hl":"건강한 식사기록, 제품소개, 제품 후기","l":"쿠팡 파트너스 링크(살림 제품), 제품 문의 카톡링크","k":"살림 청소 꿀팁","m":"광고 협찬, 공구, 협업, 영상에 사용한 제품 구매유도","f":"","v":""},{"c":"육아","h":"mrs.rara___","d":"엄마가 직접 만든 요리, 간식, 육아정보","hl":"공구일정, 문의, 아이일상, 홈스쿨링 자료, 도안나눔","l":"공구, 공구알림, 제품 구매링크, 방송출연 링크","k":"집밥 클럽","m":"광고, 협찬, 공구, 영상에 사용한 제품 구매유도","f":"","v":""},{"c":"여행","h":"real_couple0815","d":"아이와 가족여행 최저가 숙소 소개","hl":"해외특가, 여행관련 정보 및 숙소, 특가상품","l":"제품구매 링크, 공구오픈 알림 링크, 환불 및 변경 C/S, 제휴문의","k":"여행","m":"공구, 광고, 협업, 영상에 소개한 숙소 및 제품 구매 유도","f":"","v":""},{"c":"교육","h":"dobry_mama","d":"엄마표 홈스쿨링 놀이 및 도안","hl":"뭐하고놀지(아이가 직접 교구로 노는 모습), 도안나눔","l":"자료구독, 자료구매 사이트, 카페가입, 자료신청 및 도안 신청","k":"마더스랩 무료자료","m":"비즈니스 제안, 공구, 광고, 자료사이트 구매 유도","f":"","v":""},{"c":"홈인테리어","h":"dayzhome","d":"새댁이 고르는 일상, 요리, 꿀템 정보","hl":"DM안올경우","l":"쿠팡 파트너스 링크, 비즈니스 제안","k":"꿀템, 집꾸미기, 홈인테리어","m":"광고, 협찬, 영상에 사용한 제품 구매유도","f":"","v":""},{"c":"재테크","h":"minimal__hoho","d":"직접만든 가계부, 재테크 및 돈관리","hl":"가계부, 10억만들기, 새로나오는 제품소개, 본인소개, 사업히스토리","l":"복리계산기, 스마트스토어(가계부), 네이버 톡톡, 프로그램 사용방법, 유튜브, 인스타, 재테크 책 소개(쿠팡)","k":"호호양","m":"본인이 개발한 프로그램 네이버스토어 구매 유도, 제테크 정보 공유","f":"","v":""},{"c":"필라테스","h":"pilates_yj","d":"단순한 필라테스가 아닌 몸을 연구해서 몸매, 피부 관리법을 알려준다/ 직접 신어보고 입어보고 먹어보고 편한것 공구","hl":"공구, 운동정보, 자세교정 정보","l":"c/s문의, 공구링크, 이벤트","k":"필라테스","m":"공구","f":"","v":""},{"c":"부동산","h":"gyudongsan","d":"부산 부동산 분석, 부산 부동산에 관한 뉴스, 부산 아파트 실거래가","hl":"책 정보","l":"부산 부동산 정보 소통, 규동산 책구매, 광고협업문의","k":"부산 부동산","m":"책판매, 협업과 광고","f":"","v":""},{"c":"부산맛집","h":"seula.busan","d":"부산 로컬 맛집, 빵집, 카페 발굴","hl":"내취향카페, 디저트,로컬분식, 돈까스","l":"광고 협찬","k":"부산 맛집, 로컬 찐맛집","m":"맛집 방문 협찬, 광고수익","f":"","v":""},{"c":"의류","h":"84her","d":"자체제작 의류판매, 자체 개발 화장품 판매","hl":"팝업, 각나라방문","l":"의류 공식몰, 화장품공식인스타","k":"의류","m":"의류판매수익, 화장품 판매수익, 팝업수익","f":"","v":""},{"c":"인테리어","h":"ahk0925","d":"자기집 인테리어소개, 둥이맘일상, 둥이들용품공유,인테리어업 사장 남편이 공사한것 공유","hl":"무물모음, 아이들일상","l":"공구, 인테리어공사문의계정","k":"남매둥이 육아, 화이트인테리어","m":"공구, 인테리어 업체 판매 수익","f":"","v":""},{"c":"반찬","h":"chambanchan","d":"수제도시락, 한식조리기능사로 매일 달라지는 반찬 업로드","hl":"주문서링크","l":"링크주문서","k":"수제반찬, 케이터링, 반찬","m":"반찬 판매","f":"","v":""},{"c":"의류","h":"mozzi.00","d":"오늘 뭐입지? 직장인 출근룩으로 이목끌기, 최근 다이어트 후 시술정보 공유","hl":"목걸이질문모음","l":"착장정보, 목걸이 구매링크","k":"예쁜 옷, 협업","m":"장착 옷 링크수익, 협업","f":"","v":""},{"c":"도마뱀브리딩","h":"gecko._island","d":"도마뱀 사육 정보 공유하면서 분양","hl":"분양기록, 팬아트, 매장주소","l":"도마뱀용품 스토어, 분양리스트, 오프라인 매장주소","k":"도마뱀","m":"도마뱀 분양, 도마뱀용품판매","f":"","v":""},{"c":"약사","h":"daddybear_yaksa","d":"평소 사람들이 궁금해하는 음식 먹고 혈당재기","hl":"방송출연, 베르베린구매, 상담후기,","l":"구매링크 ,유투브채널,혈당 건강 및 다이어트 상담","k":"혈당실험, 혈당정보","m":"약 공구, 티비출현, 유투브","f":"","v":""},{"c":"인테리어","h":"nura._.home","d":"두 아이를 키우며 홈스타일링, 다이소 DIY로 집꾸미기","hl":"다이소 DIY후기, DIY릴스 모음, 광고했던 브랜드, 서포터즈들의 스토리 내용","l":"","k":"홈스타일링, DIY로 집꾸미기","m":"광고, 제품제공, 협찬","f":"","v":""},{"c":"리빙","h":"good_use_zip","d":"살림을 즐겁게 해주는 제품 공유","hl":"공구 제품","l":"공구 제품들","k":"20평대 작은집 살림","m":"살림관련 제품 공구","f":"","v":""},{"c":"건강","h":"good.yaksa","d":"약을 등급으로 나누어 추천, 약 꿀조합, 건강 정보 제공","hl":"","l":"공구 제품, 약성분 정리, 개인 유튜브링크, 틱톡","k":"바른약, 약사, 본인 이름","m":"제품 공구","f":"","v":""},{"c":"육아, 요리","h":"bbo.table","d":"삼남매 이유식, 유아식 요리 경험을 기반한 건강한 레시피 추천, 재료와 용품 최소하한 현실 식단 공유","hl":"삼남매 일상 기록","l":"공구 제품","k":"이유식, 유아식","m":"제품 공구","f":"","v":""},{"c":"교육","h":"peach.pitch._","d":"고등학교 수학 개념을 간단하게 정리, 수학 문제집을 직접 손으로 풀어 문제풀이 및 답 제공","hl":"스토리 무물 및 답변, 데일리로 진행한 수학 문제 및 손풀이","l":"중학도형 총정리 파일, 직접 개발한 스터디 플래너 판매","k":"수능수학, 고등내신","m":"학원 등록, 제품 판매","f":"","v":""},{"c":"여행","h":"hi.miniii","d":"일본 후쿠오카에 살면서 후쿠오카 여행 관련 최신 정보 제공","hl":"","l":"","k":"후쿠오카 일본 저장소","m":"협업","f":"","v":""},{"c":"웨딩","h":"moiitee_official","d":"셀프 모바일 청첩장, 웨딩포스터, 무제한으로 수정 가능","hl":"리뷰, 가이드, 이벤트, 협업이력","l":"셀프 모바일 청첩장 만들기, 웨딩포스터 구매, 웨딩 식권 구매, 이벤트, 문의","k":"셀프 모바일 청첩장, 웨딩포스터, 셀프 웨딩","m":"제품 판매, 협업","f":"","v":""},{"c":"경제","h":"jr_soyoi","d":"신축 오피스텔 추천, 6년차 공인중개사가 직접확인해서 검증된 현장만 소개","hl":"고객들 후기","l":"자신이 운영하는 부동산 링크(매물), 블로그, 유튜브, 개인 부동산 지도","k":"뉴피스텔, 공인중개사","m":"부동산 계약","f":"","v":""},{"c":"건강","h":"fitness055_sangnam","d":"300평 초대형 평수, 해외수입머신 풀세팅, 365일 24시간 연중무휴","hl":"회원 비포앤에프터, 이벤트, 기구라인업, 시설소개, 리뷰, 제휴혜택, 강사들, 위치","l":"PT무료체험 예약, 블로그, 강사진들, PT관련정보","k":"창원헬스장, 상남동PT,상남동헬스장","m":"헬스장 등록","f":"","v":""},{"c":"요리","h":"","d":"10평대 집에서 건강한 집밥만들기","hl":"","l":"전자책, 쿠팡파트너스","k":"건강한 집밥","m":"광고, 전자책, 공구, 쿠팡파트너스","f":"7만","v":""},{"c":"인테리어","h":"","d":"아이있는집 느좋으로 꾸미기","hl":"협찬제품 카테고리화","l":"블로그,오늘의집 제품 연결","k":"집꾸미기","m":"광고, 협찬","f":"5천","v":""},{"c":"여행","h":"","d":"다양한 여행지에서의 화려한 사진과 영상","hl":"여행지별 정보","l":"광고","k":"세계여행","m":"광고, 협찬,","f":"32만","v":""},{"c":"재테크","h":"","d":"서울 핵심지에 내집마련 한 신혼부부","hl":"챌린지, 워크샵","l":"광고, 오픈채팅","k":"신혼부부 재테크","m":"전자책, 강의","f":"21만","v":""},{"c":"패션","h":"","d":"공무원 옷잘입는+솔직한 남편 험담+예쁜아이","hl":"공구, 자주묻는 정보, 아이사진","l":"공구링크, 패션할인링크","k":"워킹맘 룩","m":"공구, 광고, 협찬","f":"11만","v":""},{"c":"부산핫플","h":"","d":"부산의 예쁜 카페와 장소를 미감있는 사진으로 촬영","hl":"","l":"블로그","k":"부산카페","m":"광고, 협찬","f":"11만","v":""},{"c":"이유식","h":"","d":"무염 이유식 만드는 법 소개","hl":"공구소개, 이유식만드는법, 식단표","l":"공구링크, 이유식전자책, 쿠팡파트너스","k":"이유식레시피","m":"공구, 전자책, 광고, 쿠팡파트너스","f":"4만","v":""},{"c":"세무사","h":"","d":"일타강사 세무사","hl":"책소개, 상담후기, 법인전환세미나","l":"책구매, 상담카톡","k":"사업자 세금","m":"책출간, 강의","f":"6만","v":""},{"c":"홈케어","h":"","d":"적은 시간, 노력으로 시술없이 젊어지기","hl":"페이스 부위별 영상, 제품소개, 제품후기","l":"제품판매사이트, 운동영상, 클래스신청","k":"페이스요가","m":"공구, 강의, 제품판매","f":"20만","v":""},{"c":"인플루언서","h":"","d":"감각적인 패션, 뷰티 릴스 영상과 따뜻한 가족","hl":"","l":"유튜브","k":"패션,뷰티","m":"광고, 협찬","f":"38만","v":""},{"c":"미용실","h":"aepie_hyunseo","d":"단발 전문","hl":"단발시안, 단발컨설팅, 단발 후기","l":"예약하기","k":"합정미용실, 헤어컨설팅","m":"예약으로 연결","f":"","v":""},{"c":"사진스튜디오","h":"rowhouse_studio","d":"사진전공남편,패션전공아내가 운영하는 가족사진전문","hl":"매년 다양한 컨셉으로 촬영한 계정부부의 가족사진","l":"오픈카톡으로 상담연결","k":"사진,스튜디오,컨셉별촬영","m":"예약으로 연결","f":"","v":""},{"c":"반려동물정보","h":"petzip","d":"반려동물에 관한 다양한 정보제공 (행사,데이트코스, 여행,용품,혜택 등)","hl":"용품, 월별행사, 여행추천코스 등","l":"광고문의, 용품판매","k":"반려동물, 펫템, 반려견동반장소","m":"광고, 협업문의","f":"","v":""},{"c":"먹방","h":"thankyousamuch","d":"간단하게 먹기 시작해서 뭔가 부족하다며 계속 이어먹기","hl":"흘려도 괜찮다는 티셔츠를 제작하여 판매 및 홍보","l":"광고문의, 착장관련문의","k":"음식, 비즈니스문의","m":"광고, 협찬 수익","f":"","v":""},{"c":"집밥요리","h":"cherry_meal","d":"식품전공 엄마의 만원으로 가족 밥상차리기","hl":"영상을 보고 따라한 엄마들의 사진 후기들","l":"공구,추천(조미료,조리도구)","k":"식품전공엄마, 첨가물없는 집밥, 레시피","m":"광고,협찬,공구","f":"","v":""},{"c":"두피문신","h":"studio_t.w","d":"연예인, 인플루언서 전문샵","hl":"시술 전후 사진, 수강관련 내용","l":"오픈카톡(수강,예약문의)","k":"강남두피문신, 두피문신수강, 1:1수강, 연예인 전문샵","m":"수강생,예약늘리기","f":"","v":""},{"c":"약사","h":"yaksa__bubu","d":"약사부부, 광고/협찬 거절로 신뢰도 높임","hl":"공구캘린더, 착한성분시리즈, 연령별영양제","l":"공구","k":"18년차약사,약사부부,","m":"공구","f":"","v":""},{"c":"클리커판매","h":"made.in__myroom","d":"클리커를 음식모형으로 제작판매, 팝업클래스도 진행","hl":"리뷰, 음식모형종류, 제작중인 신상제품","l":"스마트스토어","k":"직접디자인, 나만의 클리커만들기","m":"스마트스토어, 원데이클래스","f":"","v":""},{"c":"출장세차","h":"semi_businessman","d":"직장인이지만 세차를 좋아하여 부업으로 출장세차를 함","hl":"공구, 리뷰, 작업후결과물, 오픈카톡내용","l":"오픈카톡, 사용제품링크","k":"세차영상, 세차용품, 출장","m":"예약늘리기, 공구","f":"","v":""},{"c":"케이크전문","h":"vineyard_10","d":"로맨틱빈티지무드 컨셉의 케이크제작, 클래스운영","hl":"전세계를 다니면서 케이크클래스를 진행내용(각 나라)","l":"클래스신청, 케이크주문예약","k":"케이크아티스트, 수업/주문문의, 커스텀케이크","m":"원데이클래스, 케이크주문","f":"","v":""},{"c":"미용","h":"jackiessam_","d":"탈색염색 전문,미용사 교육,산성탈색제 특허","hl":"교육후기,일정, 특허제품 소개","l":"교육,강의링크  특허제품판매 링크","k":"탈색염색","m":"제품판매,강의교육","f":"","v":""},{"c":"운동","h":"hoon____________","d":"보디빌더 출신 트레이너,헬스장 운영","hl":"성장과정, 보디빌더 대회","l":"광고제품, 운동복 판매 링크","k":"헬스,보디빌딩 트레이너","m":"헬스장 등록, 운동복판매,광고및 협업","f":"","v":""},{"c":"반려동물","h":"candy_wiings","d":"자신이 키우는 앵무새와 일상 영상 촬영","hl":"영상속 제품 정보, 앵무새의 일상속 매력 포인트","l":"협업제안 링크, 영상속 제품정보 링크","k":"앵무새의 일상","m":"협업,영상 속 제품 구매 수수료, 콜라보 키링 의류판매","f":"","v":""},{"c":"전자제품","h":"hansungtech","d":"쇼케이스 냉장고 주문제작,자영업자 타겟","hl":"주문제작 후기,이벤트","l":"견적문의링크,공식홈페이지 방문링크","k":"쇼케이스 냉장고 주문제작","m":"주문제작문의 매출","f":"","v":""},{"c":"건강 뷰티","h":"j_rorang","d":"토탈 웰니스케어,일상속 관리비법공유","hl":"시술후기,예약방법,위치","l":"예약, 문의 링크","k":"헤드스파, 세라링, 왁싱, 자연눈썹","m":"샵 예약 방문","f":"","v":""},{"c":"반려동물","h":"designsharp7","d":"고양이집사들을 타겟,고양이가구전문 디자인제작","hl":"가구제작후기,자신의고양이 소개","l":"가구디자인제작 시공 상당 링크","k":"고양이가구 디자인제작","m":"가구제작 의뢰 주문","f":"","v":""},{"c":"카페 베이커리","h":"seogwipean_bakery","d":"제주도 동쪽에 위치한 바다뷰, 연중무휴 카페 제주도 거주자,관광객 타겟","hl":"카페의 위치,주차장, 내부에서 보이는 뷰 사진","l":"카페 위치를 알려주는 지도링크","k":"제주 동쪽 오션뷰 카페","m":"카페 방문 매출","f":"","v":""},{"c":"맛집","h":"sewoong__park","d":"대전광역시 공식 홍보대사,대전 내 맛집소개","hl":"음식 카테고리별 추천 맛집소개","l":"자신이 다녀간 대전맛집 지도 링크","k":"대전 맛집 소개","m":"광고 협찬수익","f":"","v":""},{"c":"패션","h":"crozg_","d":"남자 체형보완 쇼핑몰, 바지전문","hl":"후기, 운영과정, 고객상담과정","l":"쇼핑몰 링크","k":"남자 바지전문, 체형보완","m":"쇼핑몰 매출","f":"","v":""},{"c":"육아 살림","h":"oxo._.dduddu","d":"남매엄마 추천 살림템 육아템","hl":"공구제품 소개","l":"공구일정,공구재품구매링크","k":"육아,살림","m":"제품 공동구매","f":"","v":""},{"c":"인플루언서","h":"momscodibook","d":"쉽게 즐기는 꾸안꾸 데일리룩 소개","hl":"상품후기, Q&A, 요청템","l":"CS, 카카오톡 채널","k":"맘코ㅣ멋쟁이 엄마가 되는 곳","m":"쿠팡 파트너스, 제품 판매","f":"","v":""},{"c":"인플루언서","h":"audrey_gyeom","d":"백화점 퀄리티 의류 할인","hl":"","l":"라방입장 알림, 상품판매 관련 링크","k":"오드리겸ㅣ라이브방송ㅣ코디천재","m":"라이브방송을 통한 제품 판매","f":"","v":""},{"c":"브랜드","h":"suave_flower","d":"다양한 전문 수강클래스","hl":"어버이날, 장미꽃, 꽃바구니 등","l":"어버이날 예약, 정규클래스 예약, 네이버 예약","k":"수아브플라워ㅣ서울꽃집ㅣ연예인서포트,부케","m":"꽃 판매 이외의 다양한 클래스 운영 (외국인클래스 등)","f":"","v":""},{"c":"전문직","h":"ddook_byun","d":"법률 상담예약 및 카톡예약","hl":"강의&언론, 승소사례, 소개","l":"법률사무소 홈페이지, 카톡 상담예약","k":"변호사 신동우","m":"법률상담","f":"","v":""},{"c":"브랜드","h":"faucet.cake.shop","d":"소개란에 영업시간 및 예약방법 기재","hl":"리뷰, 예약방법","l":"카카오톡 채널","k":"포싵ㅣ연희동 케이크, 연남동 케이크, 홍대 케이크","m":"제품 판매","f":"","v":""},{"c":"인플루언서","h":"maxi_more__","d":"뷰티, 화장품, 개인용품 소개","hl":"관리꿀템, 뷰티템, 문구 및 독서템, 신박템, 질문","l":"소개했던 제품 구매 링크 (쿠팡)","k":"양말이","m":"쿠팡 파트너스","f":"","v":""},{"c":"브랜드","h":"sagrac_official","d":"사진 보정 및 직접 찍은 사진으로 휴대폰케이스 판매","hl":"무물, 색상별 케이스 추천, 배경화면","l":"스마트스토어, 블로그","k":"사그락","m":"휴대폰케이스 및 그립톡 판매","f":"","v":""},{"c":"전문직","h":"dr_ohmi","d":"티 안나게 어려보이는 얼굴 설계, 리프팅","hl":"의료정보, 브이로그, 고민상담","l":"","k":"의사 요롱의사","m":"병원 브랜딩, 시스템 구축","f":"","v":""},{"c":"전문직","h":"dogtor_goyo","d":"10년차 수의사, 강아지 및 고양이 식이요법 안내","hl":"동물병원, 영양학 팁","l":"반려동물 물품 구매 링크 (네이버)","k":"수의사 고요ㅣ10년차 수의사의 동물 건강팁","m":"네이버 쇼핑 커넥트","f":"","v":""},{"c":"맛집","h":"hihee.e","d":"맛집과 같이 집에서 간단히 해먹을수 있는 음식도 같이 소개.","hl":"서울 경기 지역별 나눠 음식 추천","l":"","k":"맛집. 만들기 쉬운 음식","m":"촬영. 광고. 협찬","f":"","v":""},{"c":"웨딩사진","h":"withwedding_","d":"웨딩 사진만을 전문적으로 하며 신부님 사진 보정을 위주로 함","hl":"가격,후기,이벤트,예약방법","l":"문의 접수 받는 카카오채널","k":"웨딩.사진.신부님 사진 보정","m":"사진 촬영 예약","f":"","v":""},{"c":"스냅사진","h":"youngho_gogo","d":"신랑 신부님의 스냅 사진 주력.","hl":"후기.예약안내","l":"홈페이지. 블로그. 카카오톡","k":"신랑신부 스냅사진. 본식 스냅사진. 상황에 맞는 스냅사진","m":"사진 촬영 예약.","f":"","v":""},{"c":"액세사리","h":"17.5do__official","d":"변색. 알러지 없는 써지컬스틸 소재 액세사리","hl":"실물사진. 연애인 착용 모습","l":"홈페이지","k":"연애인 착용 액세사리 써지컬스틸","m":"제품 판매","f":"","v":""},{"c":"카페","h":"cafe.ing","d":"전국 카페와 맛집을 소개.","hl":"","l":"협업. 팝업 문의","k":"대형카페. 카페. 맛집","m":"협업 . 팝업","f":"","v":""},{"c":"패션","h":"memo_dailylook","d":"남자들을 위한 코디와 제품 소개","hl":"후기. 팔로워 증가 수","l":"쇼핑몰","k":"남자 코디. 남자 패션","m":"쇼핑몰 제품 판매","f":"","v":""},{"c":"인천맛집","h":"hongspot_incheon","d":"인천 사람들을 위한 인천 맛집 찐 리뷰","hl":"인천 팝업스토어점. 인천 맛집. 인천 카페","l":"","k":"인천 맛집. 카페","m":"협찬. 광고","f":"","v":""},{"c":"드레스","h":"marshallbride","d":"드레스 맞춤제작. 해외드레스 대여 및 판매","hl":"드레스 후기. 2025 봄.여름/ 가을.겨울 드레스 2024 봄.여름/가을.겨울 드레스","l":"상담.문의 카카오채널. 홈페이지","k":"드레스 맞춤.해외드레스","m":"드레스 맞춤제작 및 대여. 판매","f":"","v":""},{"c":"문구","h":"wiznyang_store","d":"잡화점 무인 오프라인 매장, 애니 캐릭터 굿즈","hl":"가챠 판매 홍보, 구매 안내, 라방 안내","l":"잡화점 온라인 매장","k":"잡화점, 소품, 굿즈","m":"온라인 및 오프라인 매장 홍보를 통한 구매 촉진","f":"","v":""},{"c":"화장품","h":"deoki_beauty","d":"대기업 뷰티 MD 출신, 화장품 리뷰, 건성, 21호, 여쿨라","hl":"","l":"","k":"화장품, 리뷰, 코덕","m":"화장품 리뷰를 위한 협찬","f":"","v":""},{"c":"강아지","h":"dogs_insight_","d":"25년차 견주, 정보 제공","hl":"판매 제품 홍보, 이벤트","l":"제품 판매, 쿠팡 파트너스","k":"강아지, 지식, 꿀팁","m":"제품 판매 대행 및 협업, 쿠팡 파트너스 구매 링크를 통한 수수료","f":"","v":""},{"c":"옷","h":"odhfashion","d":"여자 코디 추천, 남자 코디 추천","hl":"","l":"유튜브, 틱톡, 네이버카페 홍보, 29CM 큐레이터","k":"옷, 코디, 패션","m":"29CM 큐레이터 구매 링크를 통한 수수료","f":"","v":""},{"c":"꽃","h":"make.it.count_flowers","d":"경매장 경매권 보유, 저렴한 가격의 꽃다발, 다양한 포장 방법","hl":"주문 방법, 가격표, 배송 안내","l":"블로그, 지점 안내","k":"꽃, 부평, 홍대, 수원","m":"지점별 네이버 예약을 통한 구매","f":"","v":""},{"c":"독서","h":"dokseogwan","d":"독서모임","hl":"독서모임","l":"독서모임 홍보, 독서 입고 신청","k":"","m":"독립서점, 독립출판사, 독립서적 대여관을 이용한 독립출판물 출판, 판매, 대여","f":"","v":""},{"c":"인테리어","h":"botong.gg.kr","d":"메이크업샵, 미용실 인테리어","hl":"작업물 홍보","l":"홍보 사이트","k":"인테리어, 설계, 디자인","m":"홍보를 통한 인테리어 작업 문의 촉진","f":"","v":""},{"c":"떡","h":"_alt_epper_tteok","d":"떡으로 만든 다양한 사물 실체화","hl":"작업물 홍보","l":"유튜브","k":"떡, 알트이퍼","m":"제품 홍보를 위한 협찬 및 계약, 푸드스타일링 홍보를 통한 계약","f":"","v":""},{"c":"운동","h":"ka_young2000","d":"여성 운동선수, 옷 브랜드 모델, 책 출판","hl":"공동구매 홍보","l":"공동구매, 책 판매","k":"건강, 헬스, 운동","m":"공동구매, 책 판매","f":"","v":""},{"c":"웨딩스냅","h":"aedam_snap","d":"부부 작가, 제주도, 야외 촬영","hl":"촬영 상품 안내, 후기","l":"촬영 문의, 촬영 안내사항","k":"제주도, 스냅, 웨딩","m":"홍보를 통한 촬영 문의 촉진","f":"","v":""},{"c":"경제커뮤니티","h":"takeoff_tree","d":"부업강의 플랫폼 / 커뮤티니로 강사와 수강생 소통 원활","hl":"*프로그램 종류 설명 / *'도약'이 추구하는것에 대한 설명 / *수강자들의 후기","l":"*도약 홈페이지연결 / *카카오톡 문의","k":"커뮤니티 / 경제","m":"강의 판매","f":"","v":""},{"c":"반려동물 서비스","h":"hurray.official","d":"반려동물 키우는 사람 타겟 / 산책러","hl":"*메인 제품에 대한 간단한 소개영상 / *사용방법 팁 제공 / *브랜드추구하는 바에 대한 설명","l":"*제품구매페이지 / *브랜드 채용정보","k":"반려동물","m":"제품구매페이지로가서 구매유도","f":"","v":""},{"c":"제품 / 서비스","h":"vova_official__","d":"용량은 크지만 크기 작은 배터리 원하는 사람 타겟","hl":"*현재 진행하고 있는 이벤트 / *신제품 광고 / *할인제품 광고","l":"*제품구매페이지","k":"고속충전 보조배터리","m":"제품구매페이지로가서 구매유도","f":"","v":""},{"c":"잡지","h":"the_edit.co.kr","d":"유행 또는 사회에서 이슈되고 있는 내용 설명 (전자기기,책,영화 등등)","hl":"*에디터들의 특색에 맞게 설정함","l":"*직접 운영하고있는 페이지로 연결","k":"잡지 / 에디트","m":"광고협업","f":"","v":""},{"c":"작가","h":"dahaecraft","d":"뜨개질 하는 사람을 타겟","hl":"","l":"*뜨개 패키지 구매 / *뜨개안내영상 유튜브","k":"뜨개질","m":"패키지 구매유도","f":"","v":""},{"c":"여행","h":"roun.life","d":"해외여행 준비하는 사람을 타겟","hl":"*여행지에서 있었던 재미있는 일 공유 / *사진 및 여행 꿀팁","l":"*광고 및 협업 / *카메라,삼각대 제품 판매","k":"여행","m":"제품 판매와 광고협업","f":"","v":""},{"c":"사진","h":"its.cheesetime","d":"프라이빗하게 컨셉 사진찍을수 있는곳","hl":"*여러가지 컨셉에 맞는 사진 업로드 / *리뷰이벤트 안내","l":"*지점별 예약안내 페이지 연결","k":"셀프사진","m":"예약유도","f":"","v":""},{"c":"개인블로그","h":"life_eeejjj","d":"생필품 후기가 궁금한 사람 타겟","hl":"*이벤트 / *개인블로그내용","l":"*공구 혹은 판매상품 페이지 연결","k":"리빙 / 생필품","m":"공구 판매","f":"","v":""},{"c":"반려동물 서비스","h":"heodukgoo","d":"반려동물 키우는 사람 타겟","hl":"*입양정보 / *강아지 고양이 관련 상식 / *팝업 관련내용 정보제공 등","l":"채팅방","k":"반려동물","m":"팝업같은 협업","f":"","v":""},{"c":"승무원","h":"abc_ubin","d":"승무원이 되고싶은 사람 타겟","hl":"*본인 PR","l":"채팅방","k":"승무원","m":"승무원 학원 홍보 / 1:1첨삭","f":"","v":""}]</script>
+<script>
+const FIELDS=[
+ {id:'food',n:'요리·맛집·먹방',re:/요리|레시피|맛집|먹방|음식|반찬|삼시세끼|집밥|베이킹|떡|식단(?!.*다이어트)|핫플/},
+ {id:'local',n:'로컬 매장·예약 서비스',re:/카페|베이커리|빵|케이크|꽃|풍선|네일|스튜디오|사진|스냅|웨딩|드레스|두피|세차|숙박|헬스장|쇼케이스|인테리어 업|메이크업샵|독서|문구|클래스/},
+ {id:'beauty',n:'뷰티·헤어',re:/미용|헤어|뷰티|메이크업|속눈썹|화장품|피부과|성형|시술|홈케어|페이스/},
+ {id:'health',n:'건강·의료 전문가',re:/약사|한의사|의료|의사|건강|수의사|영양제/},
+ {id:'pro',n:'전문직 (법률·세무·부동산)',re:/세무|변호사|부동산|공인중개|전문직|법률|경제$|세금/},
+ {id:'money',n:'재테크·경제',re:/재테크|투자|경제|주식|돈관리|부업/},
+ {id:'fit',n:'운동·다이어트',re:/운동|다이어트|필라테스|홈트|헬스|보디빌|감량/},
+ {id:'kids',n:'육아·교육',re:/육아|교육|영어|아이식단|이유식|자녀|수학|승무원|엄마표/},
+ {id:'living',n:'살림·리빙·인테리어',re:/살림|생활|리빙|인테리어|홈|생필품|자취/},
+ {id:'fashion',n:'패션·주얼리',re:/패션|의류|옷|데일리룩|쥬얼리|주얼리|액세사리|코디/},
+ {id:'travel',n:'여행·캠핑',re:/여행|캠핑|숙소|호텔/},
+ {id:'pet',n:'반려동물',re:/애완|반려|강아지|도마뱀|고양이|앵무|펫/},
+ {id:'mkt',n:'마케팅·디자인·자기계발',re:/^블로그$|릴스대행|마케팅 컨설턴트|마케팅 전략|디자인 ?스튜디오|디자인소스|브랜딩 정보|릴스 ?만들기|AI로 릴스|자기계발|AI툴|부업강의|그래픽/},
+ {id:'creator',n:'크리에이터·캐릭터·매거진',re:/인플루언서|크리에이터|만화|툰|AI|Ai|캐릭터|asmr|ASMR|밈|매거진|잡지|의인화|운세|신점|음악|퍼스널브랜딩|개인 브랜드|블로그|릴스대행/},
+ {id:'brand',n:'제품 브랜드·커머스',re:/브랜드|제품|판매|농업|블루베리|선물|전자|클리커|작가|쇼핑몰/}
+];
+// category text decides first; notes break ties
+const CAT_ORDER=['mkt','health','pro','money','beauty','pet','travel','kids','fit','fashion','food','living','local','creator','brand'];
+const GENERIC=/^(브랜드|인플루언서|크리에이터|퍼스널브랜딩|개인 ?브랜드|전문직|건강|생활 ?용품|제품리뷰, 제품홍보)$/;
+function fieldOf(r){
+ const c=(r.c||'').trim();
+ if(GENERIC.test(c)){
+  const t=[r.d,r.k].join(' ');
+  if(/만화|툰|의인화|캐릭터|asmr|ASMR|부캐/.test(t))return 'creator';
+  for(const id of CAT_ORDER){if(id=='creator'||id=='brand')continue;const f=FIELDS.find(x=>x.id==id);if(f.re.test(t))return id}
+ }
+ for(const id of CAT_ORDER){const f=FIELDS.find(x=>x.id==id);if(f.re.test(c))return id}
+ const t=[r.d,r.k,r.m].join(' ');
+ for(const id of CAT_ORDER){const f=FIELDS.find(x=>x.id==id);if(f.re.test(t))return id}
+ return 'brand';
+}
+const HOOKS=[
+ {id:'auth',n:'권위·경력 증명',re:/년차|전문(?!적)|강사|출신|의사|약사|세무사|변호사|수의사|경력|원조|1타|대통령|누적|특허|파티시에|전공|홍보대사|펀드매니저|EBS|교사|트레이너|공인중개사|MD/},
+ {id:'target',n:'타겟 콕 집기',re:/타겟|타깃|66|77|체형|신혼|직장인|자취|워킹맘|3040|2030|161cm|남자|여자|집사|자영업자|엄마|주부|학생|다이어터|기혼|아줌마|견주|산책러|신부/},
+ {id:'num',n:'숫자·순위·등급',re:/숫자|[Bb]est|순위|등급|티어|가지|베스트|워스트|점수|\d+ ?kg|\d+억|\d+분|만원|\d+년|\d+평|\d+만|Best|7가지|중요도/},
+ {id:'ba',n:'비포 & 애프터',re:/비포|전후|에프터|애프터|눈바디|감량|결과물|before/i},
+ {id:'sol',n:'문제 → 해결',re:/솔루션|해결|보완|커버|교정|퇴치|고민|단점|상황 제시|증상|공략|절세|꿀팁|팁/},
+ {id:'test',n:'직접 실험·검증',re:/실험|혈당재기|검증|직접 써|직접 사용|솔직|먹어보고|써본|가감없이|날것|찐템|찐 리뷰/},
+ {id:'make',n:'과정·메이킹',re:/과정|만드는|제작|자르는|레시피|준비|오픈|메이킹|직접 만든|직접 손으로|풀어|vlog|브이로그/},
+ {id:'asmr',n:'ASMR·감각 자극',re:/asmr|ASMR|소리|비주얼|감성|미감|무드|화려한/},
+ {id:'fun',n:'공감·유머',re:/공감|코믹|유머|웃픈|밈|재밌|재미있|험담|억울|호기심|부캐/},
+ {id:'char',n:'캐릭터·의인화',re:/의인화|캐릭터|만화|AI|Ai|툰|수달/},
+ {id:'duo',n:'관계 케미',re:/시어머니|며느리|쌍둥이|부부|남편|아내|가족|자매|남매|삼남매|두아들|아빠|우리아이|강아지가|앵무새와/},
+ {id:'story',n:'서사·성장 스토리',re:/히스토리|퇴사|시작|아버지|성장|여정|경험|창업|기록|살아남|딛고/},
+ {id:'act',n:'상황극·인터뷰',re:/연기|드라마|상황극|인터뷰|잼민|숏츠/},
+ {id:'local',n:'지역·로컬',re:/부산|대전|인천|제주|강남|한남|수원|광주|경남|후쿠오카|런던|서울|창원|원주|합정|연희|연남|부평|상남|압구정|광안리|청담/},
+ {id:'cur',n:'큐레이션·추천 리스트',re:/추천|큐레이|모음|꿀템|살림템|육아템|리뷰|소개/},
+ {id:'caption',n:'한 줄 자막·내레이션',re:/한 문장|자막|더빙|나레이션|내레이션|말투|썸네일|정리|요약/}
+];
+const MONS=[
+ {id:'gb',n:'공동구매',re:/공구|공동구매|공도구매/},
+ {id:'cp',n:'쿠팡파트너스·제휴링크',re:/쿠팡|쿠파스|제휴링크|파트너스|29CM|수수료|링크셀러|쇼핑 커넥트|오늘의 ?집|테무/},
+ {id:'ad',n:'광고·협찬',re:/광고|협찬|협업|제휴|콜라보|앰버서더|엠버서더/},
+ {id:'class',n:'강의·클래스·교육',re:/강의|클래스|교육|스터디|코칭|수강|세미나|PT|레슨|창업반|강연|출강|수업/},
+ {id:'book',n:'책·전자책',re:/책|출간|저작권|출판/},
+ {id:'shop',n:'자체 제품·쇼핑몰',re:/제품 ?판매|제품홍보|판매|쇼핑몰|스토어|공식몰|매출|굿즈|분양|주문/},
+ {id:'visit',n:'예약·방문 매출',re:/예약|방문|매장|시술|등록|촬영|모객|헬스장|수강생/},
+ {id:'yt',n:'유튜브 연계',re:/유튜브|유투브|유튭|youtube/i},
+ {id:'consult',n:'상담·수임·의뢰',re:/상담|수임|의뢰|컨설팅|사건|기장|문의/},
+ {id:'live',n:'라이브커머스',re:/라이브|라방/},
+ {id:'sub',n:'구독·멤버십',re:/구독|멤버십|멤버쉽|회원/}
+];
+const LINKS=[
+ {id:'hub',n:'링크 허브 (인포크·리틀리)',re:/인포크|리틀리|litt/},
+ {id:'naver',n:'네이버 예약·플레이스',re:/네이버 ?예약|네이버$|매장 링크/},
+ {id:'kakao',n:'카카오 채널·오픈채팅',re:/카카오|카톡|오픈채팅|오픈카톡|채팅방|톡방|소통방|알림방|밴드|텔레그램/},
+ {id:'store',n:'스마트스토어·공식몰',re:/스마트스토어|스토어|공식몰|쇼핑몰|홈페이지|사이트|구매 ?링크|구매링크|구매 사이트/},
+ {id:'yt',n:'유튜브',re:/유튜브|유투브|유튭|youtube/i},
+ {id:'cp',n:'쿠팡·제휴 링크',re:/쿠팡|쿠파스|오늘의 ?집|29CM|테무/},
+ {id:'gb',n:'공구 일정·공구 링크',re:/공구/},
+ {id:'blog',n:'블로그',re:/블로그|블로/},
+ {id:'form',n:'신청·예약 폼',re:/신청|예약|문의|주문서/}
+];
+const HLS=[
+ {id:'rev',n:'후기·리뷰',re:/후기|리뷰/},
+ {id:'gb',n:'공구 일정·제품',re:/공구|제품|신상|마켓|추천템/},
+ {id:'info',n:'예약·위치·가격 안내',re:/예약|위치|오시는|주차|가격|휴무|영업|방문안내|안내/},
+ {id:'qa',n:'무물·Q&A',re:/무물|Q ?& ?A|QnA|Qna|FAQ|질문/},
+ {id:'ev',n:'이벤트·당첨',re:/이벤트|당첨|쿠폰|할인/},
+ {id:'proof',n:'포트폴리오·전후',re:/포트폴리오|작업물|비포|전후|시안|예시|성과|승소|컨셉/},
+ {id:'life',n:'일상·사람 소개',re:/일상|본인|소개|어바웃|하루|아이|자녀|프로필/},
+ {id:'guide',n:'정보 정리본·가이드',re:/정리|가이드|팁|방법|레시피|정보|루틴/},
+ {id:'warn',n:'사칭 주의',re:/사칭/}
+];
+function tagsOf(list,text){return list.filter(x=>x.re.test(text)).map(x=>x.id)}
+function analyze(r){
+ const desc=[r.d,r.k,r.hook,r.first,r.story].filter(Boolean).join(' ');
+ return {
+  field:r.field||fieldOf(r),
+  hooks:tagsOf(HOOKS,desc+' '+(r.c||'')),
+  mons:tagsOf(MONS,(r.m||'')+' '+(r.l||'')),
+  links:tagsOf(LINKS,(r.l||'')+(r.v?' 인포크':'')),
+  hls:tagsOf(HLS,r.hl||'')
+ };
+}
+if(typeof module!=='undefined')module.exports={FIELDS,HOOKS,MONS,LINKS,HLS,analyze,fieldOf};
+
+const HOOKLIB={
+ auth:{f:'[직함·경력] + [단정형 한 마디]',why:'"누가 말하나"가 정해지면 끝까지 볼 이유가 생깁니다. 시트에서 가장 많이 쓰인 무기입니다.',ex:['18년차 약사가 영양제 고를 때 먼저 보는 것','청담 20년 원장이 말리는 메이크업 습관'],st:'list'},
+ target:{f:'[구체적인 사람] + 라면 / 가',why:'체형·나이·상황을 콕 집으면 해당자는 "내 얘기"로 멈춥니다. 66사이즈, 161cm, 신혼부부처럼 숫자·상황이 붙을수록 강합니다.',ex:['66사이즈가 와이드팬츠 고를 때 이 길이만 보세요','자취 8년차가 다시 사는 살림템'],st:'pas'},
+ num:{f:'[주제] + [숫자 N가지 / 순위 / 등급]',why:'끝이 보이는 약속이라 따라가기 쉽고, 다시 보려고 저장할 이유가 생깁니다.',ex:['영양제 라벨에서 볼 것 3가지','하루 10분, 동작 3개로 끝'],st:'list'},
+ ba:{f:'[애프터 먼저 1초] → [비포] → [과정]',why:'결과를 먼저 보여주면 "어떻게?"라는 궁금증으로 과정까지 봅니다. 시술·인테리어·다이어트에 직결됩니다.',ex:['앞머리 하나 바꿨을 뿐인데','30일 눈바디 기록'],st:'bab'},
+ sol:{f:'[흔한 고민 장면] → [해결 순서]',why:'문제를 화면으로 먼저 보여주고 해결하면 정보가 "내 문제의 답"이 됩니다.',ex:['광대 있는 얼굴형이 단발할 때 지킬 것','바퀴벌레가 보일 때 먼저 확인할 세 곳'],st:'pas'},
+ test:{f:'[직접 해봤다] + [결과 예고]',why:'결과가 궁금해 끝까지 볼 이유가 생기고, "직접 써본" 경험이 믿을 근거가 됩니다.',ex:['떡볶이 먹고 혈당 재봤습니다','일주일 써보고 솔직하게 말합니다'],st:'exp'},
+ make:{f:'[완성 컷 1초] → [과정 클로즈업]',why:'완성 컷이 기대를 만들고 과정은 "나도 할 수 있겠다"를 만듭니다. 요리·베이커리·제작 브랜드의 기본기입니다.',ex:['케이크 자르는 순간','5분이면 끝나는 한 그릇 요리'],st:'make'},
+ asmr:{f:'[소리·질감·뷰가 가장 강한 장면]으로 시작',why:'말이 필요 없는 감각 자극은 국적·나이를 가리지 않고 반복 재생을 부릅니다.',ex:['빵 자르는 소리만 들어보세요','주얼리 포장 ASMR'],st:'make'},
+ fun:{f:'[누구나 겪는 순간] + [과장된 리액션]',why:'공감은 공유와 친구 태그를 부르는 가장 빠른 길입니다.',ex:['월요일 9시 1분의 직장인','엄마들 단톡방 실제 상황'],st:'drama'},
+ char:{f:'[캐릭터·의인화] + [일상 에피소드]',why:'얼굴 공개 없이도 팬덤이 생기고, 캐릭터가 굿즈·광고 자산이 됩니다.',ex:['억울한 하얀 수달의 출근 첫날','냉장고 속 음식이 말해주는 보관법'],st:'drama'},
+ duo:{f:'[두 사람·가족의 관계] + [같은 주제]',why:'관계 케미는 정보 콘텐츠에도 캐릭터를 입혀 기억에 남게 합니다.',ex:['시어머니와 며느리의 살림 대결','약사 엄마 vs 치과의사 아빠'],st:'drama'},
+ story:{f:'[과거의 나] → [전환점] → [지금]',why:'히스토리를 아는 팔로워는 판매가 시작돼도 떠나지 않고 응원합니다.',ex:['다이어트 기록으로 시작해 쇼핑몰을 열기까지','퇴사하고 아버지 농장으로 돌아갔습니다'],st:'arc'},
+ act:{f:'[실제 같은 상황극] → [전문가 해설]',why:'딱딱한 전문 지식이 드라마가 되어, 법률·세무처럼 무거운 분야도 끝까지 봅니다.',ex:['전 연인이 선물을 돌려달라면?','사장님, 이 문자를 받았다면 먼저 확인하세요'],st:'drama'},
+ local:{f:'[동네 이름] + [현지인만 아는]',why:'지역명은 검색·저장 키워드이자, 그 지역 사람에게 가장 강한 타겟팅입니다.',ex:['부산 사람만 아는 국밥집','제주 동쪽 오션뷰 카페'],st:'list'},
+ cur:{f:'[대상]을 위한 [N개 모음]',why:'"모음"은 나중에 다시 보려고 저장하게 만들고, 링크·공구로 바로 연결됩니다.',ex:['3마리 강아지가 쓰는 찐템','새댁이 고른 주방템 5개'],st:'list'},
+ caption:{f:'[화면 상단 한 문장 요약] + [직접 내레이션]',why:'소리 없이 보는 사람도 첫 줄만으로 내용을 압니다. 말투가 곧 계정의 개성이 됩니다.',ex:['냉동실에 이거 하나면 일주일 저녁 끝','오늘 맛집은 한 줄로: 줄 설 가치 있음'],st:'pas'}
+};
+const STORIES={
+ pas:{n:'문제 → 해결',beats:[['0–3초','고민 장면 + 훅 자막'],['3–8초','왜 그런지 한 줄'],['8–20초','해결 순서 2–3단계'],['20–25초','결과 화면'],['끝','저장 유도 CTA']]},
+ bab:{n:'비포 → 애프터',beats:[['0–1초','애프터 플래시'],['1–4초','비포 + 고민 자막'],['4–18초','과정 핵심 3컷'],['18–24초','애프터 리빌(360°)'],['끝','예약·상담 CTA']]},
+ list:{n:'리스트 카운트다운',beats:[['0–2초','직함·숫자 훅'],['2–6초','흔한 오해 한 줄'],['6–20초','N → 1 순서로 공개'],['20–25초','1위 반전 + 요약 화면'],['끝','저장·댓글 CTA']]},
+ make:{n:'완성 → 메이킹',beats:[['0–1초','완성 컷(소리 포함)'],['1–3초','한 문장 자막'],['3–20초','과정 클로즈업 + 분량 자막'],['20–25초','먹는·쓰는 리액션'],['끝','댓글 키워드 → DM CTA']]},
+ exp:{n:'직접 실험',beats:[['0–2초','질문형 훅'],['2–6초','실험 세팅'],['6–18초','측정·사용 과정'],['18–24초','의외의 결과'],['끝','다음 실험 투표 CTA']]},
+ drama:{n:'상황극 → 해설',beats:[['0–3초','갈등 장면'],['3–12초','전개 + 반전'],['12–22초','캐릭터·전문가 한마디'],['22–25초','펀치라인'],['끝','태그·공유·상담 CTA']]},
+ arc:{n:'성장 서사',beats:[['0–2초','현재의 결과'],['2–8초','과거의 나'],['8–18초','전환점'],['18–24초','오늘의 교훈 한 줄'],['끝','팔로우 CTA']]}
+};
+const PB={
+ food:{one:'완성 컷 1초로 침샘을 열고, 과정은 자막 레시피로 저장시킨 뒤 공구·레시피북으로 확장합니다.',hooks:[['make','전자레인지 5분, 설거지 1개로 끝나는 한 그릇'],['caption','냉동실에 이거 하나면 일주일 저녁 끝'],['local','부산 사람만 아는 7천원 국밥']],story:'make',cta:'"레시피 저장해두세요" + 댓글 "레시피" → DM 자동 발송',hl:'레시피 모음 · 공구 일정 · 후기 모음 · 이벤트 당첨',link:'인포크·리틀리 허브 하나에 레시피북·공구·쿠팡 링크를 모읍니다',money:['광고·협찬','주방템 공구','레시피북·전자책'],avoid:'재료 손질부터 시작하기. 첫 화면에 완성 컷이 없으면 스크롤됩니다.',refs:['biggn_o','jini_39242','yumyumhae','__cookduck','cherry_meal','thankyousamuch']},
+ local:{one:'가장 감각적인 장면(소리·단면·뷰)으로 멈추게 하고, 위치·가격·예약을 영상 안에서 끝냅니다.',hooks:[['asmr','빵 자르는 소리, 소리 켜고 보세요'],['local','광안리에서 오픈런 하는 빵집'],['target','서울·경기 돌스냅, 엄마들이 제일 많이 묻는 3가지']],story:'make',cta:'"예약은 프로필 링크에서" + 영업시간·위치 자막',hl:'예약 방법 · 위치·주차 · 가격표 · 후기 · 컨셉별 포트폴리오',link:'네이버 예약 또는 카카오 채널 하나로 단순하게',money:['방문·예약 매출','클래스·창업반','택배·굿즈·책'],avoid:'영업시간·위치를 빼먹거나 링크를 여러 개로 흩뜨리기.',refs:['acn_bakery','mealwoo','gwajabang_seoul','olivit_snap','faucet.cake.shop','inon_balloon']},
+ beauty:{one:'비포&애프터로 실력을 증명하고, 얼굴형·고민별 솔루션으로 예약을 부릅니다.',hooks:[['ba','앞머리 하나 바꿨을 뿐인데'],['target','광대 있는 얼굴형이 단발할 때 지킬 것'],['auth','청담 20년 원장이 말리는 메이크업 습관']],story:'bab',cta:'"내 얼굴형도 상담받기" → 네이버 예약·카카오 문의',hl:'시술 전후 · 가격 · 예약·주차 · 리뷰 · 이달의 이벤트',link:'네이버 예약 + 카카오 채널',money:['예약 매출','교육·강의','자체 제품 브랜드'],avoid:'고객의 고민 없이 결과 사진만 올리기.',refs:['arteam_jo','my.o_','5d_jr','wjdgoal_','aepie_hyunseo','jackiessam_']},
+ health:{one:'전문가 직함 + 숫자 + 증상 타겟으로 저장되는 정보를 만들고, 쌓인 신뢰를 공구로 연결합니다.',hooks:[['num','약사가 영양제 고를 때 먼저 보는 3가지'],['test','떡볶이 먹고 혈당 재봤습니다'],['target','40대 여성이 오메가3 고를 때 볼 것 하나']],story:'list',cta:'"저장해두고 약국 갈 때 보세요" + 공구 알림 신청',hl:'정보 정리본 · 공구 캘린더 · 직접 먹는 제품 · 상담 후기',link:'공구 캘린더·정보 정리본·상담 채널을 링크 허브로',money:['정보로 신뢰','공동구매','유튜브·강의'],avoid:'정보 릴스에 광고를 섞기. 공구는 일반 게시물로 분리하고(yakstory119), 협찬 거절을 신뢰 자산으로 쓰는 사례(yaksa__bubu)도 있습니다. 의료광고 규정은 따로 확인하세요.',refs:['iam_yaksa','yakstory119','daddybear_yaksa','good.yaksa','yaksa__bubu','lyhscr7']},
+ pro:{one:'어려운 전문 지식을 상황극·인터뷰로 쉽게 풀고, "내 상황은?"을 상담 예약으로 받습니다.',hooks:[['act','전 연인이 선물을 돌려달라면?'],['num','사업자라면 5월 전에 할 절세 3가지'],['local','부산 아파트 실거래가, 지금 이렇게 움직입니다']],story:'drama',cta:'"내 상황이 궁금하면 상담 예약" → 카톡·로톡',hl:'사례·승소 · 방송·강의 이력 · 상담 방법 · 사칭 주의',link:'상담 예약 + 유튜브',money:['상담·수임','강의·책','유튜브'],avoid:'법조문 나열, 결과를 보장하는 표현.',refs:['tyyang_lawyer','tax.yang','ryun_tax','gyudongsan','jr_soyoi']},
+ money:{one:'내 숫자를 증거로 내세우고, 무료 소통방에 모은 뒤 전자책·강의로 수익화합니다.',hooks:[['story','월급으로 3년 만에 2억 모은 통장 쪼개기'],['target','신혼부부가 첫해에 하는 돈 실수'],['char','주식 차트를 만화로 그리면']],story:'arc',cta:'"무료 소통방은 프로필 링크" + 저장',hl:'무물 · 소통방 안내 · 수강 후기 · 사칭 주의',link:'오픈채팅·텔레그램 + 전자책 + 강의',money:['무료 커뮤니티','전자책·강의','출강·광고'],avoid:'수익 보장, 특정 종목을 과장해서 추천하기.',refs:['newlywed_tech','minimal__hoho','epic_investment','ve.rris','shawn__time']},
+ fit:{one:'숫자로 된 결과(-8kg, 10분)와 따라 하기 쉬운 루틴으로 저장시키고 클래스·공구로 연결합니다.',hooks:[['num','하루 10분, 동작 3개로 끝'],['ba','30일 눈바디 기록'],['target','운동 처음인 사람이 헬스장에서 먼저 할 것']],story:'list',cta:'"오늘 밤 따라 하게 저장" + 원데이 클래스 신청',hl:'루틴 모음 · 식단 · 기록 · 공구',link:'클래스 신청 + 오픈채팅 + 쇼핑몰',money:['루틴 정보','PT·원데이 클래스','운동복·보조제 자체 브랜드'],avoid:'극단적인 감량 수치를 앞세우기.',refs:['pila_nyong','soneungeee','sugarcut.diet','on1y.sol','hosoojoo','weightlab_duck']},
+ kids:{one:'"엄마표" 실전 장면과 아이가 직접 하는 모습으로 믿음을 주고, 무료 자료 → 공구·책으로 이어갑니다.',hooks:[['target','5살 아이가 영어로 먼저 말 거는 놀이'],['make','이유식 일주일치, 1시간 소분법'],['sol','아이가 수학 싫다고 할 때 하는 질문']],story:'pas',cta:'댓글 "도안" → DM으로 무료 자료',hl:'공구 일정 · 무료 도안·자료 · 후기 · 아이 일상',link:'자료 신청 · 카페 · 공구',money:['무료 자료','책·교구 공구','자체 자료·책'],avoid:'아이 얼굴·개인정보를 과하게 노출하기.',refs:['seanyul_mom','playallday_365','dobry_mama','twoyumom_with','bbo.table','hyorin_papa2']},
+ living:{one:'써본 사람만 아는 디테일과 가족 케미로 보는 재미를 만들고, 공구로 연결합니다.',hooks:[['test','다이소 3천원으로 수납 2배'],['duo','시어머니가 알려준 냉장고 정리법'],['cur','자취 8년차가 다시 사는 살림템 5개']],story:'bab',cta:'댓글 "공구" → 오픈 알림',hl:'공구 제품 · 사용법 · 후기 · 협찬 브랜드 모음',link:'공구 링크 · 쿠팡 · 오늘의집',money:['제휴 링크','공동구매','자체 제작 제품'],avoid:'사용 장면 없이 제품 컷만 보여주기.',refs:['hoo_mom__','bomzipsa','nura._.home','jini._.homedit','woorung2_life']},
+ fashion:{one:'체형·키·나이 타겟을 첫 줄에 쓰고 코디 해법을 보여준 뒤 쇼핑몰로 보냅니다.',hooks:[['target','66사이즈가 와이드팬츠 고를 때 볼 길이'],['num','161cm 스트레이트 체형 출근룩 공식 3가지'],['asmr','주얼리 포장 ASMR']],story:'bab',cta:'"착장 정보는 댓글·프로필 링크"',hl:'후기 · 사이즈 Q&A · 착장 정보 · 공구',link:'쇼핑몰·스마트스토어 + 쿠팡·29CM',money:['제휴 링크','공동구매','자체 쇼핑몰'],avoid:'누구에게 맞는 옷인지 말하지 않기.',refs:['bigtallria','yes_line_','minimalmood._','crozg_','abbjewelry06','mozzi.00']},
+ travel:{one:'가장 화려한 첫 컷 + 상황별 최저가 정보로 저장시키고, 특가 알림방으로 모읍니다.',hooks:[['num','아이랑 1박 10만원대, 수영장 숙소 3곳'],['local','후쿠오카 사는 사람이 말리는 것'],['asmr','이 뷰 하나로 예약 끝']],story:'list',cta:'"여행 전에 저장" + 특가 알림방',hl:'지역별 정보 · 특가 · FAQ',link:'특가 알림방 · 블로그 · 공구',money:['광고·협찬','숙소 공구·특가','여행용품'],avoid:'가격·조건 없이 예쁜 영상만 올리기.',refs:['real_couple0815','lulu__mignon','hi.miniii','japan_realtrip','cho_menss']},
+ pet:{one:'내 반려동물을 주인공으로, 직접 써본 템과 정보를 제품 판매로 연결합니다.',hooks:[['duo','3마리 강아지가 매일 싸우는 장난감'],['target','고양이 집사가 가구 살 때 놓치는 것'],['auth','25년차 견주가 안 주는 간식']],story:'exp',cta:'"영상 속 제품은 프로필 링크"',hl:'제품 정보 · 반려동물 일상 · 분양·제작 후기',link:'스토어 + 제휴 링크',money:['제휴·공구','자체 제품','분양·제작 의뢰'],avoid:'동물 없이 제품 컷만 보여주기.',refs:['sun_sim_','hamdal_official','candy_wiings','dogs_insight_','designsharp7']},
+ mkt:{one:'결과물과 수강생 성과로 증명하고, 무료 소스로 모은 뒤 강의·의뢰로 연결합니다.',hooks:[['sol','디자이너가 3초 만에 고르는 폰트 조합'],['num','AI로 릴스 10개를 30분 만에'],['ba','같은 카피, 디자인만 바꾼 전후']],story:'bab',cta:'댓글 "소스" → 무료 자료 DM',hl:'수강생 작업물 · 후기 · 무료 소스 · 무물 · 비밀 할인',link:'강의 · 책 · 포트폴리오',money:['무료 소스','강의·책','의뢰·협업'],avoid:'과정 없이 완성작만 나열하기.',refs:['secret.archive.here','gagarin.works','reelta.gangsa','rster','moon_grow_']},
+ creator:{one:'캐릭터(의인화·AI·만화)로 공감을 쌓고, 캐릭터 자체를 굿즈·광고 자산으로 키웁니다.',hooks:[['char','억울한 하얀 수달의 출근 첫날'],['fun','월요일 9시 1분의 직장인'],['char','음식이 직접 말해주는 보관법']],story:'drama',cta:'"이거 완전 너" 친구 태그 · 공유',hl:'굿즈 · 배경화면 · 광고 문의 · 사칭 주의',link:'유튜브·틱톡 · 굿즈',money:['광고·협찬','굿즈','AI 캐릭터 강의'],avoid:'캐릭터 설정이 매번 바뀌기.',refs:['white.otter9291','huahua_diary','hea_lthyfriends','soosemi_diary','jujuclub.toon']},
+ brand:{one:'만든 사람의 이야기(아버지의 공장·농장)와 명확한 타겟으로 브랜드를 기억시키고 스토어로 보냅니다.',hooks:[['story','퇴사하고 아버지 농장으로 돌아갔습니다'],['make','수출 취소된 원단으로 튜브탑을 만들었습니다'],['target','사장님, 쇼케이스 냉장고 이렇게 고르세요']],story:'arc',cta:'"공식 스토어는 프로필 링크"',hl:'후기 · 신상품 · 브랜드 스토리 · 이벤트',link:'공식몰 또는 스마트스토어 하나',money:['스토어 매출','팝업·클래스','앰버서더·인플루언서 광고'],avoid:'제품 스펙만 나열하기.',refs:['otomate','mahina.kr','seonhyangwon_blueberry','nuldam_official_kr','made.in__myroom']}
+};
+const GEN={
+ auth:['{a}, {k} 볼 때 먼저 확인하는 {n}가지','{a} 기준으로 {k}, 이렇게 고르세요'],
+ target:['{t} 필독: {k}, 이것만 보세요','{t}, {k}에서 제일 많이 하는 실수'],
+ num:['{k}, 딱 {n}가지만 기억하세요','{k} 고르는 기준 {n}가지, 순서대로 정리했어요'],
+ ba:['{k} 하나 바꿨을 뿐인데 (애프터 먼저)','{t}의 {k} 전후, 30일 기록'],
+ sol:['{k} 고민이면 이 순서대로 해보세요','{t}의 {k} 고민, 먼저 볼 것 하나'],
+ test:['{k}, 직접 해봤습니다. 결과가 의외예요','{k} 일주일 써보고 솔직하게 말합니다'],
+ make:['{k} 완성까지 전 과정 (마지막 컷 주목)','{n}분이면 끝나는 {k}'],
+ asmr:['{k}, 소리 켜고 보세요','말없이 보는 {k}의 {n}초'],
+ fun:['{t} 공감 100%, {k} 하는 순간','{k} 할 때 나 vs 남들'],
+ char:['{k} 입장에서 말해주는 진실','{k}의 하루를 캐릭터로 그려봤습니다'],
+ duo:['{k}, 우리 가족은 이렇게 해요','엄마와 같이 {k} 해봤습니다'],
+ story:['{n}년 전 {k} 시작한 진짜 이유','{k} 시작하고 바뀐 {t}의 하루'],
+ act:['이런 상황이면 {k}, 어떻게 될까요?','{a}의 상황극: {k} 실제 사례'],
+ local:['{l} 사람만 아는 {k}','{l}에서 {k} 찾는다면 여기'],
+ cur:['{t}에게 추천하는 {k} {n}개','{k} 모음, 저장해두세요'],
+ caption:['한 줄 요약: {k}, 이것 하나면 끝','{k}, 결론부터 말할게요']
+};
+const STEPS=[
+ {t:'포지셔닝 한 줄',d:'[누가] + [누구에게] + [무엇을]을 한 문장으로. "18년차 약사가 · 40대 여성에게 · 피부장벽 루틴을"처럼 씁니다.',k:['auth','target'],c:['바이오 첫 줄에 직함·경력 숫자','타겟을 숫자·상황으로 명시','계정 하나에 주제 하나']},
+ {t:'0–3초 후킹',d:'첫 화면 = 가장 강한 장면 + 화면 상단 한 문장 자막. 소리 없이도 내용이 보여야 합니다.',k:['num','ba','asmr','caption'],c:['첫 프레임에 결과·완성 컷','자막 15자 안팎','숫자 또는 타겟 단어 포함']},
+ {t:'3–20초 스토리',d:'7가지 구조 중 하나만 고릅니다. 2–3초마다 컷이 바뀌고, 각 컷이 다음 컷의 이유가 되어야 합니다.',k:['sol','make','story','act'],c:['구조 하나만 사용','컷 2–3초','중간에 반전·의외 포인트']},
+ {t:'증거 · 결과',d:'애프터, 측정값, 고객 반응, 후기 캡처처럼 "진짜"라는 증거로 마무리합니다.',k:['test','ba'],c:['결과 화면 2초 이상','수치·후기·리액션 중 하나','과장 없는 표현']},
+ {t:'CTA 한 개',d:'저장 · 댓글 키워드 · 프로필 링크 중 하나만 요청합니다. 댓글 키워드 → DM은 공구·자료형 계정의 표준입니다.',k:['cur'],c:['CTA는 한 개만','말 + 자막 동시에','캡션 첫 줄에도 반복']},
+ {t:'프로필 퍼널',d:'릴스를 본 사람이 프로필에서 바로 사도록: 하이라이트(후기·공구·예약) → 링크 하나 → 수익화.',k:[],c:['하이라이트에 후기 고정','링크는 허브 하나로 정리','사칭 주의·무물로 신뢰']}
+];
+const SCORE=[ // 순서(번호)는 저장된 체크와 이어지므로 바꾸지 말고 뒤에만 더하기
+ ['포지셔닝','바이오 첫 줄에 직함·경력이나 차별 포인트가 있다',5],
+ ['포지셔닝','누구를 위한 영상인지 숫자·상황으로 말한다',10],
+ ['후킹','첫 프레임이 결과·완성·가장 감각적인 장면이다',15],
+ ['후킹','화면 상단에 한 문장 자막이 있다 (소리 없이도 이해)',10],
+ ['후킹','숫자·순위·타겟 단어 중 하나가 훅에 들어 있다',5],
+ ['스토리','7가지 구조 중 하나를 골라 그대로 따른다',10],
+ ['스토리','2–3초마다 컷이 바뀌고 중간에 반전이 있다',5],
+ ['증거','결과·측정값·후기 등 증거 화면이 2초 이상 나온다',10],
+ ['CTA','CTA를 하나만, 말과 자막으로 동시에 요청한다',10],
+ ['퍼널','하이라이트에 후기·공구·예약 안내가 정리돼 있다',5],
+ ['퍼널','프로필 링크가 허브 하나로 정리돼 바로 구매·예약된다',5],
+ ['검색·AI','캡션 첫 문장에 누구에게 무엇을 알려 주는 영상인지 적었다',5],
+ ['검색·AI','가격·위치·조건처럼 고를 때 필요한 정보를 캡션에도 글자로 적었다',5],
+ ['꼭 확인','경력·숫자·후기가 사실이고, 협찬이나 대가를 받았다면 표시했다',0]
+];
+const RD=[
+ {id:'stop',n:'멈춤',d:'첫 3초',q:['첫 장면에 결과물이나 가장 눈길을 끄는 장면이 나오나요?','소리를 꺼도 첫 자막만으로 무슨 영상인지 알 수 있나요?'],head:'첫 3초에서 손님이 지나가고 있어요',why:'인사나 준비 장면이 먼저 나오면 정작 보여 줄 장면까지 기다리지 않아요.',fix:['가장 좋은 장면을 맨 앞 1초로 옮기세요','첫 자막을 공백 빼고 22자 안쪽으로 줄이세요','인사와 로고는 빼거나 맨 뒤로 보내세요'],m:'평균 시청 시간'},
+ {id:'know',n:'이해',d:'누구를 위한 영상인지',q:['누구에게 필요한 영상인지 상황이나 숫자로 말하나요?','영상 하나에 주제가 하나인가요?'],head:'내 이야기인지 손님이 알아채지 못해요',why:'모두에게 말하면 아무도 멈추지 않아요. 한 사람의 상황이 보여야 해요.',fix:['첫 문장에 상황 하나를 넣으세요. 예: 출근길에, 아이랑 둘이','하고 싶은 말이 둘이면 영상도 둘로 나누세요','어려운 말은 손님이 실제로 쓰는 말로 바꾸세요'],m:'팔로워가 아닌 사람에게 닿은 수'},
+ {id:'flow',n:'흐름',d:'끝까지 볼 이유',q:['장면이 바뀔 때마다 새로운 정보나 변화가 있나요?','끝까지 봐야 알 수 있는 결과나 답이 남아 있나요?'],head:'중간에 볼 이유가 사라지고 있어요',why:'첫 장면에서 멈춘 손님도 같은 말이 이어지면 넘겨요.',fix:['없어도 되는 장면부터 지우세요','질문을 앞에, 답을 뒤에 두세요','아래 구성표에서 한 가지 흐름만 고르세요'],m:'평균 시청 시간과 다시 본 수'},
+ {id:'proof',n:'믿음',d:'진짜라는 근거',q:['직접 만들거나 겪은 장면이 화면에 나오나요?','결과, 후기, 실제 숫자 가운데 하나를 보여 주나요?'],head:'좋아 보이는데, 믿을 장면이 부족해요',why:'비슷한 문장은 AI로도 만들 수 있어요. 내 손과 내 가게에서 나온 장면은 대신 만들 수 없어요.',fix:['오늘 실제로 일한 장면 5초를 찍어 넣으세요','결과 화면을 2초 이상 보여 주세요','후기는 동의를 받고, 협찬이면 표시하세요'],m:'저장과 공유 수'},
+ {id:'act',n:'행동',d:'다음에 할 일',q:['마지막에 부탁하는 행동이 딱 하나인가요?','프로필 링크를 누르면 예약이나 구매로 바로 가나요?'],head:'관심이 생긴 손님이 갈 곳을 못 찾아요',why:'저장도 댓글도 링크도 부탁하면 아무것도 하지 않게 돼요.',fix:['마지막 부탁을 하나만 남기세요','프로필 링크의 첫 버튼을 예약이나 구매로 바꾸세요','휴대폰으로 직접 눌러 보고 막히는 곳을 고치세요'],m:'프로필 링크를 누른 수'},
+ {id:'find',n:'발견',d:'검색과 AI가 읽을 글자',q:['캡션에 손님이 검색할 문장과 가격·위치 같은 정보가 있나요?','같은 영상을 네이버 클립이나 쇼츠에도 다시 올리나요?'],head:'영상은 좋은데, 나중에 다시 찾을 수 없어요',why:'화면 속 말과 자막에만 있는 정보는 검색하기 어려워요. 글자로도 남겨야 다시 만날 수 있어요.',fix:['캡션 첫 줄에 손님이 물을 질문을 그대로 쓰세요','가격, 위치, 조건을 캡션에 글자로 적으세요','찍어 둔 영상을 다른 곳에도 한 번 더 올리세요'],m:'검색으로 들어온 문의'}
+];
+const RG={
+ visit:{n:'매장 방문·예약',cta:'예약은 프로필 링크에서 하세요',next:'네이버 플레이스',nx:'영업시간, 주차, 가격, 예약을 먼저 채워 두세요. 릴스를 본 손님이 마지막으로 확인하는 곳이에요.',info:'위치: [동네와 길 안내]\n영업시간: [시간, 휴무]\n가격: [대표 메뉴와 가격]'},
+ buy:{n:'상품 구매',cta:'상품은 프로필 링크에서 볼 수 있어요',next:'상품 상세페이지',nx:'첫 화면에 누가 언제 쓰는지와 가격을 적으세요. 릴스와 같은 장면이 보이면 잘 찾아왔다고 느껴요.',info:'가격: [가격]\n크기·재료: [정보]\n배송: [도착일, 교환 조건]'},
+ ask:{n:'상담·문의',cta:'상담 신청은 프로필 링크에서 하세요',next:'블로그 사례 글',nx:'고민, 한 일, 결과를 적은 사례 1편과 비용 범위를 준비하세요. 문의 전에 실력을 확인하는 곳이에요.',info:'맡는 일: [분야]\n비용: [시작 가격이나 범위]\n걸리는 시간: [기간]'},
+ know:{n:'이름 알리기',cta:'다음 이야기가 궁금하면 팔로우하세요',next:'인스타그램 프로필',nx:'첫 줄에 하는 일과 주제를 한 문장으로 적고, 대표 릴스 3개를 고정하세요.',info:'하는 일: [한 줄 소개]\n만나는 곳: [매장이나 사이트]'}
+};
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SEED=JSON.parse($('#seed').textContent).map((r,i)=>({...r,id:'s'+i,src:'sheet'}));
+const FN=Object.fromEntries(FIELDS.map(f=>[f.id,f.n])),HN=Object.fromEntries(HOOKS.map(f=>[f.id,f.n])),MN=Object.fromEntries(MONS.map(f=>[f.id,f.n]));
+const KEYS=['h','c','field','f','url','hook','first','story','cta','views','likes','comments','saves','shares','d','hl','l','k','m','memo','why','ref','refT','auto','day'];
+let DAILY=[],curD='',canEdit=true;
+if(window.claude)document.body.classList.add('ro');
+let ADDED=[],ALL=[],mode='wait',db=null,page=24,curF='local',editId=null;
+const LS='reels-guide.bench.v1';
+
+function num(v){if(v==null||v==='')return 0;let s=String(v).replace(/[,\s+]/g,'');let m=1;if(/만/.test(s))m=1e4;else if(/천/.test(s))m=1e3;else if(/[kK]$/.test(s))m=1e3;else if(/[mM]$/.test(s))m=1e6;const n=parseFloat(s.replace(/[^0-9.]/g,''));return isNaN(n)?0:Math.round(n*m)}
+function fmt(n){return n>=1e4?(Math.round(n/1e3)/10)+'만':n.toLocaleString('ko-KR')}
+function prep(r){const a=Object.assign({},r,analyze(r));a.V=num(r.views);a.F=num(r.f);const e=num(r.likes)+num(r.comments)+num(r.saves)+num(r.shares);a.ER=a.V?e/a.V:0;a.SR=a.V?(num(r.saves)+num(r.shares))/a.V:0;a.X=a.V&&a.F?a.V/a.F:0;return a}
+function rebuild(){ALL=SEED.concat(ADDED).map(prep)}
+function count(list,key,defs){const m={};list.forEach(a=>a[key].forEach(t=>m[t]=(m[t]||0)+1));return defs.map(d=>({id:d.id,n:d.n,v:m[d.id]||0})).filter(x=>x.v).sort((a,b)=>b.v-a.v)}
+function bars(rows,total,cls='',lim=99){if(!rows.length)return '<p class="small mut">데이터 없음</p>';const mx=rows[0].v;return rows.slice(0,lim).map(r=>`<div class="bar ${cls}"><span>${esc(r.n)}</span><i><b style="width:${Math.max(3,Math.round(r.v/mx*100))}%"></b></i><em>${r.v}<small>${Math.round(r.v/total*100)}%</small></em></div>`).join('')}
+function igUrl(h){return /^[A-Za-z0-9_.]+$/.test(h||'')?'https://www.instagram.com/'+h+'/':''}
+function tagsHtml(a,lim=9){return `<div class="tags">${a.hooks.map(t=>`<span class="p">${esc(HN[t])}</span>`).join('')}${a.mons.slice(0,4).map(t=>`<span class="y">${esc(MN[t])}</span>`).join('')}</div>`}
+function card(a){
+ const u=igUrl(a.h),nm=a.h?'@'+a.h:(a.c||'계정 미기재');
+ const met=a.V?`<div class="met"><span>조회 <b>${fmt(a.V)}</b></span>${a.X?`<span>팔로워 대비 <b>${a.X.toFixed(1)}배</b></span>`:''}${a.ER?`<span>반응률 <b>${(a.ER*100).toFixed(1)}%</b></span>`:''}${a.SR?`<span>저장·공유율 <b>${(a.SR*100).toFixed(1)}%</b></span>`:''}</div>`:'';
+ const reel=(/^https:\/\//.test(a.url||'')?` · <a href="${esc(a.url)}" target="_blank" rel="noopener">릴스 보기</a>`:'')+(/^https:\/\//.test(a.ref||'')?`<br>출처: <a href="${esc(a.ref)}" target="_blank" rel="noopener">${esc(a.refT||'기사 보기')}</a>`:'');
+ return `<article class="cd${a.src!=='sheet'?' new':''}"><header>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(nm)}</a>`:`<b>${esc(nm)}</b>`}<span>${esc(FN[a.field])}${a.f?' · '+esc(a.f):''}</span></header>
+ ${a.auto?`<div class="small"><span class="badge">자동 발굴</span>${esc(a.day||'')}</div>`:''}${a.why?`<div class="why">참고 포인트 · ${esc(a.why)}</div>`:''}${a.hook?`<div class="d">“${esc(a.hook)}”</div>`:''}${a.d?`<div class="${a.hook?'m':'d'}">${esc(a.d)}</div>`:''}${met}${tagsHtml(a)}
+ <div class="m">${a.c?`<b>${esc(a.c)}</b>`:''}${a.k?' · '+esc(a.k):''}${a.hl?`<br>하이라이트: ${esc(a.hl)}`:''}${a.l?`<br>링크: ${esc(a.l)}`:''}${a.m?`<br>수익화: ${esc(a.m)}`:''}${a.first?`<br>첫 3초: ${esc(a.first)}`:''}${a.story&&STORIES[a.story]?`<br>구조: ${esc(STORIES[a.story].n)}`:''}${a.cta?`<br>CTA: ${esc(a.cta)}`:''}${a.memo?`<br>메모: ${esc(a.memo)}`:''}${reel}</div>
+ ${a.src!=='sheet'?`<div class="act edit"><button data-ed="${esc(a.id)}">수정</button><button data-del="${esc(a.id)}">삭제</button></div>`:''}</article>`}
+
+/* home */
+function renderHome(){
+ const n=ALL.length,H=count(ALL,'hooks',HOOKS),M=count(ALL,'mons',MONS);
+ const fc=new Set(ALL.map(a=>a.field)).size;
+ $('#figs').innerHTML=[[n,'분석한 계정'+(ADDED.length?` (추가 ${ADDED.length})`:'')],[fc,'분야'],[Math.round(H[0].v/n*100)+'%',H[0].n+' 후킹'],[Math.round(M[0].v/n*100)+'%',M[0].n+'로 수익']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ const hm=Object.fromEntries(H.map(x=>[x.id,x.v]));
+ $('#steps').innerHTML=STEPS.map((s,i)=>{let ev=s.k.map(k=>`<span>${esc(HN[k])} ${hm[k]||0}</span>`).join('');if(i==5){const hl=count(ALL,'hls',HLS),lk=count(ALL,'links',LINKS);ev=hl.slice(0,2).concat(lk.slice(0,1)).map(x=>`<span>${esc(x.n)} ${x.v}</span>`).join('')}return `<div class="step"><em>${['ROOT · 뿌리','TRUNK · 줄기','TRUNK · 줄기','BRANCH · 가지','BRANCH · 가지','BLOOM · 꽃'][i]}</em><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><ul>${s.c.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><div class="ev">${ev}</div></div>`}).join('');
+ $('#bHook').innerHTML=bars(H,n);$('#bMon').innerHTML=bars(M,n,'k',6);$('#bHl').innerHTML=bars(count(ALL,'hls',HLS),n,'y',5);$('#bLink').innerHTML=bars(count(ALL,'links',LINKS),n,'y',5);
+ $('#fmap').innerHTML=FIELDS.map(f=>{const L=ALL.filter(a=>a.field==f.id),t=count(L,'hooks',HOOKS)[0];return `<button data-go="${f.id}"><em>${L.length}</em><b>${esc(f.n)}</b><span>${t?'주력 후킹: '+esc(t.n):''}</span></button>`}).join('');
+}
+/* fields */
+function renderFields(){
+ const f=curF,pb=PB[f],L=ALL.filter(a=>a.field==f);
+ $('#fchips').innerHTML=FIELDS.map(x=>`<button data-f="${x.id}" class="${x.id==f?'on':''}">${esc(x.n)}</button>`).join('');
+ $('#fname').textContent=FN[f];$('#fone').textContent=pb.one;$('#fcount').textContent=`계정 ${L.length}개 분석`;
+ $('#fhooks').innerHTML=pb.hooks.map(([t,ex])=>`<div class="hk"><small>${esc(HN[t])} · ${esc(HOOKLIB[t].f)}</small><q>${esc(ex)}</q><p>${esc(HOOKLIB[t].why)}</p></div>`).join('');
+ const st=STORIES[pb.story];$('#fstoryT').textContent='스토리 구조: '+st.n;
+ $('#fstory').innerHTML=st.beats.map(([t,d])=>`<div><b>${esc(t)}</b>${esc(d)}</div>`).join('');
+ $('#fstoryD').textContent='CTA: '+pb.cta;
+ $('#ffun').innerHTML=[['하이라이트',pb.hl],['프로필 링크',pb.link],['CTA',pb.cta]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+ $('#fmoney').innerHTML='<b style="margin-right:4px">수익화 루트</b>'+pb.money.map(m=>`<span>${esc(m)}</span>`).join('<i>→</i>');
+ $('#favoid').innerHTML='<b>피할 것</b> · '+esc(pb.avoid);
+ const n=L.length||1,blk=(t,rows,c)=>`<div><h3 style="font-size:15px;margin-bottom:6px">${t}</h3>${rows.length?rows.slice(0,5).map(r=>`<div class="bar ${c}"><span>${esc(r.n)}</span><em>${r.v}</em><i><b style="width:${Math.round(r.v/n*100)}%"></b></i></div>`).join(''):'<p class="small mut">없음</p>'}</div>`;
+ $('#fdata').innerHTML=blk('후킹',count(L,'hooks',HOOKS),'')+blk('수익화',count(L,'mons',MONS),'k')+blk('하이라이트',count(L,'hls',HLS),'y')+blk('링크',count(L,'links',LINKS),'y');
+ const refs=pb.refs.map(h=>ALL.find(a=>a.h==h)).filter(Boolean);
+ $('#frefs').innerHTML=refs.map(card).join('');
+ const rest=L.filter(a=>!pb.refs.includes(a.h));$('#fallT').textContent=`이 분야 전체 계정 (${rest.length})`;
+ $('#fall').innerHTML=rest.map(card).join('');
+}
+/* hooks */
+function genLines(){
+ const f=$('#gField').value,v=id=>$(id).value.trim();
+ const P={k:v('#gK')||'주제',t:v('#gT')||'타겟',a:v('#gA')||'전문가',n:v('#gN')||'3',l:v('#gL')||'우리 동네'};
+ const L=ALL.filter(a=>a.field==f),ord=count(L,'hooks',HOOKS).map(x=>x.id);
+ PB[f].hooks.forEach(([t])=>{if(!ord.includes(t))ord.unshift(t)});
+ HOOKS.forEach(h=>{if(!ord.includes(h.id))ord.push(h.id)});
+ const out=[];ord.slice(0,7).forEach(id=>GEN[id].forEach(t=>out.push([id,t.replace(/\{(\w)\}/g,(m,c)=>P[c])])));
+ $('#gOut').innerHTML=out.slice(0,12).map(([id,s],i)=>`<div class="out"><div><small>${esc(HN[id])}</small><q>${esc(s)}</q></div><button type="button" data-cp="${i}">복사</button></div>`).join('');
+ $('#gOut').dataset.lines=JSON.stringify(out.map(x=>x[1]));
+}
+function renderHooks(){
+ const n=ALL.length,H=Object.fromEntries(count(ALL,'hooks',HOOKS).map(x=>[x.id,x.v]));
+ $('#lib').innerHTML=HOOKS.map(h=>{const L=HOOKLIB[h.id],fs=FIELDS.map(f=>({n:f.n,v:ALL.filter(a=>a.field==f.id&&a.hooks.includes(h.id)).length})).filter(x=>x.v).sort((a,b)=>b.v-a.v).slice(0,3);
+ return `<div class="lc"><h3>${esc(h.n)}<em>${H[h.id]||0}개 계정</em></h3><div class="f">${esc(L.f)}</div><p>${esc(L.why)}</p><ul>${L.ex.map(e=>`<li>${esc(e)}</li>`).join('')}</ul><p class="small mut">추천 구조: ${esc(STORIES[L.st].n)}</p><div class="tags">${fs.map(x=>`<span>${esc(x.n)} ${x.v}</span>`).join('')}</div></div>`}).join('');
+}
+/* bench */
+function renderBench(){
+ const q=$('#q').value.trim().toLowerCase(),qf=$('#qf').value,qh=$('#qh').value,qm=$('#qm').value,qs=$('#qs').value;
+ let L=ALL.filter(a=>(!qf||a.field==qf)&&(!qh||a.hooks.includes(qh))&&(!qm||a.mons.includes(qm))&&(!q||KEYS.some(k=>String(a[k]||'').toLowerCase().includes(q))));
+ if(qs=='auto')L=L.filter(a=>a.auto).reverse();else if(qs=='new')L=L.slice().reverse();else if(qs=='views')L=L.slice().sort((a,b)=>b.V-a.V);else if(qs=='er')L=L.slice().sort((a,b)=>b.ER-a.ER);
+ $('#qc').textContent=`${L.length}개 · 파란 테두리는 새로 추가한 항목`;
+ $('#list').innerHTML=L.slice(0,page).map(card).join('');$('#moreB').hidden=L.length<=page;
+ const R=ALL.filter(a=>a.V).sort((a,b)=>(b.X||0)-(a.X||0)||b.V-a.V).slice(0,5);
+ const nh=count(ADDED.map(prep),'hooks',HOOKS);
+ $('#ins').innerHTML=`<div><h3 style="font-size:16px">릴스 랭킹</h3>${R.length?R.map((a,i)=>`<div class="bar" style="grid-template-columns:1.6em minmax(0,1fr) auto"><b>${i+1}</b><span>${esc(a.hook||a.h||'-')}</span><em>${a.X?a.X.toFixed(1)+'배':fmt(a.V)}</em></div>`).join(''):'<p class="small mut" style="margin:6px 0 0">조회수를 넣어 릴스를 추가하면 팔로워 대비 조회수 배수로 랭킹이 쌓입니다.</p>'}</div>
+ <div><h3 style="font-size:16px">추가분 인사이트</h3>${ADDED.length?`<p class="small" style="margin:6px 0">새로 ${ADDED.length}개 반영. 추가분에서 많이 쓰인 후킹:</p>${bars(nh,ADDED.length,'',3)}`:'<p class="small mut" style="margin:6px 0 0">아직 추가한 항목이 없습니다. 새 계정이나 릴스를 넣으면 시트 데이터와 합쳐 다시 분석합니다.</p>'}</div>`;
+}
+function renderDaily(){
+ const auto=ADDED.filter(a=>a.auto);
+ if(!curD||!DAILY.some(d=>d.date==curD))curD=DAILY[0]?DAILY[0].date:'';
+ const D=DAILY.find(d=>d.date==curD);
+ const ban=$('#dBan');if(DAILY[0]){const n=ADDED.filter(a=>a.day==DAILY[0].date).length;ban.hidden=false;ban.innerHTML=`<b>${esc(DAILY[0].date.slice(5).replace('-','/'))}</b>오늘의 발굴 · 새 계정 ${n}개 보기 →`}else ban.hidden=true;
+ $('#dDays').innerHTML=DAILY.slice(0,21).map(d=>`<button data-day="${esc(d.date)}" class="${d.date==curD?'on':''}">${esc(d.date.slice(5).replace('-','/'))} · ${ADDED.filter(a=>a.day==d.date).length}개</button>`).join('');
+ $('#dTot').textContent=DAILY.length?`누적 ${DAILY.length}일 · 자동 발굴 계정 ${auto.length}개`:'';
+ if(!D){$('#dT').textContent='오늘의 발굴';$('#dS').textContent=mode=='db'?'첫 조사 결과가 아직 없습니다. 매일 아침 새 계정과 흐름이 여기에 쌓입니다.':'공유 저장소에 연결되면 매일 조사 결과가 여기에 보입니다.';$('#dTr').innerHTML='';$('#dSrc').innerHTML='';$('#dPicks').innerHTML='';return}
+ $('#dT').textContent=D.title||(D.date+' 발굴');$('#dS').textContent=D.summary||'';
+ $('#dTr').innerHTML=(D.trends||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+ $('#dSrc').innerHTML=(D.sources||[]).length?'<b>오늘 읽은 자료</b>'+(D.sources||[]).filter(x=>/^https:\/\//.test(x.u||'')).map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t||x.u)}</a>`).join(''):'';
+ const P=ALL.filter(a=>a.day==D.date);$('#dPT').textContent=`새로 추가된 계정 ${P.length}개`;
+ $('#dPicks').innerHTML=P.map(card).join('')||'<p class="small mut">이날 추가된 계정이 없습니다.</p>';
+}
+function renderAll(){rebuild();renderHome();renderFields();renderHooks();renderBench();renderDaily();genLines()}
+
+/* storage */
+function setStat(t,ok){$('#stat').className='stat'+(ok?' ok':'');$('#stat').innerHTML='<i></i>'+esc(t)}
+function loadLocal(){mode='local';try{ADDED=JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){ADDED=[]}setStat('이 브라우저에만 저장됩니다',false);renderAll()}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(ADDED))}catch(e){}}
+function clean(o){const r={};KEYS.forEach(k=>{const v=(o[k]??'').toString().trim();if(v)r[k]=v});return r}
+async function put(rec,id){id=id||('b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));const r=clean(rec);r.t=r.t||Date.now();
+ if(mode=='db'){await db.doc('bench/'+id).set(r)}else{const i=ADDED.findIndex(a=>a.id==id);const x={...r,id,src:'local'};if(i>=0)ADDED[i]=x;else ADDED.push(x);saveLocal();renderAll()}}
+async function del(id){if(mode=='db'){await db.doc('bench/'+id).delete()}else{ADDED=ADDED.filter(a=>a.id!=id);saveLocal();renderAll()}}
+async function loadSnap(){mode='snap';try{const r=await fetch('/reels/snap.json',{cache:'no-store'});const j=await r.json();ADDED=(j.bench||[]).map(d=>({...d,src:'snap'})).sort((a,b)=>(a.t||0)-(b.t||0));DAILY=(j.daily||[]).slice().sort((a,b)=>a.date<b.date?1:-1);setStat(`공개 보기 · ${j.at||''} 기준`,true)}catch(e){setStat('공개 보기',true)}renderAll()}
+async function initStore(){
+ if(!window.claude||typeof claude.use!='function'){canEdit=false;document.body.classList.add('ro');await loadSnap();return}
+ let u=null;try{u=await claude.use('user')}catch(e){}
+ try{canEdit=u?!!(await u.canEdit()):false}catch(e){canEdit=false}
+ document.body.classList.toggle('ro',!canEdit);
+ try{db=await claude.use('db')}catch(e){db=null}
+ if(!db){await loadSnap();return}
+ const tm=setTimeout(()=>setStat('공유 저장소 응답이 늦어요. 잠시 후 다시 열어보세요',false),10000);
+ try{db.collection('daily').onSnapshot(s=>{DAILY=s.docs.map(d=>({...d.data(),date:d.data().date||d.id})).sort((a,b)=>a.date<b.date?1:-1);renderAll()},e=>{})}catch(e){}
+ try{db.collection('bench').onSnapshot(s=>{clearTimeout(tm);mode='db';ADDED=s.docs.map(d=>({...d.data(),id:d.id,src:'db'})).sort((a,b)=>(a.t||0)-(b.t||0));setStat(canEdit?`공유 저장소 연결됨 · 추가 ${ADDED.length}개`:`공개 보기 · 실시간 · 추가 ${ADDED.length}개`,true);renderAll()},e=>{clearTimeout(tm);if(canEdit){setStat('공유 저장소를 열 수 없어 이 브라우저에 저장합니다',false);loadLocal()}else loadSnap()})}catch(e){clearTimeout(tm);canEdit?loadLocal():loadSnap()}
+}
+
+/* form */
+function opts(sel,list,first){$(sel).innerHTML=(first?`<option value="">${first}</option>`:'')+list.map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('')}
+opts('#f_field',FIELDS,'자동 판별');opts('#qf',FIELDS,'전체 분야');opts('#qh',HOOKS,'전체 후킹');opts('#qm',MONS,'전체 수익화');opts('#gField',FIELDS);
+$('#f_story').innerHTML='<option value="">모름</option>'+Object.entries(STORIES).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
+$('#gField').value='local';
+function formVal(){const o={};KEYS.forEach(k=>{const el=$('#f_'+k);if(el)o[k]=el.value});const m=String(o.h).match(/instagram\.com\/([A-Za-z0-9_.]+)/);o.h=(m?m[1]:o.h).replace(/^@/,'').replace(/[/?].*$/,'').trim();return o}
+function preview(){const a=prep(formVal());$('#prev').innerHTML=`<span>${esc(FN[a.field])}</span>`+a.hooks.map(t=>`<span class="p">${esc(HN[t])}</span>`).join('')+a.mons.map(t=>`<span class="y">${esc(MN[t])}</span>`).join('')+(a.hooks.length?'':'<span>후킹 태그 없음: 차별 포인트나 후킹 문장을 더 구체적으로</span>')}
+function openForm(a){editId=a?a.id:null;$('#modT').textContent=a?'벤치마킹 수정':'새 벤치마킹 추가';KEYS.forEach(k=>{const el=$('#f_'+k);if(el)el.value=a?(a[k]||''):''});$('#mod').classList.add('on');preview();$('#f_h').focus()}
+function closeForm(){$('#mod').classList.remove('on')}
+$('#frm').addEventListener('input',preview);
+$('#cancel').addEventListener('click',closeForm);
+$('#mod').addEventListener('click',e=>{if(e.target.id=='mod')closeForm()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeForm()});
+$('#frm').addEventListener('submit',async e=>{e.preventDefault();const o=formVal();if(!o.h&&!o.c){$('#f_h').focus();return}
+ if(!editId&&o.h&&ALL.some(a=>a.h==o.h&&!o.hook&&!o.url)){$('#prev').innerHTML='<span class="p">이미 있는 계정입니다. 릴스 정보를 함께 넣거나 기존 항목을 수정하세요</span>';return}
+ $('#saveB').disabled=true;try{const old=editId&&ADDED.find(a=>a.id==editId);if(old){o.t=old.t;['why','ref','refT','auto','day'].forEach(k=>{if(old[k]!=null)o[k]=String(old[k])})}await put(o,editId);closeForm();$('#qs').value='new';location.hash='bench'}catch(err){$('#prev').innerHTML='<span class="p">저장하지 못했습니다. 다시 시도해주세요</span>'}$('#saveB').disabled=false});
+$('#addB').addEventListener('click',()=>openForm());
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.ed)openForm(ADDED.find(a=>a.id==t.dataset.ed));
+ else if(t.dataset.del){if(t.dataset.sure){t.disabled=true;await del(t.dataset.del).catch(()=>{});}else{t.dataset.sure=1;t.textContent='한 번 더 누르면 삭제'}}
+ else if(t.dataset.go){curF=t.dataset.go;location.hash='fields';renderFields();scrollTo(0,0)}
+ else if(t.dataset.f){curF=t.dataset.f;renderFields()}
+ else if(t.dataset.day){curD=t.dataset.day;renderDaily()}
+ else if(t.dataset.cp!=null){const s=JSON.parse($('#gOut').dataset.lines)[+t.dataset.cp];try{await navigator.clipboard.writeText(s);t.textContent='복사됨'}catch(err){t.textContent='길게 눌러 복사'}}
+});
+$('#toGen').addEventListener('click',()=>{$('#gField').value=curF;genLines();location.hash='hooks'});
+['#q','#qf','#qh','#qm','#qs'].forEach(s=>$(s).addEventListener('input',()=>{page=24;renderBench()}));
+$('#moreB').addEventListener('click',()=>{page+=48;renderBench()});
+$('#genF').addEventListener('input',genLines);$('#genF').addEventListener('submit',e=>e.preventDefault());
+
+/* export */
+$('#expB').addEventListener('click',async()=>{const cols=[['분야','field'],['카테고리','c'],['계정','h'],['팔로워','f'],['차별 포인트','d'],['하이라이트','hl'],['링크 종류','l'],['대표키워드','k'],['수익화','m'],['릴스 링크','url'],['후킹 문장','hook'],['첫 3초','first'],['CTA','cta'],['조회수','views'],['좋아요','likes'],['댓글','comments'],['저장','saves'],['공유','shares']];
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const rows=[cols.map(c=>c[0]).concat(['후킹 태그','수익화 태그']).map(q).join(',')].concat(ALL.map(a=>cols.map(([_,k])=>k=='field'?FN[a.field]:a[k]).concat([a.hooks.map(t=>HN[t]).join(' / '),a.mons.map(t=>MN[t]).join(' / ')]).map(q).join(',')));
+ const csv=rows.join('\n');try{await navigator.clipboard.writeText(csv);$('#expB').textContent=`CSV 복사됨 (${ALL.length}행)`}catch(e){$('#impBox').innerHTML=`<p class="small">아래 내용을 전체 선택해 복사하세요.</p><textarea style="min-height:160px" readonly>${esc(csv)}</textarea>`}});
+
+/* import */
+const MAP=[['c',/카테고리|분야/],['h',/프로필|계정 ?링크|계정$|아이디|핸들/],['d',/차별/],['hl',/하이라이트/],['l',/링크 ?종류/],['k',/키워드/],['m',/수익/],['f',/팔로워/],['url',/릴스 ?링크|릴스 ?url/i],['hook',/후킹|첫 ?문장|첫 ?자막/],['first',/첫 ?3초|첫 ?화면/],['cta',/cta/i],['views',/조회/],['likes',/좋아요/],['comments',/댓글/],['saves',/저장/],['shares',/공유/],['memo',/메모/]];
+let pending=[];
+$('#impB').addEventListener('click',()=>$('#impF').click());
+function loadX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+$('#impF').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;$('#impBox').innerHTML='<p class="small">파일 읽는 중…</p>';
+ try{await loadX();const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
+  const hi=rows.findIndex(r=>r.some(c=>/카테고리|차별|후킹/.test(String(c))));if(hi<0)throw new Error('헤더 없음');
+  const hd=rows[hi].map(String),col={};MAP.forEach(([k,re])=>{const i=hd.findIndex((h,j)=>re.test(h)&&!Object.values(col).includes(j));if(i>=0)col[k]=i});
+  const have=new Set(ALL.map(a=>a.h).filter(Boolean));let last='',dup=0;pending=[];
+  rows.slice(hi+1).forEach(r=>{const o={};Object.entries(col).forEach(([k,i])=>o[k]=String(r[i]??'').trim());if(o.c)last=o.c;else o.c=last;
+   const m=String(o.h||'').match(/instagram\.com\/([A-Za-z0-9_.]+)/);o.h=m?m[1]:String(o.h||'').replace(/^@/,'').replace(/\s.*$/,'');if(!/^[A-Za-z0-9_.]+$/.test(o.h))o.h='';
+   if(!o.h&&!o.d&&!o.hook)return;if(o.h&&have.has(o.h)&&!o.hook&&!o.url){dup++;return}if(o.h)have.add(o.h);pending.push(o)});
+  $('#impBox').innerHTML=`<div class="ins" style="grid-template-columns:1fr"><div><b>${esc(file.name)}</b><p class="small" style="margin:6px 0 10px">새 항목 ${pending.length}개 · 이미 있는 계정 ${dup}개는 건너뜀 · 인식한 열: ${Object.keys(col).length}개</p>${pending.length?'<button class="pri" id="impGo">추가하기</button> ':''}<button class="ghost" id="impX">닫기</button></div></div>`;
+ }catch(err){$('#impBox').innerHTML=`<p class="small">파일을 읽지 못했습니다. 첫 행에 “카테고리·프로필 계정 링크·계정의 차별 포인트…” 같은 제목이 있는 시트인지 확인해주세요.</p>`}
+ e.target.value=''});
+$('#impBox').addEventListener('click',async e=>{if(e.target.id=='impX'){$('#impBox').innerHTML='';pending=[]}
+ if(e.target.id=='impGo'){const b=e.target;b.disabled=true;let i=0;for(const o of pending){try{await put(o)}catch(err){}i++;b.textContent=`추가 중 ${i}/${pending.length}`}$('#impBox').innerHTML=`<p class="small">${i}개를 추가했습니다.</p>`;pending=[]}});
+
+/* checklist */
+const CK='reels-guide.check.v1';let ck={};try{ck=JSON.parse(localStorage.getItem(CK)||'{}')}catch(e){}
+function renderCheck(){let g='',s=0;SCORE.forEach(([grp,t,p],i)=>{if(ck[i])s+=p;g+=`<label class="ci"><input type="checkbox" data-ck="${i}" ${ck[i]?'checked':''}><span><small>${esc(grp)}</small>${esc(t)}</span><em>${p?p+'점':'필수'}</em></label>`});
+ $('#clist').innerHTML=g;$('#sc').textContent=s;$('#scT').textContent=!ck[13]?'맨 아래 ‘꼭 확인’부터 체크하세요. 점수가 높아도 사실과 협찬 표시가 먼저예요.':s>=80?'올릴 준비가 됐어요. 올린 뒤 평균 시청 시간과 저장, 공유를 적어 두세요.':s>=60?'후킹·CTA 중 빠진 칸부터 채우세요.':'첫 3초와 포지셔닝부터 다시 잡아보세요.'}
+$('#clist').addEventListener('change',e=>{const i=e.target.dataset.ck;if(i==null)return;ck[i]=e.target.checked;try{localStorage.setItem(CK,JSON.stringify(ck))}catch(err){}renderCheck()});
+$('#scR').addEventListener('click',()=>{ck={};try{localStorage.removeItem(CK)}catch(e){}renderCheck()});
+function diag(){const s=$('#dg').value.trim(),t=HOOKS.filter(h=>h.re.test(s)).map(h=>h.n),out=[];const len=s.replace(/\s/g,'').length;
+ out.push(len&&len<=22?`길이 ${len}자: 한 화면에 읽히는 길이예요`:`길이 ${len}자: 공백 빼고 22자 안쪽으로 줄여보세요`);
+ out.push(/\d|한|두|세/.test(s)?'숫자가 있어 끝이 보이는 약속이 됩니다':'숫자(3가지, 10분, 18년차)를 넣으면 더 멈춥니다');
+ out.push(t.length?'잡힌 무기: '+t.join(', '):'잡힌 무기가 없어요. 타겟·직함·결과 중 하나를 넣어보세요');
+ out.push(/\?|까$|요$|세요/.test(s)?'말 걸듯 끝나 몰입감이 좋아요':'질문형이나 "~세요"로 끝내면 말 거는 느낌이 납니다');
+ $('#dgo').innerHTML=out.map(x=>`<li>${esc(x)}</li>`).join('')}
+$('#dg').addEventListener('input',diag);
+
+/* diagnosis */
+const RK='reels-guide.diag.v1';let rd={f:'local',g:'visit',a:{},done:0};try{rd=Object.assign(rd,JSON.parse(localStorage.getItem(RK)||'{}'))}catch(e){}
+const rsave=()=>{try{localStorage.setItem(RK,JSON.stringify(rd))}catch(e){}};
+opts('#rdF',FIELDS);$('#rdG').innerHTML=Object.entries(RG).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');$('#rdF').value=rd.f;$('#rdG').value=rd.g;
+$('#rdQ').innerHTML=RD.map(p=>`<fieldset class="dq"><legend>${esc(p.n)}<small>${esc(p.d)}</small></legend>${p.q.map((q,i)=>`<div class="dr"><p id="q-${p.id}${i}">${esc(q)}</p><div class="seg" role="group" aria-labelledby="q-${p.id}${i}">${[[2,'예'],[1,'일부'],[0,'아니요']].map(([v,n])=>`<button type="button" data-rq="${p.id}${i}" data-rv="${v}">${n}</button>`).join('')}</div></div>`).join('')}</fieldset>`).join('');
+function rsync(){const n=Object.keys(rd.a).length;$$('[data-rq]').forEach(b=>b.setAttribute('aria-pressed',String(rd.a[b.dataset.rq]===+b.dataset.rv)));$('#rdGo').disabled=n<12;$('#rdN').textContent=n<12?`12문항 중 ${n}개 답했어요`:'모두 답했어요'}
+let rtext='';
+function rresult(){
+ if(!rd.done||Object.keys(rd.a).length<12){$('#rres').innerHTML='';return}
+ const S=RD.map(p=>({p,s:rd.a[p.id+0]+rd.a[p.id+1]})),lo=Math.min(...S.map(x=>x.s)),w=S.find(x=>x.s==lo).p,ok=lo>=3;
+ const pb=PB[rd.f],st=STORIES[pb.story],g=RG[rd.g],ex=pb.hooks[0][1],beats=st.beats.map((b,i)=>i==st.beats.length-1?[b[0],g.cta]:b);
+ const cap=`[손님이 검색할 질문을 그대로]\n[누구]에게 맞는 [상품·서비스]를 소개해요.\n\n${g.info}\n\n${g.cta}.`;
+ rtext=`내 릴스 진단\n먼저 고칠 곳: ${w.n}\n${w.fix.map((x,i)=>(i+1)+'. '+x).join('\n')}\n\n다음 릴스 한 편 (${FN[rd.f]}, ${st.n})\n첫 문장 예시: ${ex}\n${beats.map(b=>b[0]+' '+b[1]).join('\n')}\n\n캡션 틀\n${cap}\n\n이어 줄 곳: ${g.next}\n볼 숫자: ${w.m}`;
+ $('#rres').innerHTML=`<div class="rh"><div><p style="margin:0 0 8px;font-weight:700;color:var(--pinkt)">${ok?'여섯 곳이 모두 괜찮아요':'먼저 고칠 곳: '+esc(w.n)}</p><h2>${ok?'지금 방식을 꾸준히 이어 가세요':esc(w.head)}</h2><p class="mut" style="margin:14px 0 0">${ok?'한 번에 하나씩만 바꿔 보며 어떤 장면에서 반응이 달라지는지 살펴보세요.':esc(w.why)}</p></div><ol>${w.fix.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+ <div class="r6">${S.map(x=>`<div class="bar ${x.s==2?'y':''}"><span>${esc(x.p.n)}</span><i><b style="width:${x.s*25}%"></b></i><em>${x.s<2?'막힘':x.s==2?'새는 중':'괜찮음'} ${x.s}/4</em></div>`).join('')}</div>
+ <div class="plan"><h3>다음 릴스는 이렇게 만들어 보세요</h3><q>${esc(ex)}</q><p class="small mut" style="margin:0">${esc(FN[rd.f])} 예시 문장이에요. 경력, 숫자, 지역은 내 사실로 바꿔 주세요.</p>
+ <div class="tline" style="margin-top:18px">${beats.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</div>
+ <div class="pc"><div><b>캡션 틀</b><pre>${esc(cap)}</pre></div><div><b>이어 줄 곳: ${esc(g.next)}</b><p>${esc(g.nx)}</p><b style="display:block;margin-top:18px">올린 뒤 볼 숫자</b><p>${esc(w.m)}. 내 지난 릴스 3개와 비교하세요.</p><b style="display:block;margin-top:18px">한 번 더 쓰기</b><p>같은 영상을 네이버 클립이나 쇼츠에 올리고, 제목에 손님이 물을 문장을 넣으세요.</p></div></div>
+ <div class="pb"><button type="button" id="rcopy">결과 복사</button><a href="#fields" id="rfield">${esc(FN[rd.f])} 공식 더 보기</a><a href="/diagnosis">가게 전체 자가 진단</a>${rd.g=='buy'?'<a href="/checklist">상세페이지 점검</a>':''}</div></div>
+ <p class="small mut" style="margin-top:14px">직접 답한 내용으로 만든 자가 점검이에요. 조회수나 매출을 보장하지 않아요. 점수가 같으면 영상에서 먼저 나오는 순서로 골라요.</p>`;
+}
+$('#rdQ').addEventListener('click',e=>{const b=e.target.closest('[data-rq]');if(!b)return;rd.a[b.dataset.rq]=+b.dataset.rv;rsave();rsync();rresult()});
+['#rdF','#rdG'].forEach(s=>$(s).addEventListener('change',()=>{rd.f=$('#rdF').value;rd.g=$('#rdG').value;rsave();rresult()}));
+$('#rdGo').addEventListener('click',()=>{rd.done=1;rsave();rresult();$('#rres').focus({preventScroll:true});$('#rres').scrollIntoView({block:'start'})});
+$('#rres').addEventListener('click',async e=>{if(e.target.id=='rfield'){curF=rd.f;renderFields()}if(e.target.id=='rcopy'){try{await navigator.clipboard.writeText(rtext);e.target.textContent='복사했어요'}catch(x){e.target.textContent='복사가 막혔어요'}}});
+rsync();rresult();
+
+/* routing */
+function route(){const v=(location.hash||'#home').slice(1);const ok=['home','diag','daily','fields','hooks','bench','check'].includes(v)?v:'home';$$('.view').forEach(s=>s.classList.toggle('on',s.id=='v-'+ok));$$('#nav a').forEach(a=>{const on=a.dataset.v==ok;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');const n=$('#nav');n.scrollLeft=a.offsetLeft-n.offsetLeft-16}else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+route();renderAll();renderCheck();diag();initStore();
+}
+</script>
+</body>
+</html>
