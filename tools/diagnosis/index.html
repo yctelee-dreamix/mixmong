@@ -100,7 +100,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{o
 <div style="background: #ffffff; border: 1px solid #D5E1EA; border-radius: 20px; padding: 6px 20px">
 <template data-for="chanRows" as="c">
 <div role="group" aria-label="{{c.name}}" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid {{c.line}}">
-<span style="font-size: 16px; font-weight: 600">{{c.name}}</span>
+<span style="flex: 1 1 240px; font-size: 16px; font-weight: 600">{{c.name}}</span>
 <div style="display: flex; gap: 6px">
 <template data-for="c.opts" as="f"><button aria-pressed="{{f.on}}" data-click="{{f.pick}}" style="min-height: 44px; min-width: 64px; padding: 0 12px; border-radius: 12px; border: 1px solid {{f.bd}}; background: {{f.bg}}; color: {{f.fg}}; font-size: 14px; font-weight: 600">{{f.label}}</button></template>
 </div>
